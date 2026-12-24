@@ -1,0 +1,11 @@
+{
+  "name": "tdesign-uniapp-starter-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TDesignOteam 的 TDesign Uniapp 示例/模板工程大仓",
+  "author": "novlan1",
+  "license": "MIT",
+  "scripts": {
+    "list:apps": "node scripts/list-apps.mjs"
+  }
+}
