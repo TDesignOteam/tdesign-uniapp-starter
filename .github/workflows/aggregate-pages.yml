@@ -1,0 +1,71 @@
+name: Deploy aggregated Pages
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'apps/**'
+      - 'scripts/build-site.mjs'
+      - '.github/workflows/aggregate-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # HX 预览是 HBuilderX 打包后提交到 dist/* 分支的静态产物，这里只搬运、不编译
+      - name: Checkout starter-vue3-hx preview
+        uses: actions/checkout@v5
+        with:
+          ref: dist/starter-vue3-hx
+          path: preview/starter-vue3-hx
+      - name: Checkout starter-vue2-hx preview
+        uses: actions/checkout@v5
+        with:
+          ref: dist/starter-vue2-hx
+          path: preview/starter-vue2-hx
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Build CLI apps
+        run: |
+          for app in starter starter-apply starter-vue2-cli; do
+            (cd "apps/$app" && pnpm install --frozen-lockfile && pnpm run build:h5)
+          done
+
+      - name: Assemble site
+        run: node scripts/build-site.mjs
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

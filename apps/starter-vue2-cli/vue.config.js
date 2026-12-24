@@ -17,7 +17,7 @@ function resolve(dir) {
 
 // GitHub Pages 仓库名，如果是 用户名.github.io 则设置为 '/'
 // 如果是 用户名.github.io/仓库名 则设置为 '/仓库名/'
-const GITHUB_PAGES_PATH = process.env.GITHUB_PAGES_PATH || '/tdesign-uniapp-starter-vue2-cli/';
+const GITHUB_PAGES_PATH = process.env.GITHUB_PAGES_PATH || './';
 
 const plugins = []
 

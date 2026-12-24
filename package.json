@@ -7,6 +7,8 @@
   "license": "MIT",
   "scripts": {
     "list:apps": "node scripts/list-apps.mjs",
-    "check:hx": "node scripts/check-hx.mjs"
+    "check:hx": "node scripts/check-hx.mjs",
+    "site:build": "node scripts/build-site.mjs",
+    "create:template": "node scripts/create-template.mjs"
   }
 }

@@ -31,19 +31,22 @@ HBuilderX 工程用 HBuilderX 的「文件 → 导入 → 从本地目录导入�
 
 ## 模板使用
 
-本仓库是 GitHub Template 仓库，「Use this template」会复制整个大仓。只需要单个模板时，使用分发脚本（阶段 3 提供）或自行下载对应子目录；旧仓库归档后会在各自 README 指向这里的对应路径。
+本仓库是 GitHub Template 仓库，「Use this template」会复制整个大仓。只需要单个模板时用分发脚本：
+
+```bash
+node scripts/create-template.mjs starter-vue3-hx my-app
+```
+
+脚本会复制 `apps/<name>` 并排除 `node_modules`、`dist`、`unpackage` 等目录。
 
 ## 预览站点
 
-Pages 暂时保持现状，5 个工程各有独立站点：
+聚合站点：https://tdesignoteam.github.io/tdesign-uniapp-starter/ ，按 `/<app 名>/` 子路径访问 5 个工程的 H5 预览，根页是模板总览。
 
-- https://tdesignoteam.github.io/tdesign-uniapp-starter/
-- https://tdesignoteam.github.io/tdesign-uniapp-starter-apply/
-- https://tdesignoteam.github.io/tdesign-uniapp-starter-vue2-cli/
-- https://tdesignoteam.github.io/tdesign-uniapp-starter-vue3-hx/
-- https://tdesignoteam.github.io/tdesign-uniapp-starter-vue2-hx/
+- 3 个 CLI 工程由 `aggregate-pages.yml` 在 CI 里 `build:h5` 构建
+- 2 个 HX 工程的预览是 HBuilderX GUI 打包的静态产物，提交在 orphan 分支 `dist/starter-vue3-hx`、`dist/starter-vue2-hx`，聚合 workflow 只 checkout 搬运、不重新编译（产物使用相对路径 `./`，可直接放到子路径）
 
-其中两个 HX 站点的来源是各仓库 `docs` 分支里 HBuilderX GUI 打包的静态产物（相对路径 `./`），不经过 CLI 构建；后续聚合站点只搬运这些产物，不重新编译 HX 工程。
+原 4 个独立站点在旧仓归档前仍可访问。
 
 ## 与 tdesign-miniprogram 的关系
 
