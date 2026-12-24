@@ -5,7 +5,7 @@ node_modules/
 .env.*.local
 
 # 各 app 独立管理依赖与构建产物
-apps/*/node_modules/
+apps/*/node_modules
 apps/*/dist/
 apps/*/unpackage/
 apps/*/.DS_Store
