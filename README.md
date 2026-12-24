@@ -39,6 +39,20 @@ node scripts/create-template.mjs starter-vue3-hx my-app
 
 脚本会复制 `apps/<name>` 并排除 `node_modules`、`dist`、`unpackage` 等目录。
 
+## HBuilderX CLI 自动化
+
+本机 HBuilderX 自带 cli（默认 `/Applications/HBuilderX.app/Contents/MacOS/cli`，可用 `HBUILDERX_CLI` 覆盖），根脚本封装了三类操作：
+
+```bash
+pnpm run check:compile                          # 两个 HX 工程纯 CLI 编译 + lsp lint（lint 缺平台配置只告警）
+pnpm run check:plugin -- --dry-publish          # 发布前校验；不带参数时用 uni_modules --validate
+pnpm run preview:publish -- --app starter-vue3-hx   # cli publish web 生成 H5 并提交到 dist/<app> 分支
+```
+
+`check:compile` 默认只跑插件版本与示例一致的 `starter-vue3-hx`；加 `-- --all` 会带上 `starter-vue2-hx`（该工程插件仍是 0.7.1，缺 1.1.0 的 comment 组件，编译会如实报错），`-- --with-lint` 才执行耗时较长的 `lsp lint`。`check:plugin` 加 `-- --dry-publish` 改用 `--publish --dryRun --json`。
+
+`preview:publish` 会先 `cli publish web`，校验产物资源为相对路径，再用临时 git 索引构造 orphan 提交并 push 到 `dist/<app>`（不切换当前工作区）；加 `--dry-run` 只生成不提交。由于 `dist/*` 分支的 push 不在聚合 workflow 的触发条件里，提交后需手动触发 `Deploy aggregated Pages`（`workflow_dispatch`）才会更新站点。CLI 需要 HBuilderX 已启动且项目可访问；Linux CLI 版本可用于自托管 CI runner。
+
 ## 预览站点
 
 聚合站点：https://tdesignoteam.github.io/tdesign-uniapp-starter/ ，按 `/<app 名>/` 子路径访问 5 个工程的 H5 预览，根页是模板总览。
