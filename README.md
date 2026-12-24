@@ -32,6 +32,8 @@ HBuilderX 工程用 HBuilderX 的「文件 → 导入 → 从本地目录导入�
 
 `apps/tdesign-x-kit` 是 uni-app x（`.uvue`）工程，与上面 5 个 uni-app 工程的同步链路、编译门禁、聚合站点相互独立：源码在 `uni_modules/tdesign-uniapp-x-lite`，验收脚本在 `tools/`，进入该目录后运行 `node tools/verify-all.mjs` 做全量验收（13 静态门禁 + 23 交互门禁 + 5 端编译 + 90 页 CDP + Web 打包），`node tools/verify-all.mjs --skip-heavy` 只跑静态门禁。`tools/out/` 与 `unpackage/` 为本地产物，不入库；其中 `device-coverage` 与 `geometry` 两个静态门禁依赖本地证据（真机巡检截图 `tools/out/device/*.png`、逐页指纹 `tools/out/ui/page-*.json`），干净 clone 需先跑 `device-pages-screenshot.mjs` 与 `pages-verify.mjs` 生成。
 
+按组件逐批对齐官方 TDesign uniapp 时，用 `node tools/alignment-audit.mjs [--top 20]` 生成「prop 类型语义差异 + 分区文案缺口 + 示例实例缺口」的排行与 `tools/out/alignment.json`，每轮复跑看收敛；它与 13 个静态门禁的字段数/分组数口径互补。
+
 ## 模板使用
 
 本仓库是 GitHub Template 仓库，「Use this template」会复制整个大仓。只需要单个模板时用分发脚本：

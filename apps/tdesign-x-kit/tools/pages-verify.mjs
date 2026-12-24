@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TOOLS, '..');
-const WORKSPACE = path.resolve(ROOT, '..');
 const OUT = path.join(TOOLS, 'out');
 const CLI = '/Applications/HBuilderX.app/Contents/MacOS/cli';
 const VERIFY = path.join(TOOLS, 'ui-verify.mjs');
@@ -118,5 +117,5 @@ node tools/ui-loop.mjs --reset --acceptance      # 总览页基线 + 93 项规�
 node tools/ui-loop.mjs --reset --seed --rounds 5 # 回归闭环
 \`\`\`
 `;
-fs.writeFileSync(path.join(WORKSPACE, 'PAGES-REPORT.md'), md);
+fs.writeFileSync(path.join(OUT, 'PAGES-REPORT.md'), md);
 console.log(`\n合计 ${report.passed}/${report.pages} 页通过 → PAGES-REPORT.md`);

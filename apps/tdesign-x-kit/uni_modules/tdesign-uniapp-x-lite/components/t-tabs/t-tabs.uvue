@@ -4,6 +4,7 @@
       <view v-for="(item, i) in options" :key="i" :class="itemClass(i)" @click="onTap(i)">
         <t-icon v-if="iconOf(i).length > 0" class="t-tabs__icon" :name="iconOf(i)" size="36rpx" @click="onTap(i)"></t-icon>
         <text :class="itemTextClass(i)">{{ item }}</text>
+        <view v-if="badgeOf(i).length > 0" :class="badgeClass(i)"><text v-if="badgeOf(i) !== 'dot'" class="t-tabs__badge-text">{{ badgeOf(i) }}</text></view>
         <view v-if="showBottomLine && i === activeIndex" :class="trackClass"></view>
       </view>
     </view>
@@ -19,6 +20,7 @@ const props = defineProps({
   options: { type: Array, default: (): string[] => [] },
   values: { type: String, default: '' },
   icons: { type: String, default: '' },
+  badges: { type: String, default: '' },
   disabledIndexes: { type: String, default: '' },
   value: { type: String, default: '' },
   defaultValue: { type: String, default: '' },
@@ -45,6 +47,7 @@ const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultVa
 watch(() => props.value, (v: string) => { if (v.length > 0) inner.value = v; });
 const valueList = computed<Array<string>>(() => props.values.length > 0 ? props.values.split(',') : []);
 const iconList = computed<Array<string>>(() => props.icons.length > 0 ? props.icons.split(',') : []);
+const badgeList = computed<Array<string>>(() => props.badges.length > 0 ? props.badges.split(',') : []);
 const disabledList = computed<Array<string>>(() => props.disabledIndexes.length > 0 ? props.disabledIndexes.split(',') : []);
 const activeIndex = computed<number>(() => {
   const k: number = valueList.value.indexOf(inner.value);
@@ -62,6 +65,8 @@ const rootClass = computed<string>(() => {
 const trackClass = computed<string>(() => 't-tabs__track t-tabs__track--' + props.bottomLineMode);
 const wrapperClass = computed<string>(() => 't-tabs__wrapper' + (props.split ? ' t-tabs__wrapper--split' : '') + (props.theme === 'card' ? ' t-tabs__wrapper--card' : ''));
 function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : ''; }
+function badgeOf(i: number): string { return i < badgeList.value.length ? badgeList.value[i] : ''; }
+function badgeClass(i: number): string { return 't-tabs__badge' + (badgeOf(i) === 'dot' ? ' t-tabs__badge--dot' : ''); }
 function isDisabled(i: number): boolean { return disabledList.value.indexOf(i.toString()) >= 0; }
 function itemClass(i: number): string {
   return 't-tabs__item' + (props.spaceEvenly ? ' t-tabs__item--evenly' : '') + (i === activeIndex.value ? ' t-tabs__item--active' : '') + (isDisabled(i) ? ' t-tabs__item--disabled' : '') + (props.theme === 'tag' ? ' t-tabs__item--tag' : '');
@@ -93,4 +98,7 @@ function onTap(i: number): void {
 .t-tabs__track { position: absolute; bottom: 0; width: 32rpx; height: 6rpx; border-radius: 8rpx; background-color: #0052d9; }
 .t-tabs__content { flex-direction: column; padding: 24rpx; }
 .t-tabs__icon { margin-right: 8rpx; }
+.t-tabs__badge { position: absolute; top: 8rpx; right: 4rpx; min-width: 28rpx; height: 28rpx; border-radius: 14rpx; background-color: #d54941; align-items: center; justify-content: center; }
+.t-tabs__badge--dot { min-width: 12rpx; width: 12rpx; height: 12rpx; border-radius: 6rpx; }
+.t-tabs__badge-text { font-size: 20rpx; color: #ffffff; }
 </style>

@@ -12,7 +12,7 @@ import { decodePNG, diffPNG } from './png.mjs';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const KIT = path.resolve(TOOLS, '..');
-const WORKSPACE = path.resolve(KIT, '..');
+const WORKSPACE = path.join(TOOLS, 'out');
 const WORK = path.join(WORKSPACE, 'ui-loop-work');
 const OUT = path.join(TOOLS, 'out/ui-loop');
 const ROUNDS_DIR = path.join(OUT, 'rounds');

@@ -6,10 +6,14 @@
     <view class="page__section">
       <text class="page__label">Comment 评论</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础评论 / 操作项</text>
+      <text class="page__sub">文本评论</text>
       <t-comment custom-style="margin-right: 16px" author="用户A" avatar="user" content="这是一条评论内容" datetime="2026-12-21" actions="回复,点赞" @actions="onActions"></t-comment>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">带回复</text>
+      <text class="page__sub">图片评论</text>
+      <t-comment custom-style="margin-right: 16px" author="用户C" avatar="user" datetime="2026-12-19" :images="images" actions="点赞"></t-comment>
+      <text class="page__sub">文字+图片评论</text>
+      <t-comment custom-style="margin-right: 16px" author="用户D" content="这是一段很长很长很长的评论内容。" datetime="2026-12-18" :images="images2" actions="回复,点赞"></t-comment>
+      <text class="page__group">02 组件样式</text>
+      <text class="page__sub">展开+收起</text>
       <t-comment custom-style="margin-right: 16px" author="用户B" content="第二条评论" datetime="2026-12-20" reply="作者回复：感谢反馈" folds="展开回复" @folds="onFolds"></t-comment>
       <text class="page__status">{{ status }}</text>
     </view>
@@ -19,6 +23,8 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const status = ref<string>('ready');
+const images: string = '/static/icon1.png,/static/icon2.png';
+const images2: string = '/static/logo.png';
 function onActions(v: string): void { status.value = 'actions: ' + v; }
 function onFolds(v: string): void { status.value = 'folds: ' + v; }
 </script>

@@ -4,6 +4,9 @@
     <view class="t-comment__body">
       <text class="t-comment__author">{{ author }}</text>
       <text class="t-comment__content">{{ content }}</text>
+      <view v-if="imageList.length > 0" class="t-comment__images">
+        <image v-for="(src, i) in imageList" :key="i" class="t-comment__image" :src="src" mode="aspectFill"></image>
+      </view>
       <text class="t-comment__datetime">{{ datetime }}</text>
       <text v-if="reply.length > 0" class="t-comment__reply">{{ reply }}</text>
       <view class="t-comment__actions">
@@ -22,6 +25,7 @@ const props = defineProps({
   author: { type: String, default: '' },
   avatar: { type: String, default: '' },
   content: { type: String, default: '' },
+  images: { type: String, default: '' },
   datetime: { type: String, default: '' },
   reply: { type: String, default: '' },
   actions: { type: String, default: '' },
@@ -31,6 +35,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['actions', 'folds']);
 const actionList = computed<Array<string>>(() => props.actions.length > 0 ? props.actions.split(',') : []);
+const imageList = computed<Array<string>>(() => props.images.length > 0 ? props.images.split(',') : []);
 const expanded = ref<boolean>(props.defaultFolds === 'expanded');
 const foldsText = computed<string>(() => expanded.value ? '收起' : '展开回复');
 const rootClass = computed<string>(() => 't-comment' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
@@ -47,6 +52,8 @@ function onFolds(): void {
 .t-comment__body { flex: 1; flex-direction: column; }
 .t-comment__author { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-bottom: 8rpx; }
 .t-comment__content { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-comment__images { flex-direction: row; flex-wrap: wrap; margin-top: 8rpx; }
+.t-comment__image { width: 160rpx; height: 160rpx; border-radius: 8rpx; margin-right: 8rpx; margin-bottom: 8rpx; }
 .t-comment__datetime { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-top: 8rpx; }
 .t-comment__reply { font-size: 24rpx; color: rgba(0, 0, 0, 0.6); margin-top: 8rpx; }
 .t-comment__actions { flex-direction: row; margin-top: 8rpx; }
