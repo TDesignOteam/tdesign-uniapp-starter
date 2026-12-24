@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import TButton from '@tdesign/uniapp/button/button.vue';
+import TButton from '../../uni_modules/tdesign-uniapp/components/button/button.vue';
 
 import CustomDemo from './custom/index.vue';
 import DescriptionDemo from './description/index.vue';

@@ -68,11 +68,11 @@
 </template>
 
 <script>
-import TCell from '@tdesign/uniapp/cell/cell.vue';
-import TSticky from '@tdesign/uniapp/sticky/sticky.vue';
-import TSwitch from '@tdesign/uniapp/switch/switch.vue';
-import TTabPanel from '@tdesign/uniapp/tab-panel/tab-panel.vue';
-import TTabs from '@tdesign/uniapp/tabs/tabs.vue';
+import TCell from '../../uni_modules/tdesign-uniapp/components/cell/cell.vue';
+import TSticky from '../../uni_modules/tdesign-uniapp/components/sticky/sticky.vue';
+import TSwitch from '../../uni_modules/tdesign-uniapp/components/switch/switch.vue';
+import TTabPanel from '../../uni_modules/tdesign-uniapp/components/tab-panel/tab-panel.vue';
+import TTabs from '../../uni_modules/tdesign-uniapp/components/tabs/tabs.vue';
 
 import BaseDemo from './base/index.vue';
 import ColonDemo from './colon/index.vue';

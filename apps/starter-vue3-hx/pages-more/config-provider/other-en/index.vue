@@ -33,12 +33,12 @@
 </template>
 
 <script>
-import TCalendar from '@tdesign/uniapp/calendar/calendar.vue';
-import TCell from '@tdesign/uniapp/cell/cell.vue';
-import TConfigProvider from '@tdesign/uniapp/config-provider/config-provider.vue';
-import TDateTimePicker from '@tdesign/uniapp/date-time-picker/date-time-picker.vue';
-import enUS from '@tdesign/uniapp/locale/en_US';
-import TRate from '@tdesign/uniapp/rate/rate.vue';
+import TCalendar from '../../../uni_modules/tdesign-uniapp/components/calendar/calendar.vue';
+import TCell from '../../../uni_modules/tdesign-uniapp/components/cell/cell.vue';
+import TConfigProvider from '../../../uni_modules/tdesign-uniapp/components/config-provider/config-provider.vue';
+import TDateTimePicker from '../../../uni_modules/tdesign-uniapp/components/date-time-picker/date-time-picker.vue';
+import enUS from '../../../uni_modules/tdesign-uniapp/components/locale/en_US';
+import TRate from '../../../uni_modules/tdesign-uniapp/components/rate/rate.vue';
 
 function getDateByTimestamp(val) {
   const date = new Date(val);

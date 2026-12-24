@@ -23,7 +23,7 @@
 </template>
 
 <script>
-import { handlePageScroll } from '@tdesign/uniapp/mixins/page-scroll';
+import { handlePageScroll } from '../../uni_modules/tdesign-uniapp/components/mixins/page-scroll';
 
 import BaseDemo from './base/index.vue';
 import ContainerDemo from './container/index.vue';

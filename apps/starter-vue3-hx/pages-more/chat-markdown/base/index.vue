@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import TChatMarkdown from '@tdesign/uniapp-chat/chat-markdown/chat-markdown.vue';
+import TChatMarkdown from '../../../uni_modules/tdesign-uniapp-chat/components/chat-markdown/chat-markdown.vue';
 
 const markdownData = `
 # 一级标题

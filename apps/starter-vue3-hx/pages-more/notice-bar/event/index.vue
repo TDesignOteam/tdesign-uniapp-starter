@@ -14,8 +14,8 @@
 </template>
 
 <script>
-import TLink from '@tdesign/uniapp/link/link.vue';
-import TNoticeBar from '@tdesign/uniapp/notice-bar/notice-bar.vue';
+import TLink from '../../../uni_modules/tdesign-uniapp/components/link/link.vue';
+import TNoticeBar from '../../../uni_modules/tdesign-uniapp/components/notice-bar/notice-bar.vue';
 export default {
   components: {
     TNoticeBar,

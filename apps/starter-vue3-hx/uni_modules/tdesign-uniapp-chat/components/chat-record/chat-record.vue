@@ -103,8 +103,8 @@
 </template>
 
 <script>
-import { prefix } from '@tdesign/uniapp/common/config';
-import { uniComponent } from '@tdesign/uniapp/common/src/index';
+import { prefix } from '../../../tdesign-uniapp/components/common/config';
+import { uniComponent } from '../../../tdesign-uniapp/components/common/src/index';
 import props from './props';
 import usingConfig from '../mixins/using-config';
 import { createDefaultAdapter } from './adapters/index';

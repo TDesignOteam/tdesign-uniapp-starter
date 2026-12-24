@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import TText from '@tdesign/uniapp/text/text.vue';
+import TText from '../../../uni_modules/tdesign-uniapp/components/text/text.vue';
 export default {
   components: {
     TText,

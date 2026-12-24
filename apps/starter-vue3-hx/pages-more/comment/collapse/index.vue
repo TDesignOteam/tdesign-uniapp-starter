@@ -66,10 +66,10 @@
 </template>
 
 <script>
-import TComment from '@tdesign/uniapp/comment/comment.vue';
-import TTag from '@tdesign/uniapp/tag/tag.vue';
-import TButton from '@tdesign/uniapp/button/button.vue';
-import TActionSheet from '@tdesign/uniapp/action-sheet/action-sheet.vue';
+import TComment from '../../../uni_modules/tdesign-uniapp/components/comment/comment.vue';
+import TTag from '../../../uni_modules/tdesign-uniapp/components/tag/tag.vue';
+import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
+import TActionSheet from '../../../uni_modules/tdesign-uniapp/components/action-sheet/action-sheet.vue';
 
 const REPLY_COUNT = 6;
 

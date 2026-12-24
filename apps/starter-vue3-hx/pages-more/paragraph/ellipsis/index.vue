@@ -19,8 +19,8 @@
 </template>
 
 <script>
-import TIcon from '@tdesign/uniapp/icon/icon.vue';
-import TParagraph from '@tdesign/uniapp/paragraph/paragraph.vue';
+import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
+import TParagraph from '../../../uni_modules/tdesign-uniapp/components/paragraph/paragraph.vue';
 export default {
   components: {
     TParagraph,

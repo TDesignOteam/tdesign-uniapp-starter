@@ -66,12 +66,12 @@
 </template>
 
 <script>
-import TDateTimePicker from '@tdesign/uniapp/date-time-picker/date-time-picker.vue';
-import TForm from '@tdesign/uniapp/form/form.vue';
-import TFormItem from '@tdesign/uniapp/form-item/form-item.vue';
-import TInput from '@tdesign/uniapp/input/input.vue';
-import TRadio from '@tdesign/uniapp/radio/radio.vue';
-import TRadioGroup from '@tdesign/uniapp/radio-group/radio-group.vue';
+import TDateTimePicker from '../../../uni_modules/tdesign-uniapp/components/date-time-picker/date-time-picker.vue';
+import TForm from '../../../uni_modules/tdesign-uniapp/components/form/form.vue';
+import TFormItem from '../../../uni_modules/tdesign-uniapp/components/form-item/form-item.vue';
+import TInput from '../../../uni_modules/tdesign-uniapp/components/input/input.vue';
+import TRadio from '../../../uni_modules/tdesign-uniapp/components/radio/radio.vue';
+import TRadioGroup from '../../../uni_modules/tdesign-uniapp/components/radio-group/radio-group.vue';
 
 export default {
   options: {

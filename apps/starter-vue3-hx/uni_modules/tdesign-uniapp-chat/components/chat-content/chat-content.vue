@@ -20,10 +20,10 @@
   </view>
 </template>
 <script>
-import { prefix } from '@tdesign/uniapp/common/config';
+import { prefix } from '../../../tdesign-uniapp/components/common/config';
 
-import { uniComponent } from '@tdesign/uniapp/common/src/index';
-import tools from '@tdesign/uniapp/common/utils.wxs';
+import { uniComponent } from '../../../tdesign-uniapp/components/common/src/index';
+import tools from '../../../tdesign-uniapp/components/common/utils.wxs';
 
 import TChatMarkdown from '../chat-markdown/chat-markdown.vue';
 

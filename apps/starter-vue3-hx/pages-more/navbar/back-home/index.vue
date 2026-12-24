@@ -28,9 +28,9 @@
 </template>
 
 <script>
-import { canUseVirtualHost } from '@tdesign/uniapp/common/version';
-import TIcon from '@tdesign/uniapp/icon/icon.vue';
-import TNavbar from '@tdesign/uniapp/navbar/navbar.vue';
+import { canUseVirtualHost } from '../../../uni_modules/tdesign-uniapp/components/common/version';
+import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
+import TNavbar from '../../../uni_modules/tdesign-uniapp/components/navbar/navbar.vue';
 
 export default {
   options: {

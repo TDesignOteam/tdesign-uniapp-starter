@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import TSegmented from '@tdesign/uniapp/segmented/segmented.vue';
+import TSegmented from '../../../uni_modules/tdesign-uniapp/components/segmented/segmented.vue';
 
 export default {
   options: {

@@ -13,8 +13,8 @@
 </template>
 
 <script>
-import SkylineBehavior from '@tdesign/uniapp/mixins/skyline.js';
-import TTable from '@tdesign/uniapp/table/table.vue';
+import SkylineBehavior from '../../../uni_modules/tdesign-uniapp/components/mixins/skyline.js';
+import TTable from '../../../uni_modules/tdesign-uniapp/components/table/table.vue';
 
 // 短文本：自适应
 const SHORT_TEXT = '单元格内容单元格内容单元格内容';

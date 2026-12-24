@@ -20,10 +20,10 @@
 </template>
 
 <script>
-import { ActionSheetPlugin } from '@tdesign/uniapp';
-import TActionSheet from '@tdesign/uniapp/action-sheet/action-sheet.vue';
-import TButton from '@tdesign/uniapp/button/button.vue';
-import TImageViewer from '@tdesign/uniapp/image-viewer/image-viewer.vue';
+import { ActionSheetPlugin } from '../../../uni_modules/tdesign-uniapp/components/index';
+import TActionSheet from '../../../uni_modules/tdesign-uniapp/components/action-sheet/action-sheet.vue';
+import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
+import TImageViewer from '../../../uni_modules/tdesign-uniapp/components/image-viewer/image-viewer.vue';
 
 export default {
   components: {

@@ -33,10 +33,10 @@
 </template>
 
 <script>
-import TComment from '@tdesign/uniapp/comment/comment.vue';
-import TTag from '@tdesign/uniapp/tag/tag.vue';
-import TImage from '@tdesign/uniapp/image/image.vue';
-import TButton from '@tdesign/uniapp/button/button.vue';
+import TComment from '../../../uni_modules/tdesign-uniapp/components/comment/comment.vue';
+import TTag from '../../../uni_modules/tdesign-uniapp/components/tag/tag.vue';
+import TImage from '../../../uni_modules/tdesign-uniapp/components/image/image.vue';
+import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
 
 export default {
   components: {

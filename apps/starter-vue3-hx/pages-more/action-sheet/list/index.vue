@@ -15,9 +15,9 @@
 </template>
 
 <script>
-import { ActionSheetPlugin, ActionSheetTheme } from '@tdesign/uniapp';
-import TActionSheet from '@tdesign/uniapp/action-sheet/action-sheet.vue';
-import TButton from '@tdesign/uniapp/button/button.vue';
+import { ActionSheetPlugin, ActionSheetTheme } from '../../../uni_modules/tdesign-uniapp/components/index';
+import TActionSheet from '../../../uni_modules/tdesign-uniapp/components/action-sheet/action-sheet.vue';
+import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
 
 export default {
   components: {

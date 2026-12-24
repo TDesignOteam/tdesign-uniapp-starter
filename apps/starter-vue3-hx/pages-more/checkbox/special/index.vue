@@ -45,11 +45,11 @@
   </view>
 </template>
 <script>
-import TCheckbox from '@tdesign/uniapp/checkbox/checkbox.vue';
-import TCheckboxGroup from '@tdesign/uniapp/checkbox-group/checkbox-group.vue';
-import tools from '@tdesign/uniapp/common/utils.wxs';
-import { canUseVirtualHost } from '@tdesign/uniapp/common/version';
-import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import TCheckbox from '../../../uni_modules/tdesign-uniapp/components/checkbox/checkbox.vue';
+import TCheckboxGroup from '../../../uni_modules/tdesign-uniapp/components/checkbox-group/checkbox-group.vue';
+import tools from '../../../uni_modules/tdesign-uniapp/components/common/utils.wxs';
+import { canUseVirtualHost } from '../../../uni_modules/tdesign-uniapp/components/common/version';
+import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
 
 export default {
   options: {

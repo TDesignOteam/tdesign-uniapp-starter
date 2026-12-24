@@ -39,11 +39,11 @@
 </template>
 
 <script>
-import tools from '@tdesign/uniapp/common/utils.wxs';
-import { canUseVirtualHost } from '@tdesign/uniapp/common/version';
-import TIcon from '@tdesign/uniapp/icon/icon.vue';
-import TRadio from '@tdesign/uniapp/radio/radio.vue';
-import TRadioGroup from '@tdesign/uniapp/radio-group/radio-group.vue';
+import tools from '../../../uni_modules/tdesign-uniapp/components/common/utils.wxs';
+import { canUseVirtualHost } from '../../../uni_modules/tdesign-uniapp/components/common/version';
+import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
+import TRadio from '../../../uni_modules/tdesign-uniapp/components/radio/radio.vue';
+import TRadioGroup from '../../../uni_modules/tdesign-uniapp/components/radio-group/radio-group.vue';
 
 export default {
   options: {

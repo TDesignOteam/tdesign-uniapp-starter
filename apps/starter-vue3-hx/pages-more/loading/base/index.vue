@@ -12,9 +12,9 @@
 </template>
 
 <script>
-import TImage from '@tdesign/uniapp/image/image.vue';
-import TLoading from '@tdesign/uniapp/loading/loading.vue';
-import SkylineBehavior from '@tdesign/uniapp/mixins/skyline.js';
+import TImage from '../../../uni_modules/tdesign-uniapp/components/image/image.vue';
+import TLoading from '../../../uni_modules/tdesign-uniapp/components/loading/loading.vue';
+import SkylineBehavior from '../../../uni_modules/tdesign-uniapp/components/mixins/skyline.js';
 export default {
   options: {
     styleIsolation: 'shared',

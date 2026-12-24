@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
 
 import icons from '../data';
 

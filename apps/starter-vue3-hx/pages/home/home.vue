@@ -41,8 +41,8 @@
 </template>
 
 <script>
-import TFooter from '@tdesign/uniapp/footer/footer.vue';
-import { themeMixin } from '@tdesign/uniapp/mixins/theme-change';
+import TFooter from '../../uni_modules/tdesign-uniapp/components/footer/footer.vue';
+import { themeMixin } from '../../uni_modules/tdesign-uniapp/components/mixins/theme-change';
 import { simpleMorse } from 't-comm/lib/morse-pwd/index';
 import { toggleVConsole } from 't-comm/lib/v-console/index';
 

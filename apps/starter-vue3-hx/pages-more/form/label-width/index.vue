@@ -66,10 +66,10 @@
 </template>
 
 <script>
-import TForm from '@tdesign/uniapp/form/form.vue';
-import TFormItem from '@tdesign/uniapp/form-item/form-item.vue';
-import TInput from '@tdesign/uniapp/input/input.vue';
-import TStepper from '@tdesign/uniapp/stepper/stepper.vue';
+import TForm from '../../../uni_modules/tdesign-uniapp/components/form/form.vue';
+import TFormItem from '../../../uni_modules/tdesign-uniapp/components/form-item/form-item.vue';
+import TInput from '../../../uni_modules/tdesign-uniapp/components/input/input.vue';
+import TStepper from '../../../uni_modules/tdesign-uniapp/components/stepper/stepper.vue';
 
 export default {
   options: {

@@ -21,9 +21,9 @@
 </template>
 
 <script>
-import TSegmented from '@tdesign/uniapp/segmented/segmented.vue';
+import TSegmented from '../../../uni_modules/tdesign-uniapp/components/segmented/segmented.vue';
 
-import TChatMarkdown from '@tdesign/uniapp-chat/chat-markdown/chat-markdown.vue';
+import TChatMarkdown from '../../../uni_modules/tdesign-uniapp-chat/components/chat-markdown/chat-markdown.vue';
 
 import markdownData from '../base/mock2.js';
 

@@ -33,11 +33,11 @@
   </view>
 </template>
 <script>
-import { prefix } from '@tdesign/uniapp/common/config';
+import { prefix } from '../../../tdesign-uniapp/components/common/config';
 
-import { uniComponent } from '@tdesign/uniapp/common/src/index';
-import tools from '@tdesign/uniapp/common/utils.wxs';
-import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import { uniComponent } from '../../../tdesign-uniapp/components/common/src/index';
+import tools from '../../../tdesign-uniapp/components/common/utils.wxs';
+import TIcon from '../../../tdesign-uniapp/components/icon/icon.vue';
 
 import TChatLoading from '../chat-loading/chat-loading.vue';
 

@@ -16,9 +16,9 @@
 </template>
 
 <script>
-import { Toast, hideToast } from '@tdesign/uniapp';
-import TButton from '@tdesign/uniapp/button/button.vue';
-import TToast from '@tdesign/uniapp/toast/toast.vue';
+import { Toast, hideToast } from '../../../uni_modules/tdesign-uniapp/components/index';
+import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
+import TToast from '../../../uni_modules/tdesign-uniapp/components/toast/toast.vue';
 
 export default {
   options: {

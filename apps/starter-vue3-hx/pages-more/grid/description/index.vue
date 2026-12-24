@@ -18,8 +18,8 @@
 </template>
 
 <script>
-import TGrid from '@tdesign/uniapp/grid/grid.vue';
-import TGridItem from '@tdesign/uniapp/grid-item/grid-item.vue';
+import TGrid from '../../../uni_modules/tdesign-uniapp/components/grid/grid.vue';
+import TGridItem from '../../../uni_modules/tdesign-uniapp/components/grid-item/grid-item.vue';
 export default {
   options: {
     styleIsolation: 'shared',
