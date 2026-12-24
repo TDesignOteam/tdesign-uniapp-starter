@@ -25,6 +25,9 @@ jobs:
           mini_app_id: ${{ secrets.TDESIGN_UNI_APP_ID }}
           mini_app_private_key: ${{ secrets.TDESIGN_UNI_MINI_KEY }}
           allowed_users: '{"novlan1":11,"anlyyao":12}'
+          install_command: 'cd apps/starter && pnpm install --frozen-lockfile'
+          build_command: 'cd apps/starter && pnpm run build:mp-weixin'
+          project_path: 'apps/starter/dist/build/mp-weixin'
           cos_secret_id: ${{ secrets.TENCENT_COS_SECRET_ID }}
           cos_secret_key: ${{ secrets.TENCENT_COS_SECRET_KEY }}
           cos_bucket: mike-1255355338

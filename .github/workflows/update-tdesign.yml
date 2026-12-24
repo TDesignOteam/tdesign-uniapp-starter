@@ -29,7 +29,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version-file: .node-version
+          node-version-file: apps/starter/.node-version
 
       - name: 获取 PR 号
         id: get-pr
@@ -66,17 +66,17 @@ jobs:
           # 更新 package.json 中的 @tdesign/uniapp 版本
           node -e "
             const fs = require('fs');
-            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const pkg = JSON.parse(fs.readFileSync('apps/starter/package.json', 'utf8'));
             const oldVersion = pkg.dependencies['@tdesign/uniapp'];
             pkg.dependencies['@tdesign/uniapp'] = '${NEW_URL}';
-            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+            fs.writeFileSync('apps/starter/package.json', JSON.stringify(pkg, null, 2) + '\n');
             console.log('Old version:', oldVersion);
             console.log('New version:', '${NEW_URL}');
           "
 
           # 安装依赖，更新 lockfile
           pnpm store prune 2>/dev/null || true
-          pnpm install --no-frozen-lockfile
+          cd apps/starter && pnpm install --no-frozen-lockfile
 
           echo "new_url=$NEW_URL" >> "$GITHUB_OUTPUT"
 
@@ -113,7 +113,7 @@ jobs:
               execSync(`git checkout ${branchName}`);
             }
 
-            execSync('git add package.json pnpm-lock.yaml');
+            execSync('git add apps/starter/package.json apps/starter/pnpm-lock.yaml');
             execSync(`git commit -m "chore: update @tdesign/uniapp to PR #${prNumber}"`);
             execSync(`git push -f origin ${branchName}`);
 

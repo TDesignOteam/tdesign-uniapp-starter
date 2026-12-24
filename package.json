@@ -6,6 +6,7 @@
   "author": "novlan1",
   "license": "MIT",
   "scripts": {
-    "list:apps": "node scripts/list-apps.mjs"
+    "list:apps": "node scripts/list-apps.mjs",
+    "check:hx": "node scripts/check-hx.mjs"
   }
 }
