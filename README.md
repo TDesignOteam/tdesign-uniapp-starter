@@ -43,8 +43,8 @@ node scripts/create-template.mjs starter-vue3-hx my-app
 
 聚合站点：https://tdesignoteam.github.io/tdesign-uniapp-starter/ ，按 `/<app 名>/` 子路径访问 5 个工程的 H5 预览，根页是模板总览。
 
-- 3 个 CLI 工程由 `aggregate-pages.yml` 在 CI 里 `build:h5` 构建
-- 2 个 HX 工程的预览是 HBuilderX GUI 打包的静态产物，提交在 orphan 分支 `dist/starter-vue3-hx`、`dist/starter-vue2-hx`，聚合 workflow 只 checkout 搬运、不重新编译（产物使用相对路径 `./`，可直接放到子路径）
+- `starter` / `starter-apply` 由 `aggregate-pages.yml` 在 CI 里 `build:h5` 构建
+- `starter-vue2-cli` 与两个 HX 工程的预览是既有静态产物，分别提交在 orphan 分支 `dist/starter-vue2-cli`、`dist/starter-vue3-hx`、`dist/starter-vue2-hx`；聚合 workflow 只 checkout 搬运、不重新编译（产物使用相对路径 `./`，可直接放到子路径，也避开 vue2-cli 旧 lockfile 与 1.1.0 comment 组件不匹配的问题）
 
 原 4 个独立站点在旧仓归档前仍可访问。
 
