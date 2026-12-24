@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import TResult from '../../../uni_modules/tdesign-uniapp/components/result/result.vue';
+import TResult from '@tdesign/uniapp/result/result.vue';
 export default {
   components: {
     TResult,

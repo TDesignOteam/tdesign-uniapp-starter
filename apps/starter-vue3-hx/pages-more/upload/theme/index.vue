@@ -31,7 +31,7 @@
 </template>
 
 <script>
-import TUpload from '../../../uni_modules/tdesign-uniapp/components/upload/upload.vue';
+import TUpload from '@tdesign/uniapp/upload/upload.vue';
 
 const IMAGE_URL = 'https://tdesign.gtimg.com/mobile/demos/upload6.png';
 

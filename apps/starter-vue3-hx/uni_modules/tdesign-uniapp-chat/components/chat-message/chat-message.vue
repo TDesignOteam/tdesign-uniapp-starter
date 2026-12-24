@@ -63,10 +63,10 @@
   </view>
 </template>
 <script>
-import { prefix } from '../../../tdesign-uniapp/components/common/config';
+import { prefix } from '@tdesign/uniapp/common/config';
 
-import { uniComponent } from '../../../tdesign-uniapp/components/common/src/index';
-import tools from '../../../tdesign-uniapp/components/common/utils.wxs';
+import { uniComponent } from '@tdesign/uniapp/common/src/index';
+import tools from '@tdesign/uniapp/common/utils.wxs';
 
 import attachments from '../attachments/attachments.vue';
 import chatContent from '../chat-content/chat-content.vue';

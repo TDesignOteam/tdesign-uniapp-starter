@@ -133,13 +133,13 @@
   </view>
 </template>
 <script>
-import { prefix } from '../../../tdesign-uniapp/components/common/config';
+import { prefix } from '@tdesign/uniapp/common/config';
 
-import { uniComponent } from '../../../tdesign-uniapp/components/common/src/index';
+import { uniComponent } from '@tdesign/uniapp/common/src/index';
 
-import { nextTick } from '../../../tdesign-uniapp/components/common/utils';
-import tools from '../../../tdesign-uniapp/components/common/utils.wxs';
-import tIcon from '../../../tdesign-uniapp/components/icon/icon.vue';
+import { nextTick } from '@tdesign/uniapp/common/utils';
+import tools from '@tdesign/uniapp/common/utils.wxs';
+import tIcon from '@tdesign/uniapp/icon/icon.vue';
 
 import attachments from '../attachments/attachments.vue';
 

@@ -46,6 +46,7 @@
   width: 100%;
   text-align: center;
   padding: 0 var(--td-spacer-2, 32rpx);
+  height: var(--td-tab-item-tag-height, 64rpx);
   line-height: var(--td-tab-item-tag-height, 64rpx);
   border-radius: calc(var(--td-tab-item-tag-height, 64rpx) / 2);
   background-color: var(--td-tab-item-tag-bg, var(--td-bg-color-secondarycontainer, var(--td-gray-color-1, #f3f3f3)));

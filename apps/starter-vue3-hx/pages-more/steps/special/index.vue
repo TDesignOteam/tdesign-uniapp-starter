@@ -25,10 +25,10 @@
 </template>
 
 <script>
-import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
-import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
-import TStepItem from '../../../uni_modules/tdesign-uniapp/components/step-item/step-item.vue';
-import TSteps from '../../../uni_modules/tdesign-uniapp/components/steps/steps.vue';
+import TButton from '@tdesign/uniapp/button/button.vue';
+import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import TStepItem from '@tdesign/uniapp/step-item/step-item.vue';
+import TSteps from '@tdesign/uniapp/steps/steps.vue';
 
 export default {
   components: {

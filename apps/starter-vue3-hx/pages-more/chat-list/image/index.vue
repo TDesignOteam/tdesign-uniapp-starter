@@ -76,14 +76,14 @@
 </template>
 
 <script>
-import { Toast } from '../../../uni_modules/tdesign-uniapp/components/index';
-import TToast from '../../../uni_modules/tdesign-uniapp/components/toast/toast.vue';
-import TAttachments from '../../../uni_modules/tdesign-uniapp-chat/components/attachments/attachments.vue';
-import TChatActionbar from '../../../uni_modules/tdesign-uniapp-chat/components/chat-actionbar/chat-actionbar.vue';
-import TChatContent from '../../../uni_modules/tdesign-uniapp-chat/components/chat-content/chat-content.vue';
-import TChatList from '../../../uni_modules/tdesign-uniapp-chat/components/chat-list/chat-list.vue';
-import TChatMessage from '../../../uni_modules/tdesign-uniapp-chat/components/chat-message/chat-message.vue';
-import TChatSender from '../../../uni_modules/tdesign-uniapp-chat/components/chat-sender/chat-sender.vue';
+import { Toast } from '@tdesign/uniapp';
+import TToast from '@tdesign/uniapp/toast/toast.vue';
+import TAttachments from '@tdesign/uniapp-chat/attachments/attachments.vue';
+import TChatActionbar from '@tdesign/uniapp-chat/chat-actionbar/chat-actionbar.vue';
+import TChatContent from '@tdesign/uniapp-chat/chat-content/chat-content.vue';
+import TChatList from '@tdesign/uniapp-chat/chat-list/chat-list.vue';
+import TChatMessage from '@tdesign/uniapp-chat/chat-message/chat-message.vue';
+import TChatSender from '@tdesign/uniapp-chat/chat-sender/chat-sender.vue';
 
 import { getNavigationBarHeight } from '../utils';
 

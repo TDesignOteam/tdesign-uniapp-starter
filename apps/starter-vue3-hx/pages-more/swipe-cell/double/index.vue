@@ -7,8 +7,8 @@
 </template>
 
 <script>
-import TCell from '../../../uni_modules/tdesign-uniapp/components/cell/cell.vue';
-import TSwipeCell from '../../../uni_modules/tdesign-uniapp/components/swipe-cell/swipe-cell.vue';
+import TCell from '@tdesign/uniapp/cell/cell.vue';
+import TSwipeCell from '@tdesign/uniapp/swipe-cell/swipe-cell.vue';
 export default {
   components: {
     TSwipeCell,
@@ -46,8 +46,8 @@ export default {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 120rpx;
   height: 100%;
+  padding: 0 32rpx;
   color: white;
 }
 

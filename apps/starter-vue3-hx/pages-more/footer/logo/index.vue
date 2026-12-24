@@ -19,8 +19,8 @@
 </template>
 
 <script>
-import TFooter from '../../../uni_modules/tdesign-uniapp/components/footer/footer.vue';
-import { themeMixin } from '../../../uni_modules/tdesign-uniapp/components/mixins/theme-change';
+import TFooter from '@tdesign/uniapp/footer/footer.vue';
+import { themeMixin } from '@tdesign/uniapp/mixins/theme-change';
 
 const logo = {
   icon: 'https://tdesign.gtimg.com/mobile/demos/logo2.png',

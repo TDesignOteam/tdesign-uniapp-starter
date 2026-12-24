@@ -1,5 +1,5 @@
-import { getRegExp } from '../../../tdesign-uniapp/components/common/runtime/wxs-polyfill';
-import utils from '../../../tdesign-uniapp/components/common/utils.wxs';
+import { getRegExp } from '@tdesign/uniapp/common/runtime/wxs-polyfill';
+import utils from '@tdesign/uniapp/common/utils.wxs';
 
 export function textareaStyle(autosize) {
   if (autosize && typeof autosize === 'object') {

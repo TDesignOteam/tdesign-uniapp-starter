@@ -59,12 +59,13 @@
       >
         <t-radio
           v-for="(treeItem, index) in treeOptions[level]"
-          :key="`radio-${innerValue[level - 1]}-${level}-${index}`"
+          :key="`radio-${level}-${index}`"
           :t-id="'scroll-to-' + treeItem.value"
           :t-class="'scroll-into-view ' + classPrefix + '__radio-item ' + tClassRightItem"
           :t-class-label="tClassRightItemLabel"
           icon="line"
           :value="treeItem.value"
+          :checked="treeItem.value === innerValue[level]"
           :disabled="treeItem.disabled"
           :max-label-row="1"
           borderless
@@ -84,7 +85,7 @@
       >
         <t-checkbox
           v-for="(treeItem, index) in treeOptions[level]"
-          :key="`checkbox-${innerValue[level - 1]}-${level}-${index}`"
+          :key="`checkbox-${level}-${index}`"
           :t-id="'scroll-to-' + treeItem.value"
           :t-class="'scroll-into-view ' + tClassRightItem"
           :t-class-label="tClassRightItemLabel"
@@ -92,6 +93,7 @@
           icon="line"
           :max-label-row="1"
           :value="treeItem.value"
+          :checked="(innerValue[level] || []).includes(treeItem.value)"
           :disabled="treeItem.disabled"
           borderless
         >
@@ -173,11 +175,13 @@ export default {
     },
     watch: {
       value: {
-        handler() {
-          this.buildTreeOptions();
-        },
+        handler: 'updateValue',
         deep: true,
         immediate: true,
+      },
+      customValue: {
+        handler: 'updateValue',
+        deep: true,
       },
       options: {
         handler() {
@@ -202,10 +206,17 @@ export default {
     },
     methods: {
       getTreeClass,
+      updateValue() {
+        this.innerValue = coalesce(this.value, this.dataValue, this.defaultValue);
+        this.buildTreeOptions();
+      },
       buildTreeOptions() {
         const { options, innerValue: value, customValue, multiple, keys } = this;
 
-        if (!options.length) return;
+        if (!options?.length) {
+          this.treeOptions = [];
+          return;
+        }
 
         const treeOptions = [];
 
@@ -224,12 +235,10 @@ export default {
           treeOptions.push(currentLevelOptions);
 
           const currentValue = coalesce(customValue?.[level], value?.[level]);
-          currentNode = currentValue
-            ? coalesce(
-                currentLevelOptions.find((child) => child.value === currentValue),
-                currentLevelOptions[0],
-              )
-            : currentLevelOptions[0];
+          const matchedNode = isDef(currentValue)
+            ? currentLevelOptions.find((child) => child.value === currentValue)
+            : undefined;
+          currentNode = coalesce(matchedNode, currentLevelOptions[0]);
         }
 
         const depth = getTreeDepth(options, keys?.children);
@@ -270,22 +279,26 @@ export default {
       },
 
       onRootChange(e) {
-        const { innerValue } = this;
-        const { value: itemValue } = e;
-
-        this.getScrollIntoView('none');
-        innerValue[0] = itemValue;
-
-        this._trigger('change', { value: innerValue, level: 0 });
+        const nextValue = [...this.innerValue];
+        nextValue[0] = e.value;
+        this.emitValueChange(nextValue, 0);
       },
 
       handleTreeClick(e) {
-        const { level, value: itemValue } = e.currentTarget.dataset;
-        const { innerValue } = this;
+        const { level, value } = e.currentTarget.dataset;
+        const nextValue = [...this.innerValue];
+        nextValue[level] = value;
+        this.emitValueChange(nextValue, 1);
+      },
 
-        innerValue[level] = itemValue;
+      // 派发新数组，受控时由父组件回写 value 触发重建；非受控时自行重建
+      emitValueChange(nextValue, level) {
         this.getScrollIntoView('none');
-        this._trigger('change', { value: innerValue, level: 1 });
+        this._trigger('change', { value: nextValue, level });
+        if (this._selfControlled) {
+          this.innerValue = nextValue;
+          this.buildTreeOptions();
+        }
       },
 
       handleChange({ level, type, value }) {

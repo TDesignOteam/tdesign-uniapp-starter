@@ -15,8 +15,8 @@
 </template>
 
 <script>
-import TTabPanel from '../../uni_modules/tdesign-uniapp/components/tab-panel/tab-panel.vue';
-import TTabs from '../../uni_modules/tdesign-uniapp/components/tabs/tabs.vue';
+import TTabPanel from '@tdesign/uniapp/tab-panel/tab-panel.vue';
+import TTabs from '@tdesign/uniapp/tabs/tabs.vue';
 
 import BaseDemo from './base/index.vue';
 import CustomDemo from './custom-adapter/index.vue';

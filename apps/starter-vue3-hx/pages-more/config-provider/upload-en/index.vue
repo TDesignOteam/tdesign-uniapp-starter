@@ -14,9 +14,9 @@
 </template>
 
 <script>
-import TConfigProvider from '../../../uni_modules/tdesign-uniapp/components/config-provider/config-provider.vue';
-import enUS from '../../../uni_modules/tdesign-uniapp/components/locale/en_US';
-import TUpload from '../../../uni_modules/tdesign-uniapp/components/upload/upload.vue';
+import TConfigProvider from '@tdesign/uniapp/config-provider/config-provider.vue';
+import enUS from '@tdesign/uniapp/locale/en_US';
+import TUpload from '@tdesign/uniapp/upload/upload.vue';
 
 export default {
   components: {

@@ -35,8 +35,8 @@
 </template>
 
 <script>
-import tTabPanel from '../../uni_modules/tdesign-uniapp/components/tab-panel/tab-panel.vue';
-import tTabs from '../../uni_modules/tdesign-uniapp/components/tabs/tabs.vue';
+import tTabPanel from '@tdesign/uniapp/tab-panel/tab-panel.vue';
+import tTabs from '@tdesign/uniapp/tabs/tabs.vue';
 
 import AgentDemo from './agent/index.vue';
 import BaseDemo from './base/index.vue';

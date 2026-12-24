@@ -14,10 +14,10 @@
 </template>
 
 <script>
-import { Toast } from '../../../uni_modules/tdesign-uniapp/components/index';
-import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
-import SkylineBehavior from '../../../uni_modules/tdesign-uniapp/components/mixins/skyline.js';
-import TToast from '../../../uni_modules/tdesign-uniapp/components/toast/toast.vue';
+import { Toast } from '@tdesign/uniapp';
+import TButton from '@tdesign/uniapp/button/button.vue';
+import SkylineBehavior from '@tdesign/uniapp/mixins/skyline.js';
+import TToast from '@tdesign/uniapp/toast/toast.vue';
 
 export default {
   components: {

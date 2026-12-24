@@ -30,8 +30,8 @@
 </template>
 
 <script>
-import TColorPicker from '../../../uni_modules/tdesign-uniapp/components/color-picker/color-picker.vue';
-import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
+import TColorPicker from '@tdesign/uniapp/color-picker/color-picker.vue';
+import TIcon from '@tdesign/uniapp/icon/icon.vue';
 export default {
   components: {
     TColorPicker,

@@ -45,9 +45,9 @@
 </template>
 
 <script>
-import TParagraph from '../../../uni_modules/tdesign-uniapp/components/paragraph/paragraph.vue';
-import TText from '../../../uni_modules/tdesign-uniapp/components/text/text.vue';
-import TTitle from '../../../uni_modules/tdesign-uniapp/components/title/title.vue';
+import TParagraph from '@tdesign/uniapp/paragraph/paragraph.vue';
+import TText from '@tdesign/uniapp/text/text.vue';
+import TTitle from '@tdesign/uniapp/title/title.vue';
 export default {
   components: {
     TText,

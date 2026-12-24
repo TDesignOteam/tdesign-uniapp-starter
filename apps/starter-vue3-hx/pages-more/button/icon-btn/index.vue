@@ -10,9 +10,9 @@
 </template>
 
 <script>
-import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
-import TLoading from '../../../uni_modules/tdesign-uniapp/components/loading/loading.vue';
-import SkylineBehavior from '../../../uni_modules/tdesign-uniapp/components/mixins/skyline.js';
+import TButton from '@tdesign/uniapp/button/button.vue';
+import TLoading from '@tdesign/uniapp/loading/loading.vue';
+import SkylineBehavior from '@tdesign/uniapp/mixins/skyline.js';
 
 export default {
   components: {

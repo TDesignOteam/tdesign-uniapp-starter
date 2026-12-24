@@ -17,7 +17,7 @@
 </template>
 
 <script>
-import TChatContent from '../../../uni_modules/tdesign-uniapp-chat/components/chat-content/chat-content.vue';
+import TChatContent from '@tdesign/uniapp-chat/chat-content/chat-content.vue';
 
 let title = '# Markdown功能测试 (H1标题)';
 

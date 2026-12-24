@@ -43,9 +43,9 @@
 </template>
 
 <script>
-import TBackTop from '../../../uni_modules/tdesign-uniapp/components/back-top/back-top.vue';
-import TPullDownRefresh from '../../../uni_modules/tdesign-uniapp/components/pull-down-refresh/pull-down-refresh.vue';
-import TSkeleton from '../../../uni_modules/tdesign-uniapp/components/skeleton/skeleton.vue';
+import TBackTop from '@tdesign/uniapp/back-top/back-top.vue';
+import TPullDownRefresh from '@tdesign/uniapp/pull-down-refresh/pull-down-refresh.vue';
+import TSkeleton from '@tdesign/uniapp/skeleton/skeleton.vue';
 export default {
   components: {
     TPullDownRefresh,

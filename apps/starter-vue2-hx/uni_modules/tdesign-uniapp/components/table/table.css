@@ -47,7 +47,7 @@
   box-sizing: border-box;
   overflow: hidden;
   min-width: 0;
-  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table__th {
   padding: var(--td-table-th-padding, 16rpx 24rpx);
@@ -63,8 +63,98 @@
 .t-table__th-content,
 .t-table__td-content {
   overflow: hidden;
+}
+.t-table__th-content--ellipsis,
+.t-table__td-content--ellipsis {
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.t-table__th-content--ellipsis > text,
+.t-table__td-content--ellipsis > text,
+.t-table__th-content--ellipsis > uni-text,
+.t-table__td-content--ellipsis > uni-text {
+  white-space: nowrap;
+}
+:deep(.t-table__popup--bottom),
+:deep(.t-table__popup--top) {
+  width: 100%;
+}
+:deep(.t-table__popup--center) {
+  width: 82.9vw;
+}
+:deep(.t-table__popup--left),
+:deep(.t-table__popup--right) {
+  width: 65%;
+  height: 100%;
+}
+.t-table__popup-inner {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.t-table__popup-inner--bottom,
+.t-table__popup-inner--top {
+  min-height: 26.8vh;
+  max-height: 71.4vh;
+  padding: var(--td-spacer-2, 32rpx);
+}
+.t-table__popup-inner--center {
+  max-height: 49.3vh;
+  padding: var(--td-spacer-4, 64rpx) var(--td-spacer-3, 48rpx);
+}
+.t-table__popup-inner--left,
+.t-table__popup-inner--right {
+  height: 100%;
+  padding: var(--td-spacer-2, 32rpx);
+}
+.t-table__popup-title {
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--td-text-color-primary, var(--td-font-gray-1, rgba(0, 0, 0, 0.9)));
+  font: var(--td-font-title-medium, 600 32rpx / 48rpx var(--td-font-family, PingFang SC, Microsoft YaHei, Arial Regular));
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.t-table__popup-title:empty {
+  display: none;
+}
+:deep(.t-table__popup-close) {
+  padding: var(--td-spacer-2, 32rpx);
+  color: var(--td-text-color-placeholder, var(--td-font-gray-3, rgba(0, 0, 0, 0.4)));
+}
+:deep(.t-table__popup-close--center) {
+  padding: var(--td-spacer, 16rpx);
+}
+.t-table__popup-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-top: var(--td-spacer-2, 32rpx);
+}
+.t-table__popup-content--with-close {
+  padding-top: calc(48rpx + var(--td-spacer-2, 32rpx));
+}
+.t-table__popup-content--center.t-table__popup-content--with-close {
+  padding-top: var(--td-spacer-2, 32rpx);
+}
+.t-table__popup-content-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  word-break: break-all;
+  color: var(--td-text-color-secondary, var(--td-font-gray-2, rgba(0, 0, 0, 0.6)));
+}
+.t-table__popup-title:not(:empty) + .t-table__popup-content {
+  padding-top: var(--td-spacer-2, 32rpx);
+}
+.t-table__popup-title:empty + .t-table__popup-content--center:not(.t-table__popup-content--with-close) {
+  padding-top: 0;
 }
 .t-table__empty-row {
   display: flex;
@@ -86,7 +176,7 @@
 .t-table__bottom-content {
   padding: 8px 12px;
   background-color: var(--td-bg-color-container, var(--td-font-white-1, #ffffff));
-  border-top: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-top: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table__loading--full {
   position: absolute;
@@ -119,18 +209,18 @@
   vertical-align: bottom;
 }
 .t-table--bordered {
-  border: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table--bordered .t-table__th,
 .t-table--bordered .t-table__td {
-  border-right: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-right: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table--bordered .t-table__th:last-child,
 .t-table--bordered .t-table__td:last-child {
   border-right: none;
 }
 .t-table--bordered .t-table__th {
-  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table--bordered .t-table__tr:last-child .t-table__td {
   border-bottom: none;
@@ -174,15 +264,15 @@
   border-bottom: none;
 }
 .t-table--rowspan-colspan.t-table--bordered .t-table__th {
-  border-right: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
-  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-right: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
+  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table--rowspan-colspan.t-table--bordered .t-table__td {
-  border-right: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
-  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-right: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
+  border-bottom: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table--rowspan-colspan.t-table--bordered .t-table__td:last-child {
-  border-right: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-right: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table__header--fixed {
   position: sticky;
@@ -227,7 +317,7 @@
   background-color: var(--td-bg-color-container, var(--td-font-white-1, #ffffff));
 }
 .t-table__row--fixed-bottom-first > .t-table__td {
-  border-top: 1px solid var(--td-table-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  border-top: 1px solid var(--td-table-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
 }
 .t-table__row--without-border-bottom > .t-table__td {
   border-bottom: none;
@@ -237,6 +327,7 @@
   position: sticky;
   z-index: 30;
   background-color: var(--td-bg-color-container, var(--td-font-white-1, #ffffff));
+  overflow: visible;
 }
 .t-table--column-fixed .t-table__cell--fixed-right {
   z-index: 31;
@@ -245,14 +336,12 @@
 .t-table--column-fixed .t-table__header--fixed .t-table__cell--fixed-right {
   background-color: var(--td-bg-color-secondarycontainer, var(--td-gray-color-1, #f3f3f3));
 }
-.t-table--column-fixed .t-table__cell--fixed-right-first {
-  border-left: 2px solid var(--td-table-fixed-cell-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
-}
 .t-table--column-fixed .t-table__cell--fixed-left-last::after,
 .t-table--column-fixed .t-table__cell--fixed-right-first::after {
   position: absolute;
   top: 0;
   bottom: 0;
+  width: 24px;
   content: '';
   transition: box-shadow 0.3s;
   pointer-events: none;
@@ -267,14 +356,8 @@
   transform: translateX(-100%);
 }
 .t-table__content--scrollable-to-left .t-table__cell--fixed-left-last::after {
-  border-right: 2px solid var(--td-table-fixed-cell-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  box-shadow: inset 8px 0 8px -4px var(--td-table-shadow-color);
 }
 .t-table__content--scrollable-to-right .t-table__cell--fixed-right-first::after {
-  border-left: 2px solid var(--td-table-fixed-cell-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
-}
-.t-table--bordered .t-table__content--scrollable-to-left .t-table__cell--fixed-left-last::after {
-  border-right: 4px solid var(--td-table-fixed-cell-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
-}
-.t-table--bordered .t-table__content--scrollable-to-right .t-table__cell--fixed-right-first::after {
-  border-left: 4px solid var(--td-table-fixed-cell-border-color, var(--td-component-border, var(--td-gray-color-4, #dddddd)));
+  box-shadow: inset -8px 0 8px -4px var(--td-table-shadow-color);
 }

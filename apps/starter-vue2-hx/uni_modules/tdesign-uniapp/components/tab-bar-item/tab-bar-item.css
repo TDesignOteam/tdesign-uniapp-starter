@@ -18,7 +18,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  border-left: 1px solid var(--td-tab-bar-border-color, var(--td-border-color, var(--td-gray-color-3, #e8e8e8)));
+  border-left: 1px solid var(--td-tab-bar-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
   transform: scaleX(0.5);
   top: 16rpx;
   bottom: 16rpx;
@@ -107,7 +107,7 @@
   box-sizing: border-box;
   content: ' ';
   pointer-events: none;
-  background-color: var(--td-tab-bar-spread-border-color, var(--td-border-color, var(--td-gray-color-3, #e8e8e8)));
+  background-color: var(--td-tab-bar-spread-border-color, var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8)));
   width: 80%;
   height: 1px;
   transform: translateY(0.5);

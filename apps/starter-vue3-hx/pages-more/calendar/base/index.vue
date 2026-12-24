@@ -5,8 +5,8 @@
   </view>
 </template>
 <script>
-import TCalendar from '../../../uni_modules/tdesign-uniapp/components/calendar/calendar.vue';
-import TCell from '../../../uni_modules/tdesign-uniapp/components/cell/cell.vue';
+import TCalendar from '@tdesign/uniapp/calendar/calendar.vue';
+import TCell from '@tdesign/uniapp/cell/cell.vue';
 
 import { formatTimestamp } from '../computed';
 

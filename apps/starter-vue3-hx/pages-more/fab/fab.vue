@@ -81,9 +81,9 @@
 </template>
 
 <script>
-import TButton from '../../uni_modules/tdesign-uniapp/components/button/button.vue';
-import { handlePageScroll } from '../../uni_modules/tdesign-uniapp/components/mixins/page-scroll';
-import TSkeleton from '../../uni_modules/tdesign-uniapp/components/skeleton/skeleton.vue';
+import TButton from '@tdesign/uniapp/button/button.vue';
+import { handlePageScroll } from '@tdesign/uniapp/mixins/page-scroll';
+import TSkeleton from '@tdesign/uniapp/skeleton/skeleton.vue';
 
 import AdvanceDemo from './advance/index.vue';
 import BaseDemo from './base/index.vue';

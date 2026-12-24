@@ -8,10 +8,10 @@
 </template>
 
 <script>
-import { Toast } from '../../../uni_modules/tdesign-uniapp/components/index';
-import TToast from '../../../uni_modules/tdesign-uniapp/components/toast/toast.vue';
+import { Toast } from '@tdesign/uniapp';
+import TToast from '@tdesign/uniapp/toast/toast.vue';
 
-import TChatActionbar from '../../../uni_modules/tdesign-uniapp-chat/components/chat-actionbar/chat-actionbar.vue';
+import TChatActionbar from '@tdesign/uniapp-chat/chat-actionbar/chat-actionbar.vue';
 
 export default {
   components: {

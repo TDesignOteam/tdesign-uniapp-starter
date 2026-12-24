@@ -11,8 +11,8 @@
 </template>
 
 <script>
-import TNavbar from '../../../uni_modules/tdesign-uniapp/components/navbar/navbar.vue';
-import TSearch from '../../../uni_modules/tdesign-uniapp/components/search/search.vue';
+import TNavbar from '@tdesign/uniapp/navbar/navbar.vue';
+import TSearch from '@tdesign/uniapp/search/search.vue';
 export default {
   components: {
     TNavbar,

@@ -18,8 +18,8 @@
 </template>
 
 <script>
-import TComment from '../../../uni_modules/tdesign-uniapp/components/comment/comment.vue';
-import TTag from '../../../uni_modules/tdesign-uniapp/components/tag/tag.vue';
+import TComment from '@tdesign/uniapp/comment/comment.vue';
+import TTag from '@tdesign/uniapp/tag/tag.vue';
 
 export default {
   components: {

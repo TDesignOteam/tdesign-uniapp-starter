@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import TRadio from '../../../uni_modules/tdesign-uniapp/components/radio/radio.vue';
+import TRadio from '@tdesign/uniapp/radio/radio.vue';
 export default {
   components: {
     TRadio,

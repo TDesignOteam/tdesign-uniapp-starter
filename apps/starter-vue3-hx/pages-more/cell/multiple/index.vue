@@ -40,10 +40,10 @@
 </template>
 
 <script>
-import TBadge from '../../../uni_modules/tdesign-uniapp/components/badge/badge.vue';
-import TCell from '../../../uni_modules/tdesign-uniapp/components/cell/cell.vue';
-import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
-import TSwitch from '../../../uni_modules/tdesign-uniapp/components/switch/switch.vue';
+import TBadge from '@tdesign/uniapp/badge/badge.vue';
+import TCell from '@tdesign/uniapp/cell/cell.vue';
+import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import TSwitch from '@tdesign/uniapp/switch/switch.vue';
 
 export default {
   components: {

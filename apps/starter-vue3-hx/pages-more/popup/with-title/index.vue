@@ -17,8 +17,8 @@
 </template>
 
 <script>
-import TButton from '../../../uni_modules/tdesign-uniapp/components/button/button.vue';
-import TPopup from '../../../uni_modules/tdesign-uniapp/components/popup/popup.vue';
+import TButton from '@tdesign/uniapp/button/button.vue';
+import TPopup from '@tdesign/uniapp/popup/popup.vue';
 export default {
   components: {
     TPopup,

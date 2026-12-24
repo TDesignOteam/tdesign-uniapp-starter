@@ -15,8 +15,8 @@
 </template>
 
 <script>
-import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
-import TText from '../../../uni_modules/tdesign-uniapp/components/text/text.vue';
+import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import TText from '@tdesign/uniapp/text/text.vue';
 export default {
   components: {
     TText,

@@ -3,7 +3,7 @@
     <t-swipe-cell>
       <t-cell title="左滑单操作" note="辅助信息" :bordered="false" />
       <template #right>
-        <view class="btn delete-btn" @click="onDelete"> 删除 </view>
+        <view class="btn delete-btn" @click="onDelete">删除</view>
       </template>
     </t-swipe-cell>
 
@@ -16,7 +16,7 @@
         image="https://tdesign.gtimg.com/mobile/demos/avatar1.png"
       />
       <template #right>
-        <view class="btn delete-btn" @click="onDelete"> 删除 </view>
+        <view class="btn delete-btn" @click="onDelete">删除</view>
       </template>
     </t-swipe-cell>
 
@@ -28,9 +28,9 @@
       <t-cell title="左滑多操作" note="辅助信息" :bordered="false" />
       <template #right>
         <view class="btn-wrapper">
-          <view class="btn favor-btn" @click="onFavor"> 收藏 </view>
-          <view class="btn edit-btn" @click="onEdit"> 编辑 </view>
-          <view class="btn delete-btn" @click="onDelete"> 删除 </view>
+          <view class="btn favor-btn" @click="onFavor">收藏</view>
+          <view class="btn edit-btn" @click="onEdit">编辑</view>
+          <view class="btn delete-btn" @click="onDelete">删除</view>
         </view>
       </template>
     </t-swipe-cell>
@@ -38,8 +38,8 @@
 </template>
 
 <script>
-import TCell from '../../../uni_modules/tdesign-uniapp/components/cell/cell.vue';
-import TSwipeCell from '../../../uni_modules/tdesign-uniapp/components/swipe-cell/swipe-cell.vue';
+import TCell from '@tdesign/uniapp/cell/cell.vue';
+import TSwipeCell from '@tdesign/uniapp/swipe-cell/swipe-cell.vue';
 export default {
   components: {
     TSwipeCell,
@@ -103,8 +103,8 @@ export default {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 120rpx;
   height: 100%;
+  padding: 0 32rpx;
   color: white;
 }
 

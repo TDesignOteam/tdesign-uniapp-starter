@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import TProgress from '../../../uni_modules/tdesign-uniapp/components/progress/progress.vue';
+import TProgress from '@tdesign/uniapp/progress/progress.vue';
 export default {
   components: {
     TProgress,

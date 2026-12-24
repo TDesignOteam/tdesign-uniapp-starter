@@ -52,11 +52,11 @@
 </template>
 
 <script>
-import { Toast } from '../../../uni_modules/tdesign-uniapp/components/index';
-import TIcon from '../../../uni_modules/tdesign-uniapp/components/icon/icon.vue';
-import TToast from '../../../uni_modules/tdesign-uniapp/components/toast/toast.vue';
+import { Toast } from '@tdesign/uniapp';
+import TIcon from '@tdesign/uniapp/icon/icon.vue';
+import TToast from '@tdesign/uniapp/toast/toast.vue';
 
-import TChatSender from '../../../uni_modules/tdesign-uniapp-chat/components/chat-sender/chat-sender.vue';
+import TChatSender from '@tdesign/uniapp-chat/chat-sender/chat-sender.vue';
 
 export default {
   components: {

@@ -26,8 +26,8 @@
 </template>
 
 <script>
-import { prefix } from '../../../tdesign-uniapp/components/common/config';
-import { uniComponent } from '../../../tdesign-uniapp/components/common/src/index';
+import { prefix } from '@tdesign/uniapp/common/config';
+import { uniComponent } from '@tdesign/uniapp/common/src/index';
 
 // 循环引用，未真正使用！
 import chatMarkdownNode from '../chat-markdown-node/chat-markdown-node';

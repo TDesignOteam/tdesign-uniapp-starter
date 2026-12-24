@@ -57,11 +57,11 @@ importers:
         specifier: 3.0.0-4080420251103001
         version: 3.0.0-4080420251103001(postcss@8.4.49)(rollup@4.58.0)(vue@3.5.28(typescript@5.5.4))
       '@tdesign/uniapp':
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.1.0
+        version: 1.1.0
       '@tdesign/uniapp-chat':
         specifier: latest
-        version: 0.2.2
+        version: 1.0.0
       dayjs:
         specifier: ^1.11.13
         version: 1.11.19
@@ -1250,6 +1250,7 @@ packages:
   '@intlify/message-resolver@9.1.9':
     resolution: {integrity: sha512-Lx/DBpigeK0sz2BBbzv5mu9/dAlt98HxwbG7xLawC3O2xMF9MNWU5FtOziwYG6TDIjNq0O/3ZbOJAxwITIWXEA==}
     engines: {node: '>= 10'}
+    deprecated: no longer supported. it is only used by vue-i18n 9.0 and 9.1. please migrate to vue-i18n v11. about maintenance status, see https://vue-i18n.intlify.dev/guide/maintenance.html
 
   '@intlify/runtime@9.1.9':
     resolution: {integrity: sha512-XgPw8+UlHCiie3fI41HPVa/VDJb3/aSH7bLhY1hJvlvNV713PFtb4p4Jo+rlE0gAoMsMCGcsiT982fImolSltg==}
@@ -1730,11 +1731,11 @@ packages:
     peerDependencies:
       eslint: '>=8.40.0'
 
-  '@tdesign/uniapp-chat@0.2.2':
-    resolution: {integrity: sha512-utg/aQOMyJv8fyy10PNg8JAqiilOhKYF0BstZYwU5BG+AAse5H9uxnBjeF0rv81V3qCWq2l00f24gRdGSu9wuA==}
-
   '@tdesign/uniapp-chat@0.2.4':
     resolution: {integrity: sha512-Rn99uWlcJUbyD7PW7GAQ6xDj8CuHg68FQYKFQAUF1sziW4go9y5fF31f+d49e2nFnvzPz7UcooJ7Y5AXpcX8xg==}
+
+  '@tdesign/uniapp-chat@1.0.0':
+    resolution: {integrity: sha512-Dq6pLZZzSvD+7mf8uydoHz7963Iqty0z8ocMfhzTXw/qI1EaVLc28b+NM9wwoUcsYjMZ1oLyZFDR7TOlswfMpQ==}
 
   '@tdesign/uniapp@0.10.1':
     resolution: {integrity: sha512-7Gn/KmDn2reKwnlmRpYMcDVPvOK/l7DP8BcmSBOjMJb9yplK9hll8we1zOjQ9UnFy1hiDORSiRDW5FMUtlIGWg==}
@@ -1742,8 +1743,8 @@ packages:
   '@tdesign/uniapp@0.7.3':
     resolution: {integrity: sha512-9rEClT6bUWwZw5tt+vmNU5rW0jPVJhJlsl8Dxvmmf9iyyLhdk9bGVfz9DeH+R3kykAIft0rz4l2lAjsolpIYkQ==}
 
-  '@tdesign/uniapp@1.0.0':
-    resolution: {integrity: sha512-QWJKTs4LUS1TOyIX6LYm8Ot0EGq2NCp1TjUjS7mBslkfh3PYwco76PI3Z6ueUP6YpPV8pVGWIAoKXiz+bF6sjw==}
+  '@tdesign/uniapp@1.1.0':
+    resolution: {integrity: sha512-xgYZaSQd/EDEbhPRnVNFdLwFYdJVV43RgNBo0jX5ihSuFVCh/YyyLGgq6zpdC5KRhPgt7wNcGX/m7Bet5GLs0Q==}
 
   '@tootallnate/once@1.1.2':
     resolution: {integrity: sha512-RbzJvlNzmRq5c3O09UipeuXno4tA1FE6ikOjxZK0tuxVv3412l64l5t1W5pj4+rJq9vpkm/kwiR07aZXnsKPxw==}
@@ -2003,6 +2004,7 @@ packages:
 
   '@ungap/structured-clone@1.3.0':
     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
+    deprecated: Potential CWE-502 - Update to 1.3.1 or higher
 
   '@vitejs/plugin-legacy@5.3.2':
     resolution: {integrity: sha512-8moCOrIMaZ/Rjln0Q6GsH6s8fAt1JOI3k8nmfX4tXUxE5KAExVctSyOBk+A25GClsdSWqIk2yaUthH3KJ2X4tg==}
@@ -2705,6 +2707,7 @@ packages:
   cron-parser@4.9.0:
     resolution: {integrity: sha512-p0SaNjrHOnQeR8/VnfGbmg9te2kfyYSQ7Sc/j/6DtPL3JQvKxmjO9TSjNFpujqV3vEYYBvNNvXSxzyksBWAx1Q==}
     engines: {node: '>=12.0.0'}
+    deprecated: v4 is no longer maintained, upgrade to v5
 
   croner@9.1.0:
     resolution: {integrity: sha512-p9nwwR4qyT5W996vBZhdvBCnMhicY5ytZkR4D1Xj0wuTDEiMnjwR57Q3RXYY/s0EpX6Ay3vgIcfaR+ewGHsi+g==}
@@ -3580,7 +3583,7 @@ packages:
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
-    deprecated: Glob versions prior to v9 are no longer supported
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-modules@2.0.0:
     resolution: {integrity: sha512-NGbfmJBp9x8IxyJSd1P+otYK8vonoJactOogrVfFRIAEY1ukil8RSKDz2Yo7wh1oihl51l/r6W4epkeKJHqL8A==}
@@ -3773,6 +3776,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   imapflow@1.4.6:
@@ -5817,9 +5821,11 @@ packages:
   tar@6.2.1:
     resolution: {integrity: sha512-DZ4yORTwrbTj/7MZYq2w+/ZFdI6OZ/f9SFHR+71gIVUZhOQPHzVCLpvRnPgyaMpfWxxk/4ONva3GQSyNIKRv6A==}
     engines: {node: '>=10'}
+    deprecated: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   tdesign-uniapp@0.5.9:
     resolution: {integrity: sha512-tKC+V9ckW4dwNvfE132u7j3Kw31JVi3uYN4hgdDjh0gSAIxNF3xkt+vET5vm74ClTZjApPpTJslVUEaRg/q/bA==}
+    deprecated: This package has been renamed to @tdesign/uniapp. Please install @tdesign/uniapp instead. See https://tdesign.tencent.com/uniapp/getting-started/ for more details.
 
   terminal-link@2.1.1:
     resolution: {integrity: sha512-un0FmiRUQNr5PJqy9kP7c40F5BOfpGlYTrxonDChEZB7pzZxRNp/bt+ymiy9/npwXya9KH99nJ/GXFIiUkYGFQ==}
@@ -6104,7 +6110,7 @@ packages:
 
   uuid@3.4.0:
     resolution: {integrity: sha512-HjSDRw6gZE5JMggctHBcjVak08+KEVhSIiDzFnT9S9aegmp85S/bReBVTb4QTFaRNptJ9kuYaNhnbNEOkbKb/A==}
-    deprecated: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   v8-compile-cache@2.4.0:
@@ -6171,6 +6177,7 @@ packages:
   vue-i18n@9.14.5:
     resolution: {integrity: sha512-0jQ9Em3ymWngyiIkj0+c/k7WgaPO+TNzjKSNq9BvBQaKJECqn9cd9fL4tkDhB5G1QBskGl9YxxbDAhgbFtpe2g==}
     engines: {node: '>= 16'}
+    deprecated: v9 and v10 no longer supported. please migrate to v11. about maintenance status, see https://vue-i18n.intlify.dev/guide/maintenance.html
     peerDependencies:
       vue: ^3.0.0
 
@@ -6222,6 +6229,7 @@ packages:
   whatwg-encoding@3.1.1:
     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
     engines: {node: '>=18'}
+    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 
   whatwg-mimetype@2.3.0:
     resolution: {integrity: sha512-M4yMwr6mAnQz76TbJm914+gPpB/nCwvZbJU28cUD6dR004SAxDLOOSUaB1JDRqLtaOV/vi0IC5lEAGFgrjGv/g==}
@@ -8588,7 +8596,7 @@ snapshots:
       '@plugin-light/const': 0.1.6
       '@plugin-light/shared': 1.0.27
       '@tdesign/uniapp': 0.7.3
-      '@tdesign/uniapp-chat': 0.2.2
+      '@tdesign/uniapp-chat': 0.2.4
       axios: 1.18.1
       t-comm: 3.3.32
     transitivePeerDependencies:
@@ -8598,13 +8606,13 @@ snapshots:
   '@plugin-light/const@0.1.6':
     dependencies:
       '@tdesign/uniapp': 0.7.3
-      '@tdesign/uniapp-chat': 0.2.2
+      '@tdesign/uniapp-chat': 0.2.4
 
   '@plugin-light/shared@1.0.27':
     dependencies:
       '@plugin-light/const': 0.1.6
       '@tdesign/uniapp': 0.7.3
-      '@tdesign/uniapp-chat': 0.2.2
+      '@tdesign/uniapp-chat': 0.2.4
       axios: 1.18.1
       croner: 9.1.0
       imapflow: 1.4.6
@@ -8779,15 +8787,15 @@ snapshots:
       estraverse: 5.3.0
       picomatch: 4.0.3
 
-  '@tdesign/uniapp-chat@0.2.2': {}
-
   '@tdesign/uniapp-chat@0.2.4': {}
+
+  '@tdesign/uniapp-chat@1.0.0': {}
 
   '@tdesign/uniapp@0.10.1': {}
 
   '@tdesign/uniapp@0.7.3': {}
 
-  '@tdesign/uniapp@1.0.0': {}
+  '@tdesign/uniapp@1.1.0': {}
 
   '@tootallnate/once@1.1.2': {}
 

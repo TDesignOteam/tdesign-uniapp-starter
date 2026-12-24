@@ -30,7 +30,7 @@
 </template>
 
 <script>
-// import TSkeleton from '../../uni_modules/tdesign-uniapp/components/skeleton/skeleton.vue';
+// import TSkeleton from '@tdesign/uniapp/skeleton/skeleton.vue';
 import AnimationDemo from './animation/index.vue';
 import CellGroup from './cell-group/index.vue';
 import GridDemo from './grid/index.vue';

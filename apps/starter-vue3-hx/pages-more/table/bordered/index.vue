@@ -14,8 +14,8 @@
 </template>
 
 <script>
-import SkylineBehavior from '../../../uni_modules/tdesign-uniapp/components/mixins/skyline.js';
-import TTable from '../../../uni_modules/tdesign-uniapp/components/table/table.vue';
+import SkylineBehavior from '@tdesign/uniapp/mixins/skyline.js';
+import TTable from '@tdesign/uniapp/table/table.vue';
 
 export default {
   components: {
