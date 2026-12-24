@@ -44,6 +44,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 20
+          # setup-node v5 默认启用包管理器缓存，会去找根 pnpm-lock.yaml（大仓根没有）
+          package-manager-cache: false
 
       - name: Build CLI apps
         run: |
