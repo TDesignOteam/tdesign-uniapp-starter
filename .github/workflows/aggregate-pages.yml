@@ -54,7 +54,7 @@ jobs:
           done
           # vue2-cli 的 lockfile 仍锁 @tdesign/uniapp 0.7.3，而 comment 示例需要 1.1.0；
           # 预览站点在 CI 工作区显式装 1.1.0（不提交 lockfile 变更）
-          (cd apps/starter-vue2-cli && pnpm add --no-save @tdesign/uniapp@1.1.0 && pnpm run build:h5)
+          (cd apps/starter-vue2-cli && pnpm add @tdesign/uniapp@1.1.0 && pnpm run build:h5)
 
       - name: Assemble site
         run: node scripts/build-site.mjs
