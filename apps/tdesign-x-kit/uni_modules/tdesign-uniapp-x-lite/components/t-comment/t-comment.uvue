@@ -1,0 +1,55 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-avatar v-if="avatar.length > 0" class="t-comment__avatar" :icon="avatar" size="medium"></t-avatar>
+    <view class="t-comment__body">
+      <text class="t-comment__author">{{ author }}</text>
+      <text class="t-comment__content">{{ content }}</text>
+      <text class="t-comment__datetime">{{ datetime }}</text>
+      <text v-if="reply.length > 0" class="t-comment__reply">{{ reply }}</text>
+      <view class="t-comment__actions">
+        <text v-for="(a, i) in actionList" :key="i" class="t-comment__action" @click="onAction(i)">{{ a }}</text>
+      </view>
+      <text v-if="folds.length > 0" class="t-comment__folds" @click="onFolds">{{ foldsText }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Comment — 按 comment.less 的 author/content/datetime/actions/reply 令牌重写。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  author: { type: String, default: '' },
+  avatar: { type: String, default: '' },
+  content: { type: String, default: '' },
+  datetime: { type: String, default: '' },
+  reply: { type: String, default: '' },
+  actions: { type: String, default: '' },
+  folds: { type: String, default: '' },
+  defaultFolds: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['actions', 'folds']);
+const actionList = computed<Array<string>>(() => props.actions.length > 0 ? props.actions.split(',') : []);
+const expanded = ref<boolean>(props.defaultFolds === 'expanded');
+const foldsText = computed<string>(() => expanded.value ? '收起' : '展开回复');
+const rootClass = computed<string>(() => 't-comment' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function onAction(i: number): void { emit('actions', i.toString()); }
+function onFolds(): void {
+  expanded.value = !expanded.value;
+  emit('folds', expanded.value ? 'expanded' : 'collapsed');
+}
+</script>
+
+<style>
+.t-comment { flex-direction: row; padding: 24rpx 32rpx 8rpx 32rpx; background-color: #ffffff; }
+.t-comment__avatar { margin-right: 24rpx; }
+.t-comment__body { flex: 1; flex-direction: column; }
+.t-comment__author { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-bottom: 8rpx; }
+.t-comment__content { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-comment__datetime { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-top: 8rpx; }
+.t-comment__reply { font-size: 24rpx; color: rgba(0, 0, 0, 0.6); margin-top: 8rpx; }
+.t-comment__actions { flex-direction: row; margin-top: 8rpx; }
+.t-comment__action { font-size: 24rpx; color: rgba(0, 0, 0, 0.6); margin-right: 20px; }
+.t-comment__folds { font-size: 24rpx; color: #0052d9; margin-top: 8rpx; }
+</style>

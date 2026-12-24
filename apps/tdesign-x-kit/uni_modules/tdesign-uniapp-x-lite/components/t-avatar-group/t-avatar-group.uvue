@@ -1,0 +1,42 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-avatar v-for="(a, i) in shown" :key="i" :icon="a" :size="size" :shape="shape" :style="avatarStyle(i)"></t-avatar>
+    <view v-if="hasCollapse" :class="collapseClass" @click="onCollapse">
+      <text class="t-avatar-group__collapse-text">{{ collapseText }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign AvatarGroup — 官方用 CSS 变量 + .generate-z-index 循环生成层叠；UTS 下用内联 z-index/margin 计算。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  avatars: { type: String, default: '' },
+  cascading: { type: String, default: 'left-up' },
+  collapseAvatar: { type: String, default: '' },
+  max: { type: Number, default: 0 },
+  shape: { type: String, default: 'circle' },
+  size: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['collapsedItemClick', 'change']);
+const all = computed<Array<string>>(() => props.avatars.length === 0 ? [] : props.avatars.split(','));
+const shown = computed<Array<string>>(() => props.max > 0 && all.value.length > props.max ? all.value.slice(0, props.max) : all.value);
+const hasCollapse = computed<boolean>(() => props.max > 0 && all.value.length > props.max);
+const collapseText = computed<string>(() => props.collapseAvatar.length > 0 ? props.collapseAvatar : '+' + (all.value.length - props.max).toString());
+const rootClass = computed<string>(() => 't-avatar-group t-avatar-group--' + props.cascading + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const collapseClass = computed<string>(() => 't-avatar-group__collapse t-avatar-group__collapse--' + props.shape);
+function avatarStyle(i: number): string {
+  const z: number = props.cascading === 'right-up' ? i : (50 - i);
+  return 'margin-left: ' + (i === 0 ? '0' : '-16rpx') + '; z-index: ' + z.toString() + ';';
+}
+function onCollapse(): void { emit('collapsedItemClick'); emit('change', all.value.length); }
+</script>
+
+<style>
+.t-avatar-group { flex-direction: row; align-items: center; }
+.t-avatar-group__collapse { width: 80rpx; height: 80rpx; border-radius: 50%; background-color: #f3f3f3; align-items: center; justify-content: center; margin-left: -16rpx; }
+.t-avatar-group__collapse--round { border-radius: 12rpx; }
+.t-avatar-group__collapse-text { font-size: 24rpx; color: #00000099; }
+</style>

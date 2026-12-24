@@ -1,0 +1,79 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-popup :visible="visible || shown" placement="center" @visible-change="onVisible">
+      <view class="t-image-viewer__body" :style="'background-color: ' + bg + ';'">
+        <text v-if="showIndex" class="t-image-viewer__index">{{ indexText }}</text>
+        <image class="t-image-viewer__image" :style="'transform: scale(' + zoom.toString() + ')'" :src="current" :mode="imageMode"></image>
+        <view class="t-image-viewer__actions">
+          <t-icon v-if="closeBtn" name="close" size="48rpx" color="#ffffff" @click="onClose"></t-icon>
+          <t-icon v-if="deleteBtn" name="delete" size="48rpx" color="#ffffff" @click="onDelete"></t-icon>
+        </view>
+        <view class="t-image-viewer__nav">
+          <text class="t-image-viewer__nav-btn" @click="onStep(-1)">上一张</text>
+          <text class="t-image-viewer__nav-btn" @click="onStep(1)">下一张</text>
+          <text class="t-image-viewer__nav-btn" @click="onZoom(1)">放大</text>
+          <text class="t-image-viewer__nav-btn" @click="onZoom(-1)">缩小</text>
+        </view>
+      </view>
+    </t-popup>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign ImageViewer — 复用 t-popup 全屏预览 + 图片切换；页码/关闭/删除事件链。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  defaultVisible: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  images: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  initialIndex: { type: Number, default: 0 },
+  showIndex: { type: Boolean, default: false },
+  closeBtn: { type: Boolean, default: false },
+  deleteBtn: { type: Boolean, default: false },
+  backgroundColor: { type: String, default: '' },
+  lazy: { type: Boolean, default: true },
+  maxZoom: { type: Number, default: 3 },
+  usingCustomNavbar: { type: Boolean, default: false },
+  imageProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const imageMode = computed<string>(() => {
+  const m = props.imageProps.getString('mode');
+  return m == null || m.length === 0 ? 'aspectFit' : m;
+});
+const emit = defineEmits(['close', 'delete', 'change', 'index-change', 'update:visible']);
+const index = ref<number>(props.initialIndex);
+const shown = ref<boolean>(props.defaultVisible);
+const zoom = ref<number>(1);
+function onZoom(d: number): void {
+  let z: number = zoom.value + d * 0.5;
+  if (z < 1) z = 1;
+  if (z > props.maxZoom) z = props.maxZoom;
+  zoom.value = z;
+}
+const list = computed<Array<string>>(() => props.images.length > 0 ? props.images.split(',') : []);
+const current = computed<string>(() => list.value.length > 0 ? list.value[index.value] : '');
+const bg = computed<string>(() => props.backgroundColor.length > 0 ? props.backgroundColor : '#000000e6');
+const indexText = computed<string>(() => (index.value + 1).toString() + '/' + list.value.length.toString());
+const rootClass = computed<string>(() => 't-image-viewer' + (props.lazy ? ' t-image-viewer--lazy' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function onClose(): void { shown.value = false; emit('close'); emit('update:visible', false); }
+function onDelete(): void { emit('delete', index.value); }
+function onStep(d: number): void {
+  if (list.value.length === 0) return;
+  index.value = (index.value + d + list.value.length) % list.value.length;
+  emit('change', index.value);
+  emit('index-change', index.value);
+}
+function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('close'); }
+</script>
+
+<style>
+.t-image-viewer { flex-direction: column; height: 1px; }
+.t-image-viewer__body { width: 600rpx; height: 700rpx; align-items: center; justify-content: center; border-radius: 24rpx; }
+.t-image-viewer__image { width: 100%; height: 80%; }
+.t-image-viewer__index { font-size: 28rpx; color: #ffffff; margin-bottom: 16rpx; }
+.t-image-viewer__actions { flex-direction: row; margin-top: 16rpx; }
+.t-image-viewer__nav { flex-direction: row; margin-top: 16rpx; }
+.t-image-viewer__nav-btn { font-size: 26rpx; color: #ffffff; margin-left: 24rpx; margin-right: 24rpx; }
+</style>

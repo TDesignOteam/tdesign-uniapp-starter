@@ -1,0 +1,113 @@
+<template>
+  <view :class="rootClass" :style="rootStyle + '; ' + customStyle" @click="handleTap">
+    <view v-if="loading" :class="loadingClass"></view>
+    <t-icon v-else-if="iconName.length > 0" class="t-switch__icon" :name="iconName" :size="iconSize"></t-icon>
+    <view v-else :class="thumbClass"></view>
+    <text v-if="labelText.length > 0" :class="labelClass">{{ labelText }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Switch — 按 switch.less 的 size/checked/disabled/label/loading 令牌与 _example 5 类示例重写。
+ * 官方 label/icon/customValue 为数组，UTS 下用逗号分隔字符串承载，扁平别名 labelOn/labelOff 等保留兼容。
+ */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  label: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  customValue: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  value: { type: Boolean, default: false },
+  defaultValue: { type: Boolean, default: false },
+  size: { type: String, default: 'medium' },
+  labelOn: { type: String, default: '' },
+  labelOff: { type: String, default: '' },
+  iconOn: { type: String, default: '' },
+  iconOff: { type: String, default: '' },
+  color: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+});
+const emit = defineEmits(['change', 'update:value']);
+const innerValue = ref<boolean>(props.value || props.defaultValue);
+watch(() => props.value, (v: boolean) => { innerValue.value = v; });
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-switch', 't-switch--size-' + props.size, 't-switch--' + props.size];
+  if (!innerValue.value) list.push('t-switch--plain');
+  if (innerValue.value) list.push('t-switch--checked');
+  if (props.disabled) list.push('t-switch--disabled');
+  if (props.loading) list.push('t-switch--loading');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => innerValue.value && props.color.length > 0 ? 'background-color: ' + props.color : '');
+const iconPair = computed<Array<string>>(() => props.icon.length > 0 ? props.icon.split(',') : [props.iconOn, props.iconOff]);
+const iconName = computed<string>(() => innerValue.value ? (iconPair.value.length > 0 ? iconPair.value[0] : '') : (iconPair.value.length > 1 ? iconPair.value[1] : ''));
+const iconSize = computed<string>(() => props.size === 'small' ? '32rpx' : (props.size === 'large' ? '48rpx' : '40rpx'));
+const thumbClass = computed<string>(() => {
+  const list: string[] = ['t-switch__thumb', 't-switch__thumb--size-' + props.size];
+  if (innerValue.value) list.push('t-switch__thumb--checked-' + props.size);
+  return list.join(' ');
+});
+const loadingClass = computed<string>(() => 't-switch__loading t-switch__loading--size-' + props.size);
+const labelClass = computed<string>(() => 't-switch__label t-switch__label--size-' + props.size + (innerValue.value ? ' t-switch__label--checked' : ''));
+const labelPair = computed<Array<string>>(() => props.label.length > 0 ? props.label.split(',') : [props.labelOn, props.labelOff]);
+const labelText = computed<string>(() => innerValue.value ? (labelPair.value.length > 0 ? labelPair.value[0] : '') : (labelPair.value.length > 1 ? labelPair.value[1] : ''));
+function handleTap(): void {
+  if (props.disabled || props.loading) return;
+  const next = !innerValue.value;
+  innerValue.value = next;
+  emit('change', next);
+  emit('update:value', next);
+}
+</script>
+
+<style>
+
+/* 官方 switch.less __label / __icon / --plain 令牌 */
+.t-switch__label { font-size: 28rpx; color: #dddddd; }
+.t-switch__label--size-small { font-size: 24rpx; }
+.t-switch__label--size-large { font-size: 32rpx; }
+.t-switch__label--checked { color: #0052d9; }
+.t-switch__icon { font-size: 40rpx; }
+.t-switch__icon--small { font-size: 32rpx; }
+.t-switch__icon--large { font-size: 48rpx; }
+.t-switch--plain { background-color: #dddddd; }
+
+
+/* 官方 switch.less 尺寸/形态类 */
+.t-switch--small { width: 78rpx; height: 48rpx; }
+.t-switch--medium { width: 90rpx; height: 56rpx; }
+.t-switch--large { width: 104rpx; height: 64rpx; }
+.t-switch--plain { background-color: #dddddd; }
+
+.t-switch { flex-direction: row; align-items: center; background-color: #dddddd; }
+.t-switch--size-medium { width: 90rpx; height: 56rpx; border-radius: 28rpx; padding-left: 6rpx; padding-right: 6rpx; }
+.t-switch--size-small { width: 78rpx; height: 48rpx; border-radius: 24rpx; padding-left: 6rpx; padding-right: 6rpx; }
+.t-switch--size-large { width: 104rpx; height: 64rpx; border-radius: 32rpx; padding-left: 6rpx; padding-right: 6rpx; }
+.t-switch--checked { background-color: #0052d9; }
+.t-switch--disabled { opacity: 0.4; }
+.t-switch__thumb { background-color: #ffffff; }
+.t-switch__thumb--size-medium { width: 44rpx; height: 44rpx; border-radius: 22rpx; }
+.t-switch__thumb--size-small { width: 36rpx; height: 36rpx; border-radius: 18rpx; }
+.t-switch__thumb--size-large { width: 52rpx; height: 52rpx; border-radius: 26rpx; }
+.t-switch__thumb--checked-medium { margin-left: 34rpx; }
+.t-switch__thumb--checked-small { margin-left: 30rpx; }
+.t-switch__thumb--checked-large { margin-left: 40rpx; }
+.t-switch__thumb--plain { margin-left: 10rpx; }
+.t-switch__label { font-size: 28rpx; color: #dddddd; margin-left: 8rpx; }
+.t-switch__label--size-small { font-size: 24rpx; }
+.t-switch__label--size-large { font-size: 32rpx; }
+.t-switch__label--checked { color: #0052d9; }
+.t-switch__loading { width: 28rpx; height: 28rpx; border-radius: 14rpx; border-width: 4rpx; border-style: solid; border-color: #0052d9; }
+.t-switch__loading--size-small { width: 24rpx; height: 24rpx; border-radius: 12rpx; }
+.t-switch__loading--size-large { width: 32rpx; height: 32rpx; border-radius: 16rpx; }
+
+/* #ifdef WEB */
+.t-switch { transition: all 0.3s ease; }
+.t-switch__thumb { transition: all 0.3s ease; }
+.t-switch__loading { animation: t-rotate 0.8s linear infinite; }
+/* #endif */
+</style>

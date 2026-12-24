@@ -1,0 +1,54 @@
+<template>
+  <view v-if="!hidden" :class="rootClass" :style="customStyle" @click="toTop">
+    <view class="t-back-top__icon">
+      <t-icon :name="iconName" size="44rpx" :color="contentColor" @click="toTop"></t-icon>
+      <slot name="icon"></slot>
+    </view>
+    <text v-if="text.length > 0" :class="textClass">{{ text }}</text>
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign BackTop — 按 back-top.vue / back-top.less 重写。
+ * 官方由页面传 scrollTop（watch 后与 visibilityHeight 比较决定显隐），点击 emit('to-top')
+ * 由页面调 pageScrollTo；UTS 里保持同样的"滚动能力在页面层、组件只做形态"边界。
+ */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  scrollTop: { type: Number, default: 0 },
+  visibilityHeight: { type: Number, default: 200 },
+  theme: { type: String, default: 'round' },
+  text: { type: String, default: '' },
+  fixed: { type: Boolean, default: true },
+  icon: { type: String, default: 'backtop' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['to-top']);
+const hidden = computed<boolean>(() => props.scrollTop < props.visibilityHeight);
+const iconName = computed<string>(() => props.icon.length > 0 ? props.icon : 'backtop');
+const isDark = computed<boolean>(() => props.theme === 'round-dark' || props.theme === 'half-round-dark');
+const contentColor = computed<string>(() => isDark.value ? '#ffffff' : 'rgba(0, 0, 0, 0.9)');
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-back-top', 't-back-top--' + props.theme];
+  if (props.fixed) l.push('t-back-top--fixed');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const textClass = computed<string>(() => 't-back-top__text--' + props.theme);
+function toTop(): void { emit('to-top'); }
+</script>
+
+<style>
+.t-back-top { flex-direction: column; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0); overflow: hidden; box-sizing: border-box; }
+.t-back-top--fixed { position: fixed; right: 16rpx; bottom: 32rpx; }
+.t-back-top--round, .t-back-top--round-dark { width: 96rpx; height: 96rpx; border-radius: 50%; }
+.t-back-top--round, .t-back-top--half-round { color: rgba(0, 0, 0, 0.9); border-width: 1rpx; border-style: solid; border-color: #dddddd; background-color: #ffffff; }
+.t-back-top--round-dark, .t-back-top--half-round-dark { color: #ffffff; background-color: #242424; }
+.t-back-top--half-round, .t-back-top--half-round-dark { width: 120rpx; height: 80rpx; border-radius: 0; border-top-left-radius: 999px; border-bottom-left-radius: 999px; flex-direction: row; right: 0; }
+.t-back-top__icon { align-items: center; justify-content: center; font-size: 44rpx; }
+.t-back-top__text--round, .t-back-top__text--round-dark, .t-back-top__text--half-round, .t-back-top__text--half-round-dark { font-weight: 600; font-size: 20rpx; line-height: 24rpx; }
+.t-back-top__text--half-round, .t-back-top__text--half-round-dark { width: 48rpx; }
+</style>

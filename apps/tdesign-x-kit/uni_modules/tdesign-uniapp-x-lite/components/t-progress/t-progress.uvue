@@ -1,0 +1,162 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view v-if="theme === 'circle'" :class="circleClass" :style="circleStyle">
+      <view v-for="(n, i) in seg36" :key="i" :class="segClass(i)">
+        <view class="t-progress__seg-bar" :style="segBarStyle(i)"></view>
+      </view>
+      <view class="t-progress__canvas--inner" :style="circleInnerStyle">
+        <text v-if="label" :class="circleLabelClass">{{ percentText }}</text>
+      </view>
+    </view>
+    <view v-else :class="trackClass" :style="trackStyle">
+      <view :class="barClass" :style="barStyle"></view>
+    </view>
+    <text v-if="label && theme !== 'circle'" class="t-progress__info">{{ percentText }}</text>
+    <slot name="label"></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Progress — 按 progress.less 与 _example 6 类示例重写。
+ * 官方 circle 是 background-image: conic-gradient(from 0deg, 进度色 computedProgress%, 轨道色 0%)
+ * + 内圆遮罩；App 蒸汽模式不支持 conic-gradient，改用 36 段切向短弧离散近似：
+ * 每段外层 100% 容器 rotate(i*10deg)，内层 px 几何短弧，前 round(percentage/100*36) 段用进度色。
+ * 与 t-loading 一样用真实 view + UTS 精确 px 内联，避开伪元素 / 百分比 / rpx 边距的蒸汽模式坑。
+ */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  percentage: { type: Number, default: 0 },
+  theme: { type: String, default: 'line' },
+  status: { type: String, default: '' },
+  size: { type: String, default: 'default' },
+  label: { type: Boolean, default: true },
+  color: { type: String, default: '' },
+  trackColor: { type: String, default: '' },
+  strokeWidth: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const seg36: number[] = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35];
+const clamped = computed<number>(() => {
+  let v: number = props.percentage;
+  if (v < 0) v = 0;
+  if (v > 100) v = 100;
+  return v;
+});
+const percentText = computed<string>(() => Math.round(clamped.value).toString() + '%');
+const stateKey = computed<string>(() => 't-progress--state-' + (props.status.length > 0 ? props.status : 'default'));
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-progress', 't-progress--' + props.theme, 't-progress--' + props.size, stateKey.value];
+  if (props.status === 'active') list.push('t-progress--status-active');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const trackClass = computed<string>(() => 't-progress__track t-progress__track--' + props.theme);
+const barClass = computed<string>(() => 't-progress__bar t-progress__bar--' + props.theme + ' ' + stateKey.value.replace('t-progress', 't-progress__bar'));
+const circleClass = computed<string>(() => 't-progress__circle t-progress__canvas--circle t-progress__circle--' + props.size + ' ' + stateKey.value.replace('t-progress', 't-progress__circle'));
+const circleLabelClass = computed<string>(() => 't-progress__circle-label t-progress__circle-label--' + props.size);
+const barStyle = computed<string>(() => {
+  let s: string = 'width: ' + clamped.value.toString() + '%';
+  if (props.color.length > 0) s += '; background-color: ' + props.color;
+  if (props.strokeWidth.length > 0) s += '; height: ' + props.strokeWidth;
+  return s;
+});
+const trackStyle = computed<string>(() => props.trackColor.length > 0 ? 'background-color: ' + props.trackColor : '');
+
+// ---- circle 离散弧几何（官方 @progress-circle-width 224rpx / micro 96rpx，stroke 12rpx / 4rpx） ----
+const circleSize = computed<number>(() => props.size === 'micro' ? 96 * 0.52 : 224 * 0.52);
+const strokePx = computed<number>(() => props.size === 'micro' ? 4 * 0.52 : 12 * 0.52);
+const filledCount = computed<number>(() => Math.round(clamped.value / 100 * 36));
+const progressColor = computed<string>(() => {
+  if (props.color.length > 0) return props.color;
+  if (props.status === 'success') return '#2ba471';
+  if (props.status === 'error') return '#d54941';
+  if (props.status === 'warning') return '#e37318';
+  if (props.status === 'active') return '#366ef4';
+  return '#0052d9';
+});
+const emptyColor = computed<string>(() => props.trackColor.length > 0 ? props.trackColor : '#e8e8e8');
+const circleStyle = computed<string>(() => 'width: ' + circleSize.value.toString() + 'px; height: ' + circleSize.value.toString() + 'px');
+const circleInnerStyle = computed<string>(() => {
+  const s: number = circleSize.value, h: number = strokePx.value;
+  const d: number = s - h * 2;
+  return 'left: ' + h.toString() + 'px; top: ' + h.toString() + 'px; width: ' + d.toString() + 'px; height: ' + d.toString() + 'px; border-radius: ' + (d / 2).toString() + 'px';
+});
+function segClass(i: number): string {
+  return 't-progress__seg t-progress__seg-' + i.toString();
+}
+function segBarStyle(i: number): string {
+  const s: number = circleSize.value, h: number = strokePx.value;
+  const w: number = s * 0.0978;              // π*S/36 ≈ 0.0873*S，×1.12 重叠使弧连续
+  const left: number = (s - w) / 2;
+  const c: string = i < filledCount.value ? progressColor.value : emptyColor.value;
+  return 'left: ' + left.toString() + 'px; top: 0px; width: ' + w.toString() + 'px; height: ' + h.toString() + 'px; background-color: ' + c;
+}
+</script>
+
+<style>
+.t-progress { flex-direction: row; align-items: center; }
+.t-progress__track { flex: 1; height: 12rpx; border-radius: 999px; background-color: #e8e8e8; }
+.t-progress__track--plump { height: 40rpx; border-radius: 20rpx; }
+.t-progress__bar { height: 12rpx; border-radius: 999px; background-color: #0052d9; }
+.t-progress__bar--plump { height: 40rpx; border-radius: 20rpx; }
+.t-progress__bar--state-success { background-color: #2ba471; }
+.t-progress__bar--state-error { background-color: #d54941; }
+.t-progress__bar--state-warning { background-color: #e37318; }
+.t-progress__bar--state-active { background-color: #366ef4; }
+.t-progress__info { font-size: 24rpx; color: #00000099; margin-left: 16rpx; }
+/* circle：36 段切向短弧替代官方 conic-gradient，尺寸由 UTS 内联给出 */
+.t-progress__circle { position: relative; align-items: center; justify-content: center; }
+.t-progress__circle--default { width: 224rpx; height: 224rpx; }
+.t-progress__circle--micro { width: 96rpx; height: 96rpx; }
+.t-progress__seg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.t-progress__seg-0 { transform: rotate(0deg); }
+.t-progress__seg-1 { transform: rotate(10deg); }
+.t-progress__seg-2 { transform: rotate(20deg); }
+.t-progress__seg-3 { transform: rotate(30deg); }
+.t-progress__seg-4 { transform: rotate(40deg); }
+.t-progress__seg-5 { transform: rotate(50deg); }
+.t-progress__seg-6 { transform: rotate(60deg); }
+.t-progress__seg-7 { transform: rotate(70deg); }
+.t-progress__seg-8 { transform: rotate(80deg); }
+.t-progress__seg-9 { transform: rotate(90deg); }
+.t-progress__seg-10 { transform: rotate(100deg); }
+.t-progress__seg-11 { transform: rotate(110deg); }
+.t-progress__seg-12 { transform: rotate(120deg); }
+.t-progress__seg-13 { transform: rotate(130deg); }
+.t-progress__seg-14 { transform: rotate(140deg); }
+.t-progress__seg-15 { transform: rotate(150deg); }
+.t-progress__seg-16 { transform: rotate(160deg); }
+.t-progress__seg-17 { transform: rotate(170deg); }
+.t-progress__seg-18 { transform: rotate(180deg); }
+.t-progress__seg-19 { transform: rotate(190deg); }
+.t-progress__seg-20 { transform: rotate(200deg); }
+.t-progress__seg-21 { transform: rotate(210deg); }
+.t-progress__seg-22 { transform: rotate(220deg); }
+.t-progress__seg-23 { transform: rotate(230deg); }
+.t-progress__seg-24 { transform: rotate(240deg); }
+.t-progress__seg-25 { transform: rotate(250deg); }
+.t-progress__seg-26 { transform: rotate(260deg); }
+.t-progress__seg-27 { transform: rotate(270deg); }
+.t-progress__seg-28 { transform: rotate(280deg); }
+.t-progress__seg-29 { transform: rotate(290deg); }
+.t-progress__seg-30 { transform: rotate(300deg); }
+.t-progress__seg-31 { transform: rotate(310deg); }
+.t-progress__seg-32 { transform: rotate(320deg); }
+.t-progress__seg-33 { transform: rotate(330deg); }
+.t-progress__seg-34 { transform: rotate(340deg); }
+.t-progress__seg-35 { transform: rotate(350deg); }
+.t-progress__seg-bar { position: absolute; }
+.t-progress__canvas--inner { position: absolute; background-color: #ffffff; align-items: center; justify-content: center; }
+.t-progress__circle-label { font-size: 40rpx; font-weight: 600; color: #000000e6; }
+.t-progress__circle-label--micro { font-size: 24rpx; }
+
+/* #ifdef WEB */
+/* 官方 progress.less: __inner/__bar 过渡 + active 动画关键帧 */
+@keyframes t-progress-active-animation { 0% { width: 0; opacity: 0.1; } 35% { width: 50%; opacity: 0.4; } 100% { width: 100%; opacity: 0; } }
+.t-progress__bar { transition: all 0.2s cubic-bezier(0.38, 0, 0.24, 1); }
+.t-progress__track { transition: all 0.2s cubic-bezier(0.38, 0, 0.24, 1); }
+.t-progress__bar--state-active { animation: t-progress-active-animation 2s cubic-bezier(0.23, 0.99, 0.86, 0.2) infinite; }
+/* #endif */
+</style>

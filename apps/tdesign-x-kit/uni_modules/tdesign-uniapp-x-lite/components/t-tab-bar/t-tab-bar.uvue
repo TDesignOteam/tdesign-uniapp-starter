@@ -1,0 +1,74 @@
+<template>
+  <view :class="rootClass" :style="rootStyle">
+    <view v-for="(label, i) in itemList" :key="i" :class="itemClass(i)" @click="select(i)">
+      <t-icon v-if="hasIcon(i)" :class="iconClass(i)" :name="iconOf(i)" size="48rpx" @click="select(i)"></t-icon>
+      <text :class="textClass(i)">{{ label }}</text>
+      <text v-if="badgeOf(i).length > 0" class="t-tab-bar__badge">{{ badgeOf(i) }}</text>
+    </view>
+    <view v-if="placeholder" class="t-tab-bar__placeholder"></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign TabBar — 官方用 t-tab-bar-item + relations；UTS 下父组件按 items/icons/badges 逗号串派发形态。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '0' },
+  items: { type: String, default: '' },
+  icons: { type: String, default: '' },
+  badges: { type: String, default: '' },
+  theme: { type: String, default: 'normal' },
+  shape: { type: String, default: 'normal' },
+  split: { type: Boolean, default: true },
+  bordered: { type: Boolean, default: true },
+  fixed: { type: Boolean, default: false },
+  placeholder: { type: Boolean, default: false },
+  safeAreaInsetBottom: { type: Boolean, default: true },
+  zIndex: { type: Number, default: 1 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value']);
+const itemList = computed<Array<string>>(() => props.items.length === 0 ? [] : props.items.split(','));
+const iconList = computed<Array<string>>(() => props.icons.length === 0 ? [] : props.icons.split(','));
+const badgeList = computed<Array<string>>(() => props.badges.length === 0 ? [] : props.badges.split(','));
+const active = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { if (v.length > 0) active.value = v; });
+function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : 'home'; }
+function hasIcon(i: number): boolean { return iconList.value.length > 0 && iconOf(i).length > 0; }
+function badgeOf(i: number): string { return i < badgeList.value.length ? badgeList.value[i] : ''; }
+function isActive(i: number): boolean { return active.value === i.toString(); }
+function select(i: number): void {
+  active.value = i.toString();
+  emit('update:value', active.value);
+  emit('change', active.value);
+}
+const rootStyle = computed<string>(() => (props.fixed ? 'position: fixed; left: 0; right: 0; bottom: 0; z-index: ' + props.zIndex.toString() + ';' : 'z-index: ' + props.zIndex.toString() + ';') + props.customStyle);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-tab-bar', 't-tab-bar--' + props.theme, 't-tab-bar--' + props.shape];
+  if (props.bordered) l.push('t-tab-bar--bordered');
+  if (props.split) l.push('t-tab-bar--split');
+  if (props.safeAreaInsetBottom) l.push('t-tab-bar--safe');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function itemClass(i: number): string { return 't-tab-bar__item' + (isActive(i) ? ' t-tab-bar__item--active' : '') + (props.split ? ' t-tab-bar__item--split' : ''); }
+function iconClass(i: number): string { return 't-tab-bar__icon' + (isActive(i) ? ' t-tab-bar__icon--active' : ''); }
+function textClass(i: number): string { return 't-tab-bar__text' + (isActive(i) ? ' t-tab-bar__text--active' : ''); }
+</script>
+
+<style>
+.t-tab-bar { flex-direction: row; align-items: center; background-color: #ffffff; height: 112rpx; }
+.t-tab-bar--bordered { border-top-width: 1rpx; border-top-style: solid; border-top-color: #e7e7e7; }
+.t-tab-bar--round { border-radius: 999rpx; margin-left: 32rpx; margin-right: 32rpx; }
+.t-tab-bar--safe { padding-bottom: 16rpx; }
+.t-tab-bar__item { flex: 1; flex-direction: column; align-items: center; justify-content: center; }
+.t-tab-bar__icon { color: #00000066; margin-bottom: 4rpx; }
+.t-tab-bar__icon--active { color: #0052d9; }
+.t-tab-bar__text { font-size: 20rpx; color: #00000066; }
+.t-tab-bar__text--active { color: #0052d9; }
+.t-tab-bar__placeholder { height: 112rpx; }
+.t-tab-bar__item--split { border-right-width: 1rpx; border-right-style: solid; border-right-color: #e7e7e7; }
+.t-tab-bar__badge { font-size: 18rpx; color: #ffffff; background-color: #d54941; border-radius: 16rpx; padding-left: 8rpx; padding-right: 8rpx; }
+</style>

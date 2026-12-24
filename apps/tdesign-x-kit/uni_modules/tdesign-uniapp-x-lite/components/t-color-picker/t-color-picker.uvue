@@ -1,0 +1,96 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-popup v-if="usePopup" :visible="visible" placement="bottom" @visible-change="onVisible" :z-index="popupZ">
+      <view class="t-color-picker__header"><text class="t-color-picker__title">选择颜色</text></view>
+      <view class="t-color-picker__swatches">
+        <view v-for="(col, i) in swatches" :key="i" :class="swatchClass(i)" :style="'background-color: ' + col + ';'" @click="onPick(i)"></view>
+      </view>
+      <view class="t-color-picker__preview" :style="'background-color: ' + current + ';'"><text class="t-color-picker__value">{{ valueText }}</text></view>
+      <view v-if="enableAlpha" class="t-color-picker__alpha"><text class="t-color-picker__alpha-text">Alpha</text></view>
+    </t-popup>
+    <view v-else-if="visible" class="t-color-picker__panel">
+      <view class="t-color-picker__header"><text class="t-color-picker__title">选择颜色（内嵌）</text></view>
+      <view class="t-color-picker__swatches">
+        <view v-for="(col, i) in swatches" :key="i" :class="swatchClass(i)" :style="'background-color: ' + col + ';'" @click="onPick(i)"></view>
+      </view>
+      <view class="t-color-picker__preview" :style="'background-color: ' + current + ';'"><text class="t-color-picker__value">{{ valueText }}</text></view>
+      <view v-if="enableAlpha" class="t-color-picker__alpha"><text class="t-color-picker__alpha-text">Alpha</text></view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign ColorPicker — 系统预设色板形态，复用 t-popup；饱和度色盘在蒸汽模式的等价降级。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  format: { type: String, default: 'RGB' },
+  enableAlpha: { type: Boolean, default: false },
+  fixed: { type: Boolean, default: false },
+  autoClose: { type: Boolean, default: true },
+  usePopup: { type: Boolean, default: true },
+  type: { type: String, default: 'base' },
+  swatchColors: { type: String, default: '' },
+  popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const popupZ = computed<number>(() => {
+  const z = props.popupProps.getNumber('zIndex');
+  return z == null ? 11500 : z;
+});
+const emit = defineEmits(['change', 'confirm', 'update:value', 'update:visible', 'close', 'palette-bar-change']);
+const current = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { if (v.length > 0) current.value = v; });
+const swatches = computed<Array<string>>(() => props.swatchColors.length > 0 ? props.swatchColors.split(',') : ['#0052d9', '#2ba471', '#e37318', '#d54941', '#8e56dd', '#000000e6', '#f3f3f3', '#ffffff']);
+const rootClass = computed<string>(() => 't-color-picker' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function hexNum(s: string): number {
+  const lower: string = '0123456789abcdef';
+  const upper: string = '0123456789ABCDEF';
+  let n: number = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c: string = s.charAt(i);
+    let d: number = lower.indexOf(c);
+    if (d < 0) d = upper.indexOf(c);
+    if (d >= 0) n = n * 16 + d;
+  }
+  return n;
+}
+const valueText = computed<string>(() => {
+  const v: string = current.value;
+  if (props.format !== 'RGB' && props.format !== 'RGBA') return v;
+  if (v.length < 7 || v.charAt(0) !== '#') return v;
+  const r: number = hexNum(v.substring(1, 3));
+  const g: number = hexNum(v.substring(3, 5));
+  const b: number = hexNum(v.substring(5, 7));
+  let tail: string = '';
+  if (props.enableAlpha && v.length >= 9) tail = ', ' + (hexNum(v.substring(7, 9)) / 255).toString();
+  return 'rgb' + (props.enableAlpha ? 'a' : '') + '(' + r.toString() + ', ' + g.toString() + ', ' + b.toString() + tail + ')';
+});
+function swatchClass(i: number): string { return 't-color-picker__swatch' + (swatches.value[i] === current.value ? ' t-color-picker__swatch--active' : ''); }
+function onPick(i: number): void {
+  current.value = swatches.value[i];
+  emit('update:value', current.value);
+  emit('change', current.value);
+  emit('confirm', current.value);
+  emit('palette-bar-change', i);
+  if (props.autoClose) emit('update:visible', false);
+}
+function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('close'); }
+</script>
+
+<style>
+.t-color-picker { flex-direction: column; height: 1px; }
+.t-color-picker__panel { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; }
+.t-color-picker__header { align-items: center; justify-content: center; height: 96rpx; }
+.t-color-picker__title { font-size: 32rpx; font-weight: 600; color: rgba(0, 0, 0, 0.9); }
+.t-color-picker__swatches { flex-direction: row; flex-wrap: wrap; padding: 24rpx; }
+.t-color-picker__swatch { width: 64rpx; height: 64rpx; border-radius: 12rpx; margin: 8rpx; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-color-picker__swatch--active { border-color: #0052d9; }
+.t-color-picker__preview { height: 96rpx; margin: 24rpx; border-radius: 12rpx; align-items: center; justify-content: center; }
+.t-color-picker__value { font-size: 26rpx; color: #ffffff; }
+.t-color-picker__alpha { height: 48rpx; margin-left: 24rpx; margin-right: 24rpx; justify-content: center; background-color: #f3f3f3; border-radius: 8rpx; }
+.t-color-picker__alpha-text { font-size: 24rpx; color: #00000099; margin-left: 16rpx; }
+</style>

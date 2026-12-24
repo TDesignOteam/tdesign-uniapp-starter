@@ -1,0 +1,51 @@
+<template>
+  <view :class="rootClass" :style="rootStyle + '; ' + customStyle" @click.stop="handleTap">
+    <image v-if="isImage" class="t-icon__image" :src="name" mode="aspectFit"></image>
+    <text v-else class="t-icon-base" :style="glyphStyle">{{ glyph }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Icon — 复用官方 t.ttf 字体与 icons.less 的 2358 个图标码点 */
+import { computed } from 'vue';
+import { ICON_MAP, CUSTOM_ICON_MAP } from './icon-map.uts';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  name: { type: String, default: '' },
+  size: { type: String, default: '48rpx' },
+  color: { type: String, default: '' },
+  prefix: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+const isImage = computed<boolean>(() => props.name.indexOf('http') === 0 || props.name.indexOf('/') === 0 || props.name.indexOf('.') > 0);
+const glyph = computed<string>(() => props.prefix === 'icon' ? (CUSTOM_ICON_MAP.get(props.name) ?? '') : (ICON_MAP.get(props.name) ?? ''));
+const sizePx = computed<number>(() => {
+  const n = parseInt(props.size);
+  if (isNaN(n)) return 24.96;
+  if (props.size.indexOf('rpx') > 0) return n * 0.52;
+  return n;
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-icon'];
+  if (props.prefix.length > 0) list.push(props.prefix);
+  if (isImage.value) list.push('t-icon--image');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => 'width: ' + sizePx.value.toString() + 'px; height: ' + sizePx.value.toString() + 'px');
+const fontName = computed<string>(() => props.prefix === 'icon' ? 'icon' : 't');
+const glyphStyle = computed<string>(() => {
+  let s: string = 'font-size: ' + sizePx.value.toString() + 'px; font-family: ' + fontName.value;
+  if (props.color.length > 0) s += '; color: ' + props.color;
+  return s;
+});
+function handleTap(): void { emit('click'); }
+</script>
+
+<style>
+.t-icon { flex-direction: row; align-items: center; justify-content: center; }
+.t-icon__image { width: 100%; height: 100%; }
+.t-icon--image { width: 100%; height: 100%; }
+.t-icon-base { font-family: 't'; color: #000000e6; line-height: 1; text-align: center; }
+</style>

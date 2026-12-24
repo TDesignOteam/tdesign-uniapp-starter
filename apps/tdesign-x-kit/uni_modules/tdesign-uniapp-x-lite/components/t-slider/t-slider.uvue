@@ -1,0 +1,157 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text v-if="showExtremeValue" class="t-slider__extreme">{{ min.toString() }}</text>
+    <view :class="barClass" @touchstart="onStart" @touchmove="onMove" @touchend="onEnd">
+      <view :class="lineClass" :style="lineStyle"></view>
+      <view v-if="!disabled" :class="tapsClass">
+        <view v-for="(k, i) in tapList" :key="i" class="t-slider__tap" @click="onTap(i)"></view>
+      </view>
+      <view v-for="(m, mi) in markList" :key="mi" :class="markClass(mi)"></view>
+      <view :class="dotClass" :style="dotStyle"></view>
+      <view v-if="range" :class="dotEndClass" :style="dotEndStyle"></view>
+    </view>
+    <text v-if="showExtremeValue" class="t-slider__extreme">{{ max.toString() }}</text>
+    <text v-if="labelText.length > 0" class="t-slider__label">{{ labelText }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Slider — 按官方 slider/_example 的 9 类示例补齐：
+ * 分段点击定位（Web 鼠标/预览可用）、TouchEvent 拖动、range 双游标、marks 刻度、vertical 纵向、capsule 主题。
+ * 蒸汽模式无 DOM 查询，用分段索引与 props.trackWidth 换算数值。
+ */
+import { computed, ref, watch, onUnmounted } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: Number, default: 0 },
+  defaultValue: { type: Number, default: 0 },
+  rangeValue: { type: String, default: '' },
+  min: { type: Number, default: 0 },
+  max: { type: Number, default: 100 },
+  step: { type: Number, default: 1 },
+  disabled: { type: Boolean, default: false },
+  range: { type: Boolean, default: false },
+  showExtremeValue: { type: Boolean, default: false },
+  theme: { type: String, default: 'default' },
+  label: { type: String, default: '' },
+  marks: { type: String, default: '' },
+  vertical: { type: Boolean, default: false },
+  trackWidth: { type: Number, default: 300 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'dragstart', 'dragend']);
+function parseHead(v: string, d: number): number { const l = v.split(','); return l.length > 0 ? parseFloat(l[0]) : d; }
+function parseEnd(v: string, d: number): number { const l = v.split(','); return l.length > 1 ? parseFloat(l[1]) : d; }
+const current = ref<number>(props.value > 0 ? props.value : props.defaultValue);
+const endValue = ref<number>(props.rangeValue.length > 0 ? parseEnd(props.rangeValue, props.max) : props.max);
+watch(() => props.value, (v: number) => { current.value = v; });
+watch(() => props.rangeValue, (v: string) => { if (v.length > 0) { current.value = parseHead(v, props.min); endValue.value = parseEnd(v, props.max); } });
+let startX: number = 0;
+let startValue: number = 0;
+const tapList = computed<Array<number>>(() => {
+  const l: number[] = [];
+  for (let i = 0; i < 10; i++) l.push(i);
+  return l;
+});
+const markList = computed<Array<string>>(() => props.marks.length === 0 ? [] : props.marks.split(','));
+function pct(v: number): number {
+  const span: number = props.max - props.min;
+  if (span <= 0) return 0;
+  let p: number = (v - props.min) / span;
+  if (p < 0) p = 0;
+  if (p > 1) p = 1;
+  return p;
+}
+const percent = computed<number>(() => pct(current.value));
+const percentEnd = computed<number>(() => props.range ? pct(endValue.value) : percent.value);
+const labelText = computed<string>(() => props.label.length === 0 ? '' : props.label.replace('${value}', Math.round(current.value).toString()));
+const vertical = computed<boolean>(() => props.vertical);
+const lineStyle = computed<string>(() => {
+  const from: number = props.range ? percent.value : 0;
+  const span: number = (percentEnd.value - from) * 100;
+  return vertical.value ? 'height: ' + span.toString() + '%; bottom: ' + (from * 100).toString() + '%' : 'width: ' + span.toString() + '%; left: ' + (from * 100).toString() + '%';
+});
+const dotStyle = computed<string>(() => vertical.value ? 'bottom: ' + (percent.value * 100).toString() + '%' : 'left: ' + (percent.value * 100).toString() + '%');
+const dotEndStyle = computed<string>(() => vertical.value ? 'bottom: ' + (percentEnd.value * 100).toString() + '%' : 'left: ' + (percentEnd.value * 100).toString() + '%');
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-slider', 't-slider--' + props.theme];
+  if (props.disabled) l.push('t-slider--disabled');
+  if (vertical.value) l.push('t-slider--vertical');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const barClass = computed<string>(() => 't-slider__bar' + (props.theme === 'capsule' ? ' t-slider__bar--capsule' : '') + (vertical.value ? ' t-slider__bar--vertical' : ''));
+const tapsClass = computed<string>(() => 't-slider__taps' + (vertical.value ? ' t-slider__taps--vertical' : ''));
+const lineClass = computed<string>(() => 't-slider__line' + (props.disabled ? ' t-slider__line--disabled' : '') + (props.theme === 'capsule' ? ' t-slider__line--capsule' : ''));
+const dotClass = computed<string>(() => 't-slider__dot' + (props.disabled ? ' t-slider__dot--disabled' : '') + (vertical.value ? ' t-slider__dot--vertical' : ''));
+const dotEndClass = computed<string>(() => 't-slider__dot t-slider__dot--end' + (props.disabled ? ' t-slider__dot--disabled' : '') + (vertical.value ? ' t-slider__dot--vertical' : ''));
+function markClass(i: number): string { return 't-slider__mark' + (vertical.value ? ' t-slider__mark--vertical' : ''); }
+function clampStep(v: number): number {
+  let n: number = v;
+  if (props.step > 0) n = Math.round(n / props.step) * props.step;
+  if (n < props.min) n = props.min;
+  if (n > props.max) n = props.max;
+  return n;
+}
+function emitChange(): void {
+  if (props.range) emit('change', Math.round(current.value).toString() + ',' + Math.round(endValue.value).toString());
+  else emit('change', current.value);
+}
+// 分段点击：Web 鼠标与预览环境可用（不依赖 DOM 查询）
+function onTap(i: number): void {
+  if (props.disabled) return;
+  const span: number = props.max - props.min;
+  const v: number = clampStep(props.min + span * ((i + 0.5) / 10));
+  if (props.range) {
+    const dHead: number = Math.abs(v - current.value);
+    const dEnd: number = Math.abs(v - endValue.value);
+    if (dHead <= dEnd) current.value = Math.min(v, endValue.value);
+    else endValue.value = Math.max(v, current.value);
+  } else current.value = v;
+  emit('dragstart');
+  emitChange();
+  emit('dragend');
+}
+function onStart(e: TouchEvent): void {
+  if (props.disabled) return;
+  startX = e.touches[0].clientX;
+  startValue = current.value;
+  emit('dragstart');
+}
+function onMove(e: TouchEvent): void {
+  if (props.disabled || startX === 0) return;
+  const dx: number = e.touches[0].clientX - startX;
+  const span: number = props.max - props.min;
+  const next: number = clampStep(startValue + dx / props.trackWidth * span);
+  current.value = props.range ? Math.min(next, endValue.value) : next;
+  emitChange();
+}
+function onEnd(): void {
+  if (props.disabled) return;
+  startX = 0;
+  emit('dragend');
+}
+onUnmounted(() => { startX = 0; });
+</script>
+
+<style>
+.t-slider__dot--disabled { border-color: #f3f3f3; background-color: #f3f3f3; }
+.t-slider { flex-direction: row; align-items: center; flex: 1; }
+.t-slider--vertical { flex-direction: column; height: 300rpx; }
+.t-slider__bar { flex: 1; height: 8rpx; background-color: #e8e8e8; border-radius: 4rpx; position: relative; }
+.t-slider__bar--vertical { width: 8rpx; height: 300rpx; flex: 0; }
+.t-slider__taps { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: row; }
+.t-slider__taps--vertical { flex-direction: column; }
+.t-slider__tap { flex: 1; height: 100%; }
+.t-slider__line { height: 8rpx; background-color: #0052d9; border-radius: 4rpx; position: absolute; left: 0; }
+.t-slider__line--disabled { background-color: #b5c7ff; }
+.t-slider__dot { position: absolute; top: -16rpx; width: 40rpx; height: 40rpx; border-radius: 50%; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; margin-left: -20rpx; }
+.t-slider__dot--vertical { margin-left: -16rpx; margin-bottom: -20rpx; }
+.t-slider__mark { width: 4rpx; height: 12rpx; background-color: #dddddd; position: absolute; }
+.t-slider__mark--vertical { width: 12rpx; height: 4rpx; }
+.t-slider__extreme { font-size: 24rpx; color: rgba(0, 0, 0, 0.9); margin-left: 16rpx; margin-right: 16rpx; }
+.t-slider__label { font-size: 24rpx; color: rgba(0, 0, 0, 0.9); margin-left: 16rpx; }
+.t-slider__bar--capsule { height: 48rpx; border-radius: 24rpx; }
+.t-slider__line--capsule { height: 48rpx; border-radius: 24rpx; }
+</style>

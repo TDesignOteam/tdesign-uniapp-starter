@@ -1,0 +1,108 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="emit('click')">
+    <text v-if="label.length > 0" class="t-input__label">{{ label }}</text>
+    <view :class="wrapClass">
+      <t-icon v-if="prefixIcon.length > 0" class="t-input__prefix" :name="prefixIcon" size="48rpx" @click="emit('click')"></t-icon>
+      <input :class="inputClass" :value="inner" :placeholder="placeholder" :disabled="disabled || readonly"
+        :maxlength="allowInputOverMax ? -1 : maxlength" :type="type" :confirm-type="confirmType" :password="type === 'password'"
+        @input="onInput" @focus="onFocus" @blur="onBlur" @confirm="emit('enter')"></input>
+      <t-icon v-if="clearable && inner.length > 0" class="t-input__clear" name="close-circle-filled" size="48rpx" color="#00000066" @click="onClear"></t-icon>
+      <text v-if="suffix.length > 0" class="t-input__suffix-text">{{ suffix }}</text>
+      <t-icon v-if="suffixIcon.length > 0" class="t-input__suffix" :name="suffixIcon" size="48rpx" color="#00000066" @click="emit('click')"></t-icon>
+    </view>
+    <text v-if="tips.length > 0" :class="tipsClass">{{ tips }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Input — 按 input.vue/input.less 重写，复用 UTS 原生 <input> 的 InputEvent 范式。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  label: { type: String, default: '' },
+  placeholder: { type: String, default: '请输入' },
+  align: { type: String, default: 'left' },
+  status: { type: String, default: 'default' },
+  tips: { type: String, default: '' },
+  clearable: { type: Boolean, default: false },
+  clearTrigger: { type: String, default: 'always' },
+  disabled: { type: Boolean, default: false },
+  readonly: { type: Boolean, default: false },
+  borderless: { type: Boolean, default: false },
+  prefixIcon: { type: String, default: '' },
+  suffixIcon: { type: String, default: '' },
+  maxlength: { type: Number, default: -1 },
+  maxcharacter: { type: Number, default: -1 },
+  allowInputOverMax: { type: Boolean, default: false },
+  type: { type: String, default: 'text' },
+  confirmType: { type: String, default: 'done' },
+  cursorColor: { type: String, default: '#0052d9' },
+  focus: { type: Boolean, default: false },
+  format: { type: String, default: '' },
+  layout: { type: String, default: 'horizontal' },
+  suffix: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value', 'focus', 'blur', 'clear', 'format', 'click', 'enter', 'validate']);
+const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { inner.value = v; });
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-input', 't-input--' + props.status];
+  if (props.borderless) l.push('t-input--borderless');
+  if (props.layout === 'vertical') l.push('t-input--vertical');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const wrapClass = computed<string>(() => 't-input__wrap' + (props.borderless ? ' t-input__wrap--borderless' : ''));
+const inputClass = computed<string>(() => 't-input__control t-input__control--' + props.align + ' t-input__control--' + props.status);
+const tipsClass = computed<string>(() => 't-input__tips t-input__tips--' + props.status);
+function trimByCharacter(v: string): string {
+  if (props.maxcharacter <= 0 || props.allowInputOverMax) return v;
+  let used: number = 0; let out: string = '';
+  for (let i = 0; i < v.length; i++) {
+    const c: string = v.charAt(i);
+    const w: number = c.charCodeAt(0) > 127 ? 2 : 1;
+    if (used + w > props.maxcharacter) break;
+    used = used + w; out = out + c;
+  }
+  return out;
+}
+function onInput(e: InputEvent): void {
+  inner.value = trimByCharacter(e.detail.value);
+  if (!props.allowInputOverMax && props.maxlength > 0 && inner.value.length > props.maxlength) inner.value = inner.value.substring(0, props.maxlength);
+  if (props.format.length > 0) emit('format', inner.value);
+  emit('update:value', inner.value);
+  emit('change', inner.value);
+  emit('validate', inner.value);
+}
+function onFocus(): void { emit('focus'); }
+function onBlur(): void { emit('blur'); }
+function onClear(): void {
+  inner.value = '';
+  emit('update:value', '');
+  emit('change', '');
+  emit('clear');
+}
+</script>
+
+<style>
+.t-input { flex-direction: column; padding-top: 32rpx; padding-bottom: 32rpx; background-color: #ffffff; }
+.t-input__label { font-size: 32rpx; color: rgba(0, 0, 0, 0.9); margin-bottom: 16rpx; }
+.t-input__wrap { flex-direction: row; align-items: center; border-bottom-width: 2rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-input__wrap--borderless { border-bottom-width: 0; }
+.t-input--vertical { flex-direction: column; align-items: flex-start; }
+.t-input__suffix-text { font-size: 28rpx; color: #00000099; margin-right: 8rpx; }
+.t-input__control { flex: 1; height: 48rpx; font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+.t-input__control--center { text-align: center; }
+.t-input__control--right { text-align: right; }
+.t-input__control--success { color: #2ba471; }
+.t-input__control--warning { color: #e37318; }
+.t-input__control--error { color: #d54941; }
+.t-input__prefix { margin-right: 16rpx; }
+.t-input__suffix, .t-input__clear { margin-left: 16rpx; }
+.t-input__tips { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-top: 8rpx; }
+.t-input__tips--error { color: #d54941; }
+.t-input__tips--success { color: #2ba471; }
+</style>

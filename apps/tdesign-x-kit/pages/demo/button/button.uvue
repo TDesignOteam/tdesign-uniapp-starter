@@ -1,0 +1,159 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">Button 按钮</text>
+    <text class="page__desc">用于开启一个闭环的操作任务，如“删除”对象、“购买”商品等。</text>
+    <text class="page__notice">Button · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">Button 按钮</text>
+
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础按钮</text>
+      <view class="button-example">
+        <t-button theme="primary" size="large" content="填充按钮" @click="onTap('primary')"></t-button>
+        <t-button theme="light" size="large" content="填充按钮"></t-button>
+        <t-button theme="default" size="large" content="填充按钮"></t-button>
+      </view>
+      <view class="button-example">
+        <t-button theme="primary" size="large" variant="outline" content="描边按钮"></t-button>
+        <t-button theme="primary" size="large" variant="dashed" content="虚框按钮"></t-button>
+        <t-button theme="primary" size="large" variant="text" content="文字按钮"></t-button>
+      </view>
+
+      <text class="page__sub">图标按钮</text>
+      <view class="button-example">
+        <t-button theme="primary" icon="app" content="填充按钮" size="large" :hover="true"></t-button>
+        <t-button theme="primary" size="large" :loading="true" content="加载中"></t-button>
+        <t-button theme="primary" icon="search" shape="square" size="large"></t-button>
+      </view>
+
+      <text class="page__sub">幽灵按钮</text>
+      <view class="button-example button-example--ghost">
+        <view class="button-example button-example--ghost-inner">
+          <t-button theme="primary" :ghost="true" size="large" content="幽灵按钮"></t-button>
+          <t-button theme="danger" :ghost="true" size="large" content="幽灵按钮"></t-button>
+          <t-button :ghost="true" size="large" content="幽灵按钮"></t-button>
+        </view>
+      </view>
+
+      <text class="page__sub">组合按钮</text>
+      <view class="button-example button-example--group">
+        <t-button theme="light" :block="true" custom-style="flex: 1; margin-right: 16px;" size="large" :loading="busy" content="填充按钮" @click="toggleBusy"></t-button>
+        <t-button theme="primary" :block="true" custom-style="flex: 1;" size="large" content="填充按钮"></t-button>
+      </view>
+
+      <text class="page__sub">通栏按钮</text>
+      <t-button theme="primary" size="large" :block="true" content="填充按钮"></t-button>
+
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">按钮禁用态</text>
+      <view class="button-example">
+        <t-button theme="primary" size="large" :disabled="true" content="填充按钮"></t-button>
+        <t-button theme="light" size="large" :disabled="true" content="填充按钮"></t-button>
+        <t-button size="large" :disabled="true" content="填充按钮"></t-button>
+      </view>
+      <view class="button-example">
+        <t-button theme="primary" size="large" variant="outline" :disabled="true" content="描边按钮"></t-button>
+        <t-button theme="primary" size="large" variant="dashed" :disabled="true" content="虚框按钮"></t-button>
+        <t-button theme="primary" size="large" variant="text" :disabled="true" content="文字按钮"></t-button>
+      </view>
+
+      <text class="page__group">03 组件样式</text>
+      <text class="page__sub">按钮尺寸</text>
+      <view class="button-example">
+        <t-button theme="primary" size="large" content="按钮48"></t-button>
+        <t-button theme="primary" content="按钮40"></t-button>
+        <t-button theme="primary" size="small" content="按钮32"></t-button>
+        <t-button theme="primary" size="extra-small" content="按钮28"></t-button>
+      </view>
+
+      <text class="page__sub">按钮形状</text>
+      <view class="button-example">
+        <t-button theme="primary" size="large" content="填充按钮"></t-button>
+        <t-button theme="primary" size="large" icon="search" shape="square"></t-button>
+        <t-button theme="primary" size="large" shape="round" content="填充按钮"></t-button>
+        <t-button theme="primary" size="large" icon="search" shape="circle"></t-button>
+      </view>
+
+      <text class="page__sub">按钮主题</text>
+      <view class="button-example">
+        <t-button size="large" content="填充按钮"></t-button>
+        <t-button size="large" variant="outline" content="描边按钮"></t-button>
+        <t-button size="large" variant="text" content="文字按钮"></t-button>
+      </view>
+      <view class="button-example">
+        <t-button size="large" theme="primary" content="填充按钮"></t-button>
+        <t-button size="large" theme="primary" variant="outline" content="描边按钮"></t-button>
+        <t-button size="large" theme="primary" variant="text" content="文字按钮"></t-button>
+      </view>
+      <view class="button-example">
+        <t-button size="large" theme="danger" content="填充按钮"></t-button>
+        <t-button size="large" theme="danger" variant="outline" content="描边按钮"></t-button>
+        <t-button size="large" theme="danger" variant="text" content="文字按钮"></t-button>
+      </view>
+      <view class="button-example">
+        <t-button size="large" theme="light" content="填充按钮"></t-button>
+        <t-button size="large" theme="light" variant="outline" content="描边按钮"></t-button>
+        <t-button size="large" theme="light" variant="text" content="文字按钮"></t-button>
+      </view>
+      <text class="page__sub">loading 属性透传 / 自定义 hover 类</text>
+      <view class="button-example">
+        <t-button size="large" theme="primary" :loading="true" :loading-props="loadingCfg" content="自定义 loading"></t-button>
+        <t-button size="large" theme="light" :hover="true" hover-class="my-hover" content="自定义 hover"></t-button>
+      </view>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+
+const busy = ref<boolean>(false);
+const switchValue = ref<boolean>(false);
+const status = ref<string>('ready');
+const switchText = computed<string>(() => switchValue.value ? 'true' : 'false');
+const overlayVisible = ref<boolean>(false);
+const loadingCfg: UTSJSONObject = { size: '32rpx', color: '#d54941' };
+
+function onTap(name: string): void {
+  status.value = 'tap: ' + name;
+}
+function toggleBusy(): void {
+  busy.value = !busy.value;
+}
+function onSwitchChange(v: boolean): void {
+  switchValue.value = v;
+  status.value = 'switch changed';
+}
+function toggleOverlay(): void {
+  overlayVisible.value = !overlayVisible.value;
+}
+function onCheckTag(v: boolean): void {
+  status.value = 'check-tag changed';
+}
+</script>
+
+<style>
+.button-example--ghost { justify-content: space-between; background-color: #181818; padding-top: 32rpx; padding-bottom: 32rpx; padding-left: 32rpx; padding-right: 32rpx; margin-left: 0; margin-right: 0; margin-bottom: 24rpx; border-radius: 8rpx; }
+.button-example--ghost-inner { flex-direction: row; }
+.button-example--group { margin-top: 16rpx; margin-bottom: 16rpx; flex-wrap: nowrap; }
+
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.button-example { flex-direction: row; align-items: center; flex-wrap: wrap; margin-left: 0; margin-right: 0; margin-bottom: 16rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

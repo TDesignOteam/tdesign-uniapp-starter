@@ -1,0 +1,103 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view v-for="(title, i) in panelList" :key="i" :class="panelClass(i)">
+      <view :class="headerClass(i)" @click="toggle(i)">
+        <text :class="titleClass(i)">{{ title }}</text>
+        <t-icon v-if="expandIcon" :class="arrowClass(i)" :name="isOpen(i) ? 'chevron-up' : 'chevron-down'" size="40rpx" @click="toggle(i)"></t-icon>
+      </view>
+      <view v-if="isOpen(i)" class="t-collapse__content">
+        <text class="t-collapse__content-text">{{ contentOf(i) }}</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Collapse — 复用联动范式：父组件按 value/defaultExpandAll/expandMutex 计算展开集合并派发形态。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  defaultExpandAll: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  expandIcon: { type: Boolean, default: true },
+  expandMutex: { type: Boolean, default: false },
+  theme: { type: String, default: 'default' },
+  placement: { type: String, default: 'bottom' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  panels: { type: String, default: '' },
+  contents: { type: String, default: '' },
+  border: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value']);
+const panelList = computed<Array<string>>(() => props.panels.length === 0 ? [] : props.panels.split(','));
+const contentList = computed<Array<string>>(() => props.contents.length === 0 ? [] : props.contents.split(','));
+const active = ref<string>(props.value.length > 0 ? props.value : (props.defaultExpandAll ? allKeys() : props.defaultValue));
+function allKeys(): string {
+  const l: string[] = [];
+  for (let i = 0; i < panelList.value.length; i++) l.push(i.toString());
+  return l.join(',');
+}
+watch(() => props.value, (v: string) => { if (v.length > 0) active.value = v; });
+watch(() => props.defaultExpandAll, (v: boolean) => { if (v) active.value = allKeys(); });
+function isOpen(i: number): boolean {
+  const key: string = i.toString();
+  const parts: string[] = active.value.length === 0 ? [] : active.value.split(',');
+  for (let k = 0; k < parts.length; k++) {
+    if (parts[k] === key) return true;
+  }
+  return false;
+}
+function contentOf(i: number): string { return i < contentList.value.length ? contentList.value[i] : ''; }
+function toggle(i: number): void {
+  if (props.disabled) return;
+  const parts: string[] = active.value.length === 0 ? [] : active.value.split(',');
+  let next: string[] = [];
+  let found = false;
+  for (let k = 0; k < parts.length; k++) {
+    if (parts[k] === i.toString()) found = true;
+    else next.push(parts[k]);
+  }
+  if (!found) next = props.expandMutex ? [i.toString()] : next.concat([i.toString()]);
+  active.value = next.join(',');
+  emit('update:value', active.value);
+  emit('change', active.value);
+}
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-collapse', 't-collapse--' + props.theme];
+  if (props.border) l.push('t-collapse--border');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function panelClass(i: number): string {
+  return 't-collapse-panel t-collapse-panel--' + props.placement + (props.disabled ? ' t-collapse-panel--disabled' : '') + (isOpen(i) ? ' t-collapse-panel--expanded' : '');
+}
+function headerClass(i: number): string {
+  return 't-collapse-panel__header t-collapse-panel__header--' + props.placement + (isOpen(i) ? ' t-collapse-panel__header--expanded' : '');
+}
+function titleClass(i: number): string {
+  return 't-collapse-panel__title' + (props.disabled ? ' t-collapse-panel__title--disabled' : '');
+}
+function arrowClass(i: number): string {
+  return 't-collapse-panel__arrow t-collapse-panel__arrow--' + props.placement + (props.disabled ? ' t-collapse-panel__arrow--disabled' : '');
+}
+</script>
+
+<style>
+.t-collapse { flex-direction: column; background-color: #ffffff; }
+.t-collapse--card { margin-left: 32rpx; margin-right: 32rpx; border-radius: 24rpx; }
+.t-collapse--border { border-top-width: 1rpx; border-top-style: solid; border-top-color: #e7e7e7; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-collapse-panel { flex-direction: column; background-color: #ffffff; }
+.t-collapse-panel--top { flex-direction: column-reverse; }
+.t-collapse-panel--disabled { background-color: #f3f3f3; }
+.t-collapse-panel__header { flex-direction: row; align-items: center; justify-content: space-between; padding: 24rpx 32rpx; }
+.t-collapse-panel__header--top { border-top-width: 1rpx; border-top-style: solid; border-top-color: #e7e7e7; }
+.t-collapse-panel__header--bottom { border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-collapse-panel__title { font-size: 32rpx; color: #000000e6; }
+.t-collapse-panel__title--disabled { color: #00000042; }
+.t-collapse-panel__arrow { color: #00000066; }
+.t-collapse-panel__arrow--disabled { color: #00000042; }
+.t-collapse__content { padding: 32rpx; background-color: #ffffff; }
+.t-collapse__content-text { font-size: 28rpx; color: #000000e6; line-height: 44rpx; }
+</style>

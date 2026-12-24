@@ -1,0 +1,45 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="tap">
+    <t-icon v-if="icon.length > 0" :class="iconClass" :name="icon" size="48rpx" @click="tap"></t-icon>
+    <view v-if="hasBadge" class="t-tab-bar-item__badge">
+      <text class="t-tab-bar-item__badge-text">{{ badgeText }}</text>
+    </view>
+    <text v-if="subList.length > 0" class="t-tab-bar-item__sub">{{ subText }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign TabBarItem — 官方 relations 子项 + subTabBar 二级菜单；UTS 下独立形态，父组件派发 active 并接 change。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  value: { type: String, default: '' },
+  url: { type: String, default: '' },
+  linkType: { type: String, default: 'redirectTo' },
+  subTabBar: { type: String, default: '' },
+  active: { type: Boolean, default: false },
+  badgeProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click', 'change']);
+const subList = computed<Array<string>>(() => props.subTabBar.length === 0 ? [] : props.subTabBar.split(','));
+const subText = computed<string>(() => subList.value.join(' / '));
+const badgeCount = computed<string>(() => { const v = props.badgeProps.getString('count'); return v == null ? '' : v; });
+const badgeDot = computed<boolean>(() => props.badgeProps.getBoolean('dot') == true);
+const hasBadge = computed<boolean>(() => badgeCount.value.length > 0 || badgeDot.value);
+const badgeText = computed<string>(() => badgeCount.value.length > 0 ? badgeCount.value : '•');
+const rootClass = computed<string>(() => 't-tab-bar-item' + (props.active ? ' t-tab-bar-item--active' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const iconClass = computed<string>(() => 't-tab-bar-item__icon' + (props.active ? ' t-tab-bar-item__icon--active' : ''));
+function tap(): void { emit('click', props.value); emit('change', props.value); }
+</script>
+
+<style>
+.t-tab-bar-item { align-items: center; justify-content: center; height: 80rpx; margin-top: 16rpx; margin-bottom: 16rpx; }
+.t-tab-bar-item--active { background-color: #f2f3ff; border-radius: 16rpx; }
+.t-tab-bar-item__icon { color: #000000e6; }
+.t-tab-bar-item__icon--active { color: #0052d9; }
+.t-tab-bar-item__badge { position: absolute; top: 8rpx; right: 24rpx; background-color: #d54941; border-radius: 16rpx; padding-left: 8rpx; padding-right: 8rpx; }
+.t-tab-bar-item__badge-text { font-size: 18rpx; color: #ffffff; }
+.t-tab-bar-item__sub { font-size: 20rpx; color: #00000066; margin-top: 8rpx; }
+</style>

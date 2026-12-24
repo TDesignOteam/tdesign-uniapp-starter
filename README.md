@@ -11,6 +11,7 @@ TDesignOteam 下 TDesign Uniapp 相关的示例与模板工程统一收拢在此
 | `apps/starter-vue2-cli` | Vue2 CLI | Vue2 CLI 模式组件库示例 |
 | `apps/starter-vue3-hx` | Vue3 HBuilderX | 组件库示例 + `uni_modules` 插件发布工程 |
 | `apps/starter-vue2-hx` | Vue2 HBuilderX | Vue2 版组件库示例 |
+| `apps/tdesign-x-kit` | uni-app x (HBuilderX) | 88 组件 / 90 页的 uni-app x 转化工程，自带独立验收链（见下） |
 
 ```bash
 # 列出各 app 及其类型
@@ -28,6 +29,8 @@ pnpm run dev:h5
 ```
 
 HBuilderX 工程用 HBuilderX 的「文件 → 导入 → 从本地目录导入」选择 `apps/starter-vue3-hx`（或 `apps/starter-vue2-hx`）。HBuilderX 以目录为项目边界，不要求该目录是 git 仓库根；`uni_modules` 插件目录仍是实体目录，可右键「发布到插件市场」。
+
+`apps/tdesign-x-kit` 是 uni-app x（`.uvue`）工程，与上面 5 个 uni-app 工程的同步链路、编译门禁、聚合站点相互独立：源码在 `uni_modules/tdesign-uniapp-x-lite`，验收脚本在 `tools/`，进入该目录后运行 `node tools/verify-all.mjs` 做全量验收（13 静态门禁 + 23 交互门禁 + 5 端编译 + 90 页 CDP + Web 打包），`node tools/verify-all.mjs --skip-heavy` 只跑静态门禁。`tools/out/` 与 `unpackage/` 为本地产物，不入库；其中 `device-coverage` 与 `geometry` 两个静态门禁依赖本地证据（真机巡检截图 `tools/out/device/*.png`、逐页指纹 `tools/out/ui/page-*.json`），干净 clone 需先跑 `device-pages-screenshot.mjs` 与 `pages-verify.mjs` 生成。
 
 ## 模板使用
 

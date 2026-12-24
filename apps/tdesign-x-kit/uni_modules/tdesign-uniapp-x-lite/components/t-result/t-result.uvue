@@ -1,0 +1,68 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <image v-if="image.length > 0" class="t-result__image" :src="image" mode="aspectFit"></image>
+    <t-icon v-else :class="iconClass" :name="iconName" size="160rpx" :color="iconColor"></t-icon>
+    <text v-if="title.length > 0" class="t-result__title">{{ title }}</text>
+    <text v-if="description.length > 0" class="t-result__description">{{ description }}</text>
+    <view class="t-result__action">
+      <slot name="action"></slot>
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Result — 按 result.less 与 _example/theme|description|custom 重写 */
+import { computed } from 'vue';
+const props = defineProps({
+  icon: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  title: { type: String, default: '' },
+  description: { type: String, default: '' },
+  theme: { type: String, default: 'default' },
+  image: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const iconName = computed<string>(() => {
+  if (props.icon.length > 0) return props.icon;
+  if (props.theme === 'success') return 'check-circle';
+  if (props.theme === 'error') return 'close-circle';
+  return 'error-circle';
+});
+const iconColor = computed<string>(() => {
+  if (props.theme === 'success') return '#2ba471';
+  if (props.theme === 'warning') return '#e37318';
+  if (props.theme === 'error') return '#d54941';
+  return '#0052d9';
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-result', 't-result--theme-' + props.theme];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const iconClass = computed<string>(() => {
+  const list: string[] = ['t-result__icon'];
+  list.push('t-result__icon--' + props.theme);
+  return list.join(' ');
+});
+</script>
+
+<style>
+
+/* 官方 result.less 主题类 */
+.t-result--theme { align-items: center; }
+.t-result--theme-default { color: #0052d9; }
+.t-result--theme-success { color: #2ba471; }
+.t-result--theme-warning { color: #e37318; }
+.t-result--theme-error { color: #d54941; }
+
+.t-result { flex-direction: column; align-items: center; padding-top: 32rpx; padding-bottom: 32rpx; }
+.t-result__image { width: 160rpx; height: 160rpx; }
+.t-result__icon { font-size: 160rpx; color: #0052d9; }
+.t-result__icon--success { color: #2ba471; }
+.t-result__icon--warning { color: #e37318; }
+.t-result__icon--error { color: #d54941; }
+.t-result__title { font-size: 40rpx; font-weight: 600; color: #000000e6; margin-top: 24rpx; }
+.t-result__description { font-size: 28rpx; color: #00000099; margin-top: 16rpx; }
+.t-result__action { flex-direction: row; align-items: center; margin-top: 24rpx; }
+</style>

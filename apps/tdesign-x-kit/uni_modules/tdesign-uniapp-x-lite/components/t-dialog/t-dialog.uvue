@@ -1,0 +1,77 @@
+<template>
+  <view v-if="isVisible" class="t-dialog" :style="rootStyle">
+    <t-overlay :visible="showOverlay" :z-index="overlayZEff" :duration="overlayDuration" :prevent-scroll-through="preventScrollThrough" @click="onOverlay"></t-overlay>
+    <view :class="boxClass" :style="customStyle">
+      <text v-if="closeBtn" class="t-dialog__close" @click="close">×</text>
+      <text v-if="titleText.length > 0" class="t-dialog__title">{{ titleText }}</text>
+      <text v-if="contentText.length > 0" class="t-dialog__content">{{ contentText }}</text>
+      <view :class="actionsClass">
+        <view v-for="(a, i) in actionList" :key="i" :class="actionClass(i)" @click="onAction(i)">
+          <text :class="actionTextClass(i)">{{ a }}</text>
+        </view>
+        <view v-if="actionList.length === 0 && cancelText.length > 0" class="t-dialog__button" @click="cancel">
+          <text class="t-dialog__button-text">{{ cancelText }}</text>
+        </view>
+        <view v-if="actionList.length === 0 && confirmText.length > 0" class="t-dialog__button t-dialog__button--primary" @click="confirm">
+          <text class="t-dialog__button-text t-dialog__button-text--primary">{{ confirmText }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Dialog — 复用 t-overlay；confirmBtn/cancelBtn 支持字符串与对象化字段。 */
+import { computed } from 'vue';
+import { dialogCmdVisible, dialogCmdTitle, dialogCmdContent, hideDialog } from './dialog-store.uts';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  title: { type: String, default: '' },
+  content: { type: String, default: '' },
+  confirmBtn: { type: String, default: '确定' },
+  cancelBtn: { type: String, default: '' },
+  actions: { type: String, default: '' },
+  buttonLayout: { type: String, default: 'horizontal' },
+  closeBtn: { type: Boolean, default: false },
+  closeOnOverlayClick: { type: Boolean, default: false },
+  showOverlay: { type: Boolean, default: true },
+  preventScrollThrough: { type: Boolean, default: true },
+  usingCustomNavbar: { type: Boolean, default: false },
+  zIndex: { type: Number, default: 11500 },
+  overlayProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['confirm', 'cancel', 'close', 'action', 'overlayClick', 'update:visible']);
+const isVisible = computed<boolean>(() => props.visible || dialogCmdVisible.value);
+const titleText = computed<string>(() => dialogCmdVisible.value && dialogCmdTitle.value.length > 0 ? dialogCmdTitle.value : props.title);
+const contentText = computed<string>(() => dialogCmdVisible.value && dialogCmdContent.value.length > 0 ? dialogCmdContent.value : props.content);
+const confirmText = computed<string>(() => props.confirmBtn);
+const cancelText = computed<string>(() => props.cancelBtn);
+const actionList = computed<Array<string>>(() => props.actions.length === 0 ? [] : props.actions.split(','));
+const overlayZEff = computed<number>(() => { const z = props.overlayProps.getNumber('zIndex'); return z == null ? props.zIndex : z; });
+const overlayDuration = computed<number>(() => { const d = props.overlayProps.getNumber('duration'); return d == null ? 300 : d; });
+const rootStyle = computed<string>(() => 'position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: ' + props.zIndex.toString() + '; align-items: center; justify-content: center;');
+const boxClass = computed<string>(() => 't-dialog__box' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const actionsClass = computed<string>(() => 't-dialog__actions' + (props.buttonLayout === 'vertical' ? ' t-dialog__actions--vertical' : ''));
+function actionClass(i: number): string { return 't-dialog__button' + (i === 0 ? ' t-dialog__button--primary' : ''); }
+function actionTextClass(i: number): string { return 't-dialog__button-text' + (i === 0 ? ' t-dialog__button-text--primary' : ''); }
+function close(): void { hideDialog(); emit('close'); emit('update:visible', false); }
+function confirm(): void { emit('confirm'); close(); }
+function cancel(): void { emit('cancel'); close(); }
+function onAction(i: number): void { emit('action', i); close(); }
+function onOverlay(): void { emit('overlayClick'); if (props.closeOnOverlayClick) close(); }
+</script>
+
+<style>
+.t-dialog__box { width: 622rpx; background-color: #ffffff; border-radius: 24rpx; padding: 48rpx; align-items: center; }
+.t-dialog__close { font-size: 40rpx; color: #00000066; margin-bottom: 8rpx; }
+.t-dialog__title { font-size: 36rpx; font-weight: 600; color: #000000e6; margin-bottom: 16rpx; }
+.t-dialog__content { font-size: 28rpx; color: #00000099; margin-bottom: 32rpx; }
+.t-dialog__actions { flex-direction: row; }
+.t-dialog__actions--vertical { flex-direction: column; }
+.t-dialog__button { flex: 1; align-items: center; justify-content: center; height: 80rpx; border-radius: 12rpx; background-color: #f3f3f3; margin-left: 8rpx; margin-right: 8rpx; }
+.t-dialog__button--primary { background-color: #0052d9; }
+.t-dialog__button-text { font-size: 30rpx; color: #000000e6; }
+.t-dialog__button-text--primary { color: #ffffff; }
+</style>

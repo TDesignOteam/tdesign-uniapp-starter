@@ -1,0 +1,35 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text v-if="title.length > 0" :class="titleClass">{{ title }}</text>
+    <view class="t-cell-group__body"><slot></slot></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' }, title: { type: String, default: '' }, theme: { type: String, default: '' }, bordered: { type: Boolean, default: false }, customClass: { type: String, default: '' } });
+const titleClass = computed<string>(() => {
+  const list: string[] = ['t-cell-group__title'];
+  if (props.theme === 'dark') list.push('t-cell-group__title--dark');
+  return list.join(' ');
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-cell-group'];
+  if (props.theme.length > 0) list.push('t-cell-group--' + props.theme);
+  if (props.theme === 'card') list.push('t-cell-group--card');
+  if (props.bordered) list.push('t-cell-group--bordered');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+</script>
+
+<style>
+.t-cell-group { flex-direction: column; background-color: #ffffff; }
+.t-cell-group--bordered { border-width: 2rpx; border-style: solid; border-color: #e7e7e7; border-radius: 12rpx; }
+.t-cell-group--card { background-color: #ffffff; border-radius: 18rpx; overflow: hidden; margin-left: 32rpx; margin-right: 32rpx; }
+.t-cell-group--dark { background-color: #4b4b4b; }
+.t-cell-group__title--dark { color: #ffffff; }
+.t-cell-group__title { font-size: 28rpx; line-height: 90rpx; color: #00000066; background-color: #f3f3f3; padding-left: 32rpx; text-align: left; }
+.t-cell-group__body { flex-direction: column; }
+</style>

@@ -1,0 +1,19 @@
+<template>
+  <view :class="rootClass" :style="rootStyle + '; ' + customStyle"><slot></slot></view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' }, gutter: { type: Number, default: 0 }, customClass: { type: String, default: '' } });
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-row'];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => props.gutter > 0 ? 'margin-left: -' + (props.gutter / 2).toString() + 'rpx; margin-right: -' + (props.gutter / 2).toString() + 'rpx' : '');
+</script>
+
+<style>
+.t-row { flex-direction: row; flex-wrap: wrap; align-items: center; }
+</style>

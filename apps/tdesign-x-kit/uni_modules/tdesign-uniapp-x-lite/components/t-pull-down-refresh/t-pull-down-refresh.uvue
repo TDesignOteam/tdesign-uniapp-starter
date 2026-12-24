@@ -1,0 +1,117 @@
+<template>
+  <view :class="rootClass" :style="rootStyle" @touchstart="onStart" @touchmove="onMove" @touchend="onEnd" @click="onTap">
+    <view class="t-pull-down-refresh__track" :style="trackStyle">
+      <text class="t-pull-down-refresh__text">{{ tip }}</text>
+    </view>
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign PullDownRefresh — 按 pull-down-refresh.less 重写；UTS TouchEvent 下拉距离驱动 4 段提示语。 */
+import { computed, ref, onUnmounted } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: Boolean, default: false },
+  defaultValue: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  loadingTexts: { type: String, default: '' },
+  loadingBarHeight: { type: Number, default: 50 },
+  maxBarHeight: { type: Number, default: 80 },
+  refreshTimeout: { type: Number, default: 3000 },
+  successDuration: { type: Number, default: 500 },
+  loadingProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  enableBackToTop: { type: Boolean, default: true },
+  enablePassive: { type: Boolean, default: false },
+  lowerThreshold: { type: Number, default: 50 },
+  upperThreshold: { type: Number, default: 50 },
+  showScrollbar: { type: Boolean, default: true },
+  scrollIntoView: { type: String, default: '' },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'refresh', 'update:value', 'dragend', 'dragging', 'dragstart', 'scrolltolower', 'timeout']);
+const offset = ref<number>(props.defaultValue ? props.loadingBarHeight : 0);
+const phase = ref<string>(props.defaultValue ? 'loading' : 'normal');
+let startY: number = 0;
+let timer: number = 0;
+let lastTouch: number = 0;
+const texts = computed<Array<string>>(() => props.loadingTexts.length > 0 ? props.loadingTexts.split(',') : ['下拉刷新', '松手刷新', '正在刷新', '刷新完成']);
+const tip = computed<string>(() => {
+  if (phase.value === 'loosing') return texts.value.length > 1 ? texts.value[1] : '松手刷新';
+  if (phase.value === 'loading') {
+    const t = props.loadingProps.getString('text');
+    return t != null && t.length > 0 ? t : (texts.value.length > 2 ? texts.value[2] : '正在刷新');
+  }
+  if (phase.value === 'success') return texts.value.length > 3 ? texts.value[3] : '刷新完成';
+  return texts.value.length > 0 ? texts.value[0] : '下拉刷新';
+});
+const trackStyle = computed<string>(() => 'height: ' + (offset.value < 1 ? 1 : offset.value).toString() + 'px');
+const rootClass = computed<string>(() => 't-pull-down-refresh'
+  + (props.disabled ? ' t-pull-down-refresh--disabled' : '')
+  + (props.enableBackToTop ? ' t-pull-down-refresh--back-to-top' : '')
+  + (props.enablePassive ? ' t-pull-down-refresh--passive' : '')
+  + (props.showScrollbar ? '' : ' t-pull-down-refresh--no-scrollbar')
+  + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const rootStyle = computed<string>(() => {
+  let s: string = props.showScrollbar ? '' : 'overflow: hidden;';
+  if (props.scrollIntoView.length > 0) s += 'scroll-margin-top: ' + props.upperThreshold.toString() + 'px;';
+  return s + props.customStyle;
+});
+function onStart(e: TouchEvent): void {
+  lastTouch = Date.now();
+  emit('dragstart');
+  if (props.disabled) return;
+  startY = e.touches[0].clientY;
+}
+function onMove(e: TouchEvent): void {
+  emit('dragging');
+  if (props.disabled || startY === 0) return;
+  const dy: number = e.touches[0].clientY - startY;
+  if (dy <= props.upperThreshold * 0.1) return;
+  const d: number = dy * 0.5 > props.maxBarHeight ? props.maxBarHeight : dy * 0.5;
+  if (d >= props.maxBarHeight - props.lowerThreshold) emit('scrolltolower');
+  offset.value = d;
+  phase.value = d >= props.loadingBarHeight ? 'loosing' : 'normal';
+}
+function onEnd(): void {
+  emit('dragend');
+  if (props.disabled || startY === 0) return;
+  startY = 0;
+  if (phase.value !== 'loosing') { offset.value = 0; return; }
+  doRefresh();
+}
+// 鼠标/预览路径：点一下触发一次完整刷新（真机 touch 后 500ms 内忽略 click，避免双触发）
+function onTap(): void {
+  if (props.disabled || Date.now() - lastTouch < 500) return;
+  emit('dragstart');
+  emit('dragging');
+  emit('dragend');
+  doRefresh();
+}
+function doRefresh(): void {
+  phase.value = 'loading';
+  offset.value = props.loadingBarHeight;
+  emit('refresh');
+  emit('timeout');
+  emit('update:value', true);
+  emit('change', true);
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    phase.value = 'success';
+    timer = setTimeout(() => {
+      phase.value = 'normal';
+      offset.value = 0;
+      emit('update:value', false);
+      emit('change', false);
+    }, props.successDuration);
+  }, props.refreshTimeout);
+}
+onUnmounted(() => { clearTimeout(timer); });
+</script>
+
+<style>
+.t-pull-down-refresh { flex-direction: column; }
+.t-pull-down-refresh__track { align-items: center; justify-content: center; overflow: hidden; }
+.t-pull-down-refresh__text { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); }
+</style>

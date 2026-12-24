@@ -1,0 +1,63 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view class="t-footer__logo">
+      <t-icon v-if="logoIcon.length > 0" class="t-footer__logo-icon" :name="logoIcon" size="48rpx" color="#0052d9"></t-icon>
+      <text v-if="logoText.length > 0" class="t-footer__logo-title">{{ logoText }}</text>
+    </view>
+    <view v-if="linkList.length > 0" class="t-footer__links">
+      <view v-for="(item, i) in linkList" :key="i" class="t-footer__link-item">
+        <text v-if="i > 0" class="t-footer__divider">|</text>
+        <text class="t-footer__link" @click="handleLink">{{ item }}</text>
+      </view>
+    </view>
+    <text v-if="text.length > 0" class="t-footer__text">{{ text }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Footer — 按 footer.less 的 text/link/logo/dividing-line 令牌与 _example/base|link|logo 重写 */
+import { computed } from 'vue';
+const props = defineProps({
+  links: { type: Array, default: (): string[] => [] },
+  logo: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  text: { type: String, default: '' },
+  logoTitle: { type: String, default: '' },
+  logoIcon: { type: String, default: '' },
+  linkText: { type: String, default: '' },
+  linkText2: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['link']);
+const logoText = computed<string>(() => props.logo.length > 0 ? props.logo : props.logoTitle);
+const linkList = computed<Array<string>>(() => {
+  if (props.links.length > 0) {
+    const l: string[] = [];
+    for (let i = 0; i < props.links.length; i++) l.push(props.links[i] as string);
+    return l;
+  }
+  const l2: string[] = [];
+  if (props.linkText.length > 0) l2.push(props.linkText);
+  if (props.linkText2.length > 0) l2.push(props.linkText2);
+  return l2;
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-footer'];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+function handleLink(): void { emit('link'); }
+</script>
+
+<style>
+.t-footer { flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 24rpx; padding-bottom: 24rpx; }
+.t-footer__logo { flex-direction: row; align-items: center; }
+.t-footer__logo-icon { width: 48rpx; height: 48rpx; font-size: 48rpx; color: #0052d9; margin-right: 16rpx; }
+.t-footer__title-url { width: 256rpx; }
+.t-footer__logo-title { font-size: 32rpx; font-weight: 600; color: #000000e6; }
+.t-footer__links { flex-direction: row; align-items: center; margin-top: 8rpx; }
+.t-footer__link-item { flex-direction: row; align-items: center; }
+.t-footer__link { font-size: 28rpx; color: #0052d9; }
+.t-footer__divider { font-size: 24rpx; color: #00000066; padding-left: 24rpx; padding-right: 24rpx; }
+.t-footer__text { font-size: 24rpx; color: #00000066; margin-top: 8rpx; }
+</style>

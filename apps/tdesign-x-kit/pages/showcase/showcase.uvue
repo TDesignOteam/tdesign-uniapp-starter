@@ -1,0 +1,441 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">TDesign uni-app x Lite</text>
+    <text class="page__desc">22 个组件 · 多端编译验证</text>
+
+    <view class="page__section">
+      <text class="page__label">Button · 官方示例对齐（9 类）</text>
+
+      <text class="page__sub">01 基础按钮</text>
+      <view class="page__row">
+        <t-button theme="primary" size="large" content="填充按钮" @click="onTap('primary')" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="light" size="large" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="default" size="large" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+      <view class="page__row">
+        <t-button theme="primary" size="large" variant="outline" content="描边按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" variant="dashed" content="虚框按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" variant="text" content="文字按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+
+      <text class="page__sub">02 图标按钮</text>
+      <view class="page__row">
+        <t-button theme="primary" icon="app" content="填充按钮" size="large" :hover="true" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" :loading="true" content="加载中" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" icon="search" shape="square" size="large" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+
+      <text class="page__sub">03 幽灵按钮</text>
+      <view class="page__dark">
+        <view class="page__row">
+          <t-button theme="primary" :ghost="true" size="large" content="幽灵按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+          <t-button theme="danger" :ghost="true" size="large" content="幽灵按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+          <t-button :ghost="true" size="large" content="幽灵按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        </view>
+      </view>
+
+      <text class="page__sub">04 组合按钮</text>
+      <view class="page__row">
+        <t-button theme="light" :block="true" size="large" :loading="busy" content="填充按钮" @click="toggleBusy" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" :block="true" size="large" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+
+      <text class="page__sub">05 通栏按钮</text>
+      <t-button theme="primary" size="large" :block="true" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+
+      <text class="page__sub">06 按钮禁用态</text>
+      <view class="page__row">
+        <t-button theme="primary" size="large" :disabled="true" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="light" size="large" :disabled="true" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" :disabled="true" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+      <view class="page__row">
+        <t-button theme="primary" size="large" variant="outline" :disabled="true" content="描边按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" variant="dashed" :disabled="true" content="虚框按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" variant="text" :disabled="true" content="文字按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+
+      <text class="page__sub">07 按钮尺寸</text>
+      <view class="page__row">
+        <t-button theme="primary" size="large" content="按钮48" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" content="按钮40" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="small" content="按钮32" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="extra-small" content="按钮28" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+
+      <text class="page__sub">08 按钮形状</text>
+      <view class="page__row">
+        <t-button theme="primary" size="large" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" icon="search" shape="square" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" shape="round" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button theme="primary" size="large" icon="search" shape="circle" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+
+      <text class="page__sub">09 按钮主题</text>
+      <view class="page__row">
+        <t-button size="large" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" variant="outline" content="描边按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" variant="text" content="文字按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+      <view class="page__row">
+        <t-button size="large" theme="primary" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" theme="primary" variant="outline" content="描边按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" theme="primary" variant="text" content="文字按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+      <view class="page__row">
+        <t-button size="large" theme="danger" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" theme="danger" variant="outline" content="描边按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" theme="danger" variant="text" content="文字按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+      <view class="page__row">
+        <t-button size="large" theme="light" content="填充按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" theme="light" variant="outline" content="描边按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+        <t-button size="large" theme="light" variant="text" content="文字按钮" custom-style="margin-right: 8px; margin-bottom: 8px;"></t-button>
+      </view>
+    </view>
+    <view class="page__section">
+      <text class="page__label">Tag</text>
+      <view class="page__row">
+        <t-tag custom-style="margin-right: 16px" theme="primary" content="主要"></t-tag>
+        <t-tag custom-style="margin-right: 16px" theme="success" variant="light" content="浅色"></t-tag>
+        <t-tag custom-style="margin-right: 16px" theme="danger" variant="outline" shape="round" content="圆角"></t-tag>
+        <t-tag custom-style="margin-right: 16px" theme="warning" :closable="true" content="可关闭" @close="onTap('close')"></t-tag>
+        <t-tag custom-style="margin-right: 16px" :disabled="true" content="禁用"></t-tag>
+      </view>
+
+
+      <text class="page__sub">官方示例：类型 / 主题 / 尺寸 / 可关闭</text>
+      <view class="page__row">
+        <t-tag custom-style="margin-right: 16px" variant="light" theme="primary" content="主要"></t-tag>
+        <t-tag custom-style="margin-right: 16px" variant="light" theme="success" content="成功"></t-tag>
+        <t-tag custom-style="margin-right: 16px" variant="outline" theme="danger" content="描边"></t-tag>
+        <t-tag custom-style="margin-right: 16px" variant="light-outline" content="浅色描边"></t-tag>
+  
+
+      <view class="page__row">
+        <t-tag custom-style="margin-right: 16px" variant="dark" theme="success" content="成功"></t-tag>
+        <t-tag custom-style="margin-right: 16px" variant="dark" theme="warning" content="警示"></t-tag>
+      </view>    </view>
+      <view class="page__row">
+        <t-tag custom-style="margin-right: 16px" size="extra-large" variant="light" content="超大"></t-tag>
+        <t-tag custom-style="margin-right: 16px" size="large" variant="light" content="大"></t-tag>
+        <t-tag custom-style="margin-right: 16px" size="small" variant="light" content="小"></t-tag>
+        <t-tag custom-style="margin-right: 16px" variant="light" shape="mark" content="标记"></t-tag>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Badge · 官方示例对齐（3 类）</text>
+      <text class="page__sub">01 基础徽标：红点 / 数字 / 自定义</text>
+      <view class="page__row">
+        <t-badge :dot="true" content="消息" custom-style="margin-right: 48px; margin-bottom: 8px;"></t-badge>
+        <t-badge :dot="true" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">通知</text></view></t-badge>
+        <t-badge :dot="true" custom-style="margin-right: 48px; margin-bottom: 8px;"><t-button custom-style="margin-right: 16px" size="small" content="按钮"></t-button></t-badge>
+      </view>
+      <view class="page__row">
+        <t-badge count="8" content="消息" custom-style="margin-right: 48px; margin-bottom: 8px;"></t-badge>
+        <t-badge count="2" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">通知</text></view></t-badge>
+        <t-badge count="120" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">超额</text></view></t-badge>
+      </view>
+      <view class="page__row">
+        <t-badge count="NEW" custom-style="margin-right: 48px; margin-bottom: 8px;"><t-button custom-style="margin-right: 16px" size="small" content="按钮"></t-button></t-badge>
+      </view>
+      <text class="page__sub">02 尺寸：Medium / Large</text>
+      <view class="page__row">
+        <t-badge count="8" size="medium" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
+        <t-badge count="8" size="large" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
+      </view>
+      <text class="page__sub">03 形状：圆形 / 方形 / 气泡</text>
+      <view class="page__row">
+        <t-badge count="2" shape="circle" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
+        <t-badge count="2" shape="square" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
+        <t-badge count="领积分" shape="bubble" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
+      </view>
+    </view>
+    <view class="page__section">
+      <text class="page__label">Divider · 官方示例对齐（2 类）</text>
+
+      <text class="page__sub">01 基础分割线</text>
+      <t-divider></t-divider>
+      <text class="page__sub">带文字水平分割线</text>
+      <t-divider content="文字信息" align="left"></t-divider>
+      <t-divider content="文字信息"></t-divider>
+      <t-divider content="文字信息" align="right"></t-divider>
+      <text class="page__sub">垂直分割线</text>
+      <view class="page__row">
+        <text class="page__vtext">文字信息</text>
+        <t-divider custom-style="margin-right: 16px" layout="vertical"></t-divider>
+        <text class="page__vtext">文字信息</text>
+        <t-divider custom-style="margin-right: 16px" layout="vertical"></t-divider>
+        <text class="page__vtext">文字信息</text>
+      </view>
+
+      <text class="page__sub">02 虚线分割线</text>
+      <t-divider :dashed="true"></t-divider>
+      <t-divider :dashed="true" content="文字信息" align="left"></t-divider>
+      <t-divider :dashed="true" content="文字信息"></t-divider>
+      <t-divider :dashed="true" content="文字信息" align="right"></t-divider>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Cell</text>
+      <t-cell title="标题" description="描述信息" note="附注" :arrow="true" @click="onTap('cell')"></t-cell>
+      <t-cell title="必填项" :required="true" :bordered="false"></t-cell>
+      <t-cell title="禁用态" :disabled="true" :arrow="true"></t-cell>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Switch</text>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" :value="switchValue" @change="onSwitchChange"></t-switch>
+        <text class="page__value">value = {{ switchText }}</text>
+        <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" size="small" labelOn="开" labelOff="关"></t-switch>
+        <t-switch custom-style="margin-right: 16px" size="large" labelOn="开" labelOff="关"></t-switch>
+      </view>
+    </view>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" :value="true" size="small" :disabled="true"></t-switch>
+        <t-switch custom-style="margin-right: 16px" :value="false" size="large"></t-switch>
+  
+
+      <text class="page__sub">官方示例：基础 / 自定义色 / 文字 / 尺寸 / 状态</text>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" :default-value="true"></t-switch>
+        <t-switch custom-style="margin-right: 16px" :default-value="true" color="#2ba471"></t-switch>
+      </view>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" :default-value="true" labelOn="开" labelOff="关"></t-switch>
+      </view>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" size="small" :default-value="true"></t-switch>
+        <t-switch custom-style="margin-right: 16px" size="medium" :default-value="true"></t-switch>
+        <t-switch custom-style="margin-right: 16px" size="large" :default-value="true"></t-switch>
+      </view>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" :loading="true"></t-switch>
+        <t-switch custom-style="margin-right: 16px" :disabled="true"></t-switch>
+      </view>    </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Title / Text</text>
+      <t-title content="一级标题" level="h1"></t-title>
+      <t-title content="三级标题" level="h3"></t-title>
+      <view class="page__row">
+        <t-text custom-style="margin-right: 16px" content="默认文本"></t-text>
+        <t-text custom-style="margin-right: 16px" content="品牌色" theme="primary" :strong="true"></t-text>
+        <t-text custom-style="margin-right: 16px" content="下划线" :underline="true"></t-text>
+        <t-text custom-style="margin-right: 16px" content="标记" :mark="true"></t-text>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Progress</text>
+      <t-progress :percentage="35"></t-progress>
+      <t-progress :percentage="72" status="success"></t-progress>
+      <t-progress :percentage="90" theme="plump" status="warning"></t-progress>
+      <text class="page__sub">官方示例：状态 / 圆形 / 自定义</text>
+      <t-progress :percentage="88" status="warning"></t-progress>
+      <t-progress :percentage="88" status="active"></t-progress>
+      <view class="page__row">
+        <t-progress custom-style="margin-right: 16px" theme="circle" :percentage="30"></t-progress>
+        <t-progress custom-style="margin-right: 16px" theme="circle" size="micro" :percentage="80"></t-progress>
+      </view>
+      <t-progress :percentage="88" track-color="#EAC9FF" color="#CD04FF"></t-progress>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Link</text>
+      <view class="page__row">
+        <t-link custom-style="margin-right: 16px" content="默认链接" @click="onTap('link')"></t-link>
+        <t-link custom-style="margin-right: 16px" content="品牌链接" theme="primary" :underline="true"></t-link>
+        <t-link custom-style="margin-right: 16px" content="禁用链接" :disabled="true"></t-link>
+      </view>
+
+
+      <text class="page__sub">官方示例：尺寸 / 主题</text>
+      <view class="page__row">
+        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="S号链接" suffixIcon="jump"></t-link>
+        <t-link custom-style="margin-right: 16px" theme="primary" content="M号链接"></t-link>
+        <t-link custom-style="margin-right: 16px" size="large" theme="primary" content="L号链接"></t-link>
+        <t-link custom-style="margin-right: 16px" size="small" theme="success" content="成功链接"></t-link>
+        <t-link custom-style="margin-right: 16px" size="small" theme="primary" prefixIcon="link" content="前置图标链接"></t-link>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Loading</text>
+      <view class="page__row">
+        <t-loading custom-style="margin-right: 16px" text="加载中"></t-loading>
+        <t-loading custom-style="margin-right: 16px" text="大号" size="large" :pause="true"></t-loading>
+      </view>
+      <text class="page__sub">官方示例：主题 / 尺寸 / 布局</text>
+      <view class="page__row">
+        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx"></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="dots" size="80rpx"></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="circular" size="64rpx" text="加载中..."></t-loading>
+      </view>
+      <view class="page__row">
+        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中" layout="vertical"></t-loading>
+        <t-loading custom-style="margin-right: 16px" :indicator="false" text="加载中..."></t-loading>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">CheckTag</text>
+      <view class="page__row">
+        <t-check-tag custom-style="margin-right: 16px" content="可选中" @change="onCheckTag"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" content="已选中" :checked="true" variant="outline"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" content="禁用" :disabled="true"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" content="圆角" shape="round"></t-check-tag>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Row / Col · 官方示例（2 类）</text>
+      <text class="page__sub">01 基础栅格</text>
+      <t-row>
+        <t-col :span="8"><view class="page__col-dark">col-8</view></t-col>
+        <t-col :span="8"><view class="page__col-light">col-8</view></t-col>
+        <t-col :span="8"><view class="page__col-dark">col-8</view></t-col>
+      </t-row>
+      <text class="page__sub">02 偏移 offset</text>
+      <t-row>
+        <t-col :span="8" :offset="4"><view class="page__col-light">col-8 offset-4</view></t-col>
+        <t-col :span="8" :offset="2"><view class="page__col-dark">col-8 offset-2</view></t-col>
+      </t-row>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Footer · 官方示例（3 类）</text>
+      <text class="page__sub">01 基础版权</text>
+      <t-footer text="Copyright 2026 TDesign"></t-footer>
+      <text class="page__sub">02 链接（含分隔线）</text>
+      <t-footer text="Copyright 2026 TDesign" linkText="关于我们" linkText2="隐私政策"></t-footer>
+      <text class="page__sub">03 Logo</text>
+      <t-footer logoIcon="app" logoTitle="TDesign" text="Copyright 2026 TDesign"></t-footer>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Empty · 官方示例（3 类）</text>
+      <text class="page__sub">01 基础 / 02 图片 / 03 操作按钮</text>
+      <t-empty icon="info-circle-filled" description="描述文字"></t-empty>
+      <t-empty image="/static/logo.png" description="图片空状态"></t-empty>
+      <t-empty icon="info-circle-filled" description="描述文字">
+        <template #action><t-button size="small" theme="primary" content="操作按钮"></t-button></template>
+      </t-empty>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Result · 官方示例（3 类）</text>
+      <text class="page__sub">01 主题</text>
+      <t-result theme="success" title="成功状态"></t-result>
+      <t-result theme="error" title="失败状态"></t-result>
+      <t-result theme="warning" title="警示状态"></t-result>
+      <text class="page__sub">02 描述 / 03 自定义图片</text>
+      <t-result theme="default" title="默认状态" description="描述文字"></t-result>
+      <t-result image="/static/logo.png" title="自定义图片"></t-result>
+    </view>
+
+    <t-cell-group title="深色分组" theme="dark" :bordered="true">
+      <t-cell title="深色分组单元格"></t-cell>
+    </t-cell-group>
+
+    <t-cell-group title="分组标题" :bordered="true">
+      <t-cell title="分组内单元格" :arrow="true"></t-cell>
+    </t-cell-group>
+
+    <view class="page__section">
+      <text class="page__label">Icon · 官方示例（3 类）</text>
+      <text class="page__sub">01 图标集 / 02 尺寸颜色 / 03 图片图标</text>
+      <view class="page__row">
+        <t-icon custom-style="margin-right: 16px" name="add" size="48rpx"></t-icon>
+        <t-icon custom-style="margin-right: 16px" name="search" size="48rpx"></t-icon>
+        <t-icon custom-style="margin-right: 16px" name="notification" size="64rpx" color="#0052d9"></t-icon>
+        <t-icon custom-style="margin-right: 16px" name="/static/logo.png" size="96rpx"></t-icon>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Segmented 分段控制器</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础</text>
+      <view class="page__row">
+        <t-segmented custom-style="margin-right: 16px" :options="segmentOptions" :default-value="0"></t-segmented>
+      </view>
+      <text class="page__sub">自适应宽度</text>
+      <t-segmented :block="true" :options="segmentOptions" :default-value="0"></t-segmented>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">控制器状态</text>
+      <view class="page__row">
+        <t-segmented custom-style="margin-right: 16px" :options="segmentOptions" :default-value="0" disabledIndexes="1"></t-segmented>
+      </view>
+    </view>
+
+    <view class="page__section">
+      <text class="page__label">Transition 过渡</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础示例</text>
+      <t-button size="large" variant="outline" theme="primary" content="Toggle" @click="toggleBase"></t-button>
+      <t-transition :visible="showBase"><view class="transition__block"></view></t-transition>
+      <text class="page__sub">自定义动画</text>
+      <t-transition name="translate" :visible="true"><view class="transition__block transition__block--light"></view></t-transition>
+      <t-transition :visible="false"><view class="transition__block transition__block--light"></view></t-transition>
+    </view>
+
+    <t-overlay :visible="overlayVisible" @click="onTap('overlay')"></t-overlay>
+
+    <text class="page__status">{{ status }}</text>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { computed, ref } from 'vue';
+
+const busy = ref<boolean>(false);
+const switchValue = ref<boolean>(false);
+const status = ref<string>('ready');
+const switchText = computed<string>(() => switchValue.value ? 'true' : 'false');
+const overlayVisible = ref<boolean>(false);
+const segmentOptions: string[] = ['选项', '禁用项', '选项'];
+const showBase = ref<boolean>(true);
+function toggleBase(): void { showBase.value = !showBase.value; }
+
+function onTap(name: string): void {
+  status.value = 'tap: ' + name;
+}
+function toggleBusy(): void {
+  busy.value = !busy.value;
+}
+function onSwitchChange(v: boolean): void {
+  switchValue.value = v;
+  status.value = 'switch changed';
+}
+function onCheckTag(v: boolean): void {
+  status.value = 'check-tag changed';
+}
+</script>
+
+<style>
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.transition__block { height: 160rpx; background-color: #0052d9; border-radius: 12rpx; margin-top: 16rpx; margin-bottom: 16rpx; }
+.transition__block--light { background-color: #d9e1ff; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

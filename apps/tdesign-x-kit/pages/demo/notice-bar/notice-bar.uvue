@@ -1,0 +1,74 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">NoticeBar 公告栏</text>
+    <text class="page__desc">用于展示一条或多条公告信息。</text>
+    <text class="page__notice">NoticeBar · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">NoticeBar 公告栏</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础公告栏</text>
+      <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" @click="onTap"></t-notice-bar>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">4 种主题 / 后缀图标 / 额外信息</text>
+      <t-notice-bar custom-style="margin-right: 16px" content="成功提示" theme="success"></t-notice-bar>
+      <t-notice-bar custom-style="margin-right: 16px" content="警告提示" theme="warning" suffix-icon="chevron-right"></t-notice-bar>
+      <t-notice-bar custom-style="margin-right: 16px" content="错误提示" theme="error" operation="查看详情"></t-notice-bar>
+      <t-notice-bar custom-style="margin-right: 16px" content="第一条公告,第二条公告" direction="vertical" :interval="400"></t-notice-bar>
+      <text class="page__sub">纯文字的公告栏</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" prefix-icon="notification"></t-notice-bar>
+      </view>
+      <text class="page__sub">带图标的公告栏</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" :marquee="true"></t-notice-bar>
+      </view>
+      <text class="page__sub">带关闭的公告栏</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" operation="更多"></t-notice-bar>
+      </view>
+      <text class="page__sub">带入口的公告栏</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" suffix-icon="chevron-right"></t-notice-bar>
+      </view>
+      <text class="page__sub">自定义样式的公告栏</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" theme="warning"></t-notice-bar>
+      </view>
+      <text class="page__sub">自定义内容的公告栏</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息"></t-notice-bar>
+      </view>
+      <text class="page__group">03 可滚动公告栏</text>
+      <text class="page__sub">水平 / 垂直滚动公告栏（定时器轮播）</text>
+      <text class="page__status">{{ status }}</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+const status = ref<string>('ready');
+function onTap(): void { status.value = 'notice-bar click'; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

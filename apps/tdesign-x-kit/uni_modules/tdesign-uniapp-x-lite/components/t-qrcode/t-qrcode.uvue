@@ -1,0 +1,78 @@
+<template>
+  <view :class="rootClass" :style="sizeStyle">
+    <view class="t-qrcode__grid">
+      <view v-for="(n, i) in dots" :key="i" :class="dotClass(i)" :style="dotStyle(i)"></view>
+    </view>
+    <image v-if="icon.length > 0" class="t-qrcode__icon" :style="iconStyle" :src="icon" mode="aspectFit"></image>
+    <text v-if="statusRender && status !== 'active'" class="t-qrcode__status">{{ statusText }}</text>
+    <view v-if="status !== 'active'" class="t-qrcode__mask" @click="emit('refresh')"><text class="t-qrcode__mask-text">{{ statusText }}</text></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign QRCode — 确定性伪随机点阵近似官方二维码形态（蒸汽模式无 canvas 绘制能力）。 */
+import { computed } from 'vue';
+const emit = defineEmits(['refresh']);
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  bgColor: { type: String, default: '#ffffff' },
+  color: { type: String, default: '#000000' },
+  icon: { type: String, default: '' },
+  iconSize: { type: Number, default: 40 },
+  level: { type: String, default: 'M' },
+  size: { type: Number, default: 160 },
+  status: { type: String, default: 'active' },
+  statusRender: { type: Boolean, default: false },
+  borderless: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const N: number = 21;
+const dots: number[] = [];
+for (let i = 0; i < N * N; i++) dots.push(i);
+const sizeStyle = computed<string>(() => 'width: ' + props.size.toString() + 'px; height: ' + props.size.toString() + 'px; background-color: ' + props.bgColor + '; ' + props.customStyle);
+const iconStyle = computed<string>(() => 'width: ' + props.iconSize.toString() + 'px; height: ' + props.iconSize.toString() + 'px');
+// 纠错等级越高点阵越密（L/M/Q/H），用确定性伪随机阈值近似官方纠错级别的点密度
+const density = computed<number>(() => {
+  if (props.level === 'L') return 6;
+  if (props.level === 'Q') return 10;
+  if (props.level === 'H') return 12;
+  return 8;
+});
+const rootClass = computed<string>(() => 't-qrcode' + (props.borderless ? ' t-qrcode--borderless' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const statusText = computed<string>(() => {
+  if (props.status === 'expired') return '二维码已过期';
+  if (props.status === 'loading') return '加载中';
+  if (props.status === 'scanned') return '已扫描';
+  return '';
+});
+function isDark(i: number): boolean {
+  const x: number = i % N;
+  const y: number = Math.floor(i / N);
+  // 三个定位角
+  for (const ox of [0, 14]) {
+    for (const oy of [0, 14]) {
+      if (x >= ox && x < ox + 7 && y >= oy && y < oy + 7) {
+        const edge: boolean = x === ox || x === ox + 6 || y === oy || y === oy + 6;
+        const core: boolean = x >= ox + 2 && x <= ox + 4 && y >= oy + 2 && y <= oy + 4;
+        return edge || core;
+      }
+    }
+  }
+  const seed: number = (x * 37 + y * 91 + props.value.length * 13) % 17;
+  return seed < density.value;
+}
+function dotClass(i: number): string { return 't-qrcode__dot' + (isDark(i) ? ' t-qrcode__dot--dark' : ''); }
+function dotStyle(i: number): string { return isDark(i) ? 'background-color: ' + props.color : 'background-color: rgba(0,0,0,0)'; }
+</script>
+
+<style>
+.t-qrcode { position: relative; padding: 24rpx; border-radius: 12rpx; }
+.t-qrcode--borderless { padding: 0; }
+.t-qrcode__grid { flex-direction: row; flex-wrap: wrap; width: 100%; height: 100%; }
+.t-qrcode__dot { width: 4.76%; height: 4.76%; }
+.t-qrcode__icon { position: absolute; left: 40%; top: 40%; width: 20%; height: 20%; }
+.t-qrcode__status { font-size: 22rpx; color: #0052d9; }
+.t-qrcode__mask { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(255, 255, 255, 0.9); }
+.t-qrcode__mask-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.6); }
+</style>

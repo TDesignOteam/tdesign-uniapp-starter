@@ -1,0 +1,86 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">Input 输入框</text>
+    <text class="page__desc">用于单行文本输入。</text>
+    <text class="page__notice">Input · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">Input 输入框</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础输入框 / 带标签</text>
+      <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true"></t-input>
+      <t-input custom-style="margin-right: 16px" label="前缀图标" prefix-icon="user" @change="onChange"></t-input>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">状态 / 提示 / 禁用 / 无边框</text>
+      <t-input custom-style="margin-right: 16px" label="邮箱" status="error" tips="请输入正确邮箱"></t-input>
+      <t-input custom-style="margin-right: 16px" label="禁用" :disabled="true"></t-input>
+      <t-input custom-style="margin-right: 16px" label="无边框" :borderless="true"></t-input>
+      <text class="page__sub">基础输入框</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true"></t-input>
+      </view>
+      <text class="page__sub">带字数限制输入框</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" type="number"></t-input>
+      </view>
+      <text class="page__sub">带操作输入框</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" prefix-icon="search"></t-input>
+      </view>
+      <text class="page__sub">带图标输入框</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" :maxlength="20"></t-input>
+      </view>
+      <text class="page__sub">特定类型输入框</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" :maxcharacter="10"></t-input>
+      </view>
+      <text class="page__sub">输入框状态</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" align="right" :allow-input-over-max="true" :maxcharacter="6"></t-input>
+      </view>
+      <text class="page__sub">信息超长状态</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" status="warning" tips="请输入正确内容"></t-input>
+      </view>
+      <text class="page__group">03 组件样式</text>
+      <text class="page__sub">内容位置</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" :readonly="true"></t-input>
+      </view>
+      <text class="page__sub">纵向布局 / 后置内容 / 格式化事件</text>
+      <view class="page__row">
+        <t-input custom-style="margin-right: 16px" label="金额" layout="vertical" suffix="元" format="uppercase" @format="onFormat" suffix-icon="info-circle-filled"></t-input>
+      </view>
+      <text class="page__status">{{ status }}</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+const status = ref<string>('ready');
+function onChange(v: string): void { status.value = 'change: ' + v; }
+function onFormat(v: string): void { status.value = 'format: ' + v; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

@@ -1,0 +1,65 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view v-if="leftList.length > 0" class="t-swipe-cell__left">
+      <view v-for="(item, i) in leftList" :key="i" class="t-swipe-cell__action" @click="onAction('left', i)"><text class="t-swipe-cell__action-text">{{ item }}</text></view>
+    </view>
+    <view class="t-swipe-cell__content" @touchstart="onTouchStart" @touchend="onTouchEnd" @click="toggle"><slot></slot></view>
+    <view v-if="rightList.length > 0" class="t-swipe-cell__right">
+      <view v-for="(item, i) in rightList" :key="i" class="t-swipe-cell__action t-swipe-cell__action--danger" @click="onAction('right', i)"><text class="t-swipe-cell__action-text">{{ item }}</text></view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign SwipeCell — 官方靠 touch 手势拖动；UTS 严格类型下先以 opened 状态 + 点击切换实现形态与事件链，手势档待底层验证。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  fullSwipe: { type: Boolean, default: false },
+  opened: { type: Boolean, default: false },
+  left: { type: String, default: '' },
+  right: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click', 'dragstart', 'dragend', 'update:opened']);
+const isOpen = ref<boolean>(props.opened);
+watch(() => props.opened, (v: boolean) => { isOpen.value = v; });
+const leftList = computed<Array<string>>(() => isOpen.value && props.left.length > 0 ? props.left.split(',') : []);
+const rightList = computed<Array<string>>(() => isOpen.value && props.right.length > 0 ? props.right.split(',') : []);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-swipe-cell'];
+  if (props.disabled) l.push('t-swipe-cell--disabled');
+  if (props.fullSwipe) l.push('t-swipe-cell--full-swipe');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+let startX: number = 0;
+function onTouchStart(e: TouchEvent): void {
+  startX = e.touches[0].clientX;
+}
+function onTouchEnd(e: TouchEvent): void {
+  if (props.disabled) return;
+  const endX: number = e.changedTouches[0].clientX;
+  const dx: number = endX - startX;
+  if (dx > 20) { isOpen.value = true; emit('dragstart'); emit('dragend'); }
+  else if (dx < -20) { isOpen.value = false; emit('dragstart'); emit('dragend'); }
+}
+function toggle(): void {
+  if (props.disabled) return;
+  emit('dragstart');
+  isOpen.value = !isOpen.value;
+  emit('update:opened', isOpen.value);
+  emit('dragend');
+}
+function onAction(side: string, i: number): void { emit('click', side + ':' + i.toString()); }
+</script>
+
+<style>
+.t-swipe-cell { flex-direction: row; align-items: stretch; }
+.t-swipe-cell__left, .t-swipe-cell__right { flex-direction: row; align-items: stretch; }
+.t-swipe-cell__content { flex: 1; }
+.t-swipe-cell__action { align-items: center; justify-content: center; width: 120rpx; background-color: #0052d9; }
+.t-swipe-cell__action--danger { background-color: #d54941; }
+.t-swipe-cell__action-text { font-size: 28rpx; color: #ffffff; }
+</style>

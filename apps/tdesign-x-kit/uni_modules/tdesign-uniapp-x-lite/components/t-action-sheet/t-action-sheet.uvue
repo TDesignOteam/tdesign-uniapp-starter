@@ -1,0 +1,109 @@
+<template>
+  <t-popup :visible="visible || defaultVisible" placement="bottom" :z-index="popupZ" :show-overlay="showOverlay"
+    :prevent-scroll-through="preventScrollThrough" @visible-change="onPopupChange">
+    <view :class="rootClass" :style="customStyle">
+      <text v-if="description.length > 0" class="t-action-sheet__description">{{ description }}</text>
+      <view v-if="theme === 'list'" class="t-action-sheet__list">
+        <view v-for="(item, i) in items" :key="i" :class="itemClass" @click="onSelect(i)">
+          <text class="t-action-sheet__list-item-text">{{ item }}</text>
+        </view>
+      </view>
+      <view v-else class="t-action-sheet__grid">
+        <t-grid :options="pagedItems" :column="gridColumn" :icons="gridIcons" @click="onPagedSelect"></t-grid>
+        <view v-if="pageCount > 1" class="t-action-sheet__pagination">
+          <view v-for="(n, i) in pageDots" :key="i" :class="dotClass(i)" @click="setPage(i)"></view>
+        </view>
+      </view>
+      <view v-if="showCancel" class="t-action-sheet__gap"></view>
+      <view v-if="showCancel" class="t-action-sheet__cancel" @click="onCancel">
+        <text class="t-action-sheet__cancel-text">{{ cancelText }}</text>
+      </view>
+    </view>
+  </t-popup>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign ActionSheet（list 主题）— 按 action-sheet.vue / action-sheet.less 重写。
+ * grid 主题复用第 19 轮的 t-grid（swiper 分页待后续）；
+ * list 主题复用第 17 轮的 t-popup(placement=bottom)，保持 visible/cancel/selected 事件链。
+ */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  defaultVisible: { type: Boolean, default: false },
+  popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customStyle: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  items: { type: Array, default: (): string[] => [] },
+  cancelText: { type: String, default: '取消' },
+  description: { type: String, default: '' },
+  showCancel: { type: Boolean, default: true },
+  showOverlay: { type: Boolean, default: true },
+  preventScrollThrough: { type: Boolean, default: true },
+  align: { type: String, default: 'center' },
+  theme: { type: String, default: 'list' },
+  count: { type: Number, default: 8 },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['update:visible', 'visible-change', 'selected', 'cancel', 'close']);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-action-sheet', 't-action-sheet--' + props.theme, 't-action-sheet--' + props.align];
+  if (props.description.length === 0) l.push('t-action-sheet--no-description');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function onPopupChange(v: boolean): void {
+  emit('update:visible', v);
+  emit('visible-change', v);
+  if (!v) emit('close');
+}
+const popupZ = computed<number>(() => {
+  const z = props.popupProps.getNumber('zIndex');
+  return z == null ? 11500 : z;
+});
+const pageIndex = ref<number>(0);
+const pageCount = computed<number>(() => props.count > 0 ? Math.ceil(props.items.length / props.count) : 1);
+const pageDots = computed<Array<number>>(() => {
+  const l: number[] = [];
+  for (let i = 0; i < pageCount.value && i < 4; i++) l.push(i);
+  return l;
+});
+const pagedItems = computed<Array<string>>(() => {
+  const n: number = props.count > 0 ? props.count : 8;
+  const l: string[] = [];
+  for (let i = pageIndex.value * n; i < (pageIndex.value + 1) * n && i < props.items.length; i++) l.push(props.items[i] as string);
+  return l;
+});
+function dotClass(i: number): string { return 't-action-sheet__dot' + (i === pageIndex.value ? ' t-action-sheet__dot--active' : ''); }
+function setPage(i: number): void { if (i < pageCount.value) pageIndex.value = i; }
+function onPagedSelect(i: number): void { onSelect(pageIndex.value * (props.count > 0 ? props.count : 8) + i); }
+const gridColumn = computed<number>(() => Math.max(2, Math.round(props.count / 2)));
+const gridIcons = computed<string>(() => '');
+const itemClass = computed<string>(() => 't-action-sheet__list-item' + (props.align === 'left' ? ' t-action-sheet__list-item--left' : ''));
+function onSelect(i: number): void {
+  emit('selected', i);
+  onPopupChange(false);
+}
+function onCancel(): void {
+  emit('cancel');
+  onPopupChange(false);
+}
+</script>
+
+<style>
+.t-action-sheet__content, .t-action-sheet { color: rgba(0, 0, 0, 0.9); background-color: #ffffff; flex-direction: column; }
+.t-action-sheet { border-top-left-radius: 24rpx; border-top-right-radius: 24rpx; overflow: hidden; }
+.t-action-sheet__description { color: rgba(0, 0, 0, 0.4); font-size: 28rpx; text-align: center; padding-top: 24rpx; padding-bottom: 24rpx; padding-left: 32rpx; padding-right: 32rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-action-sheet__list { flex-direction: column; }
+.t-action-sheet__list-item { align-items: center; justify-content: center; height: 96rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-action-sheet__list-item-text { font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+.t-action-sheet__list-item--left { justify-content: flex-start; padding-left: 32rpx; }
+.t-action-sheet--grid { padding-top: 16rpx; }
+.t-action-sheet__pagination { flex-direction: row; align-items: center; justify-content: center; padding-top: 16rpx; padding-bottom: 16rpx; }
+.t-action-sheet__dot { width: 12rpx; height: 12rpx; border-radius: 50%; background-color: #dddddd; margin-left: 8rpx; margin-right: 8rpx; }
+.t-action-sheet__dot--active { background-color: #0052d9; }
+.t-action-sheet__gap { height: 12rpx; background-color: #f3f3f3; }
+.t-action-sheet__cancel { align-items: center; justify-content: center; height: 96rpx; }
+.t-action-sheet__cancel-text { font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+</style>

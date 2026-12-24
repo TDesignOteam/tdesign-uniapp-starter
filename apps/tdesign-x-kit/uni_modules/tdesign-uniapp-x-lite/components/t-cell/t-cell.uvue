@@ -1,0 +1,96 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="handleTap">
+    <view class="t-cell__left">
+      <t-icon v-if="leftIcon.length > 0" class="t-cell__left-icon" :name="leftIcon" size="48rpx" @click="handleTap"></t-icon>
+      <image v-if="image.length > 0" class="t-cell__left-image" :src="image" mode="aspectFit"></image>
+      <slot name="left-icon"></slot>
+    </view>
+    <view class="t-cell__body">
+      <view class="t-cell__title-row">
+        <text v-if="required" class="t-cell__required">*</text>
+        <slot name="title"><text class="t-cell__title" :style="titleStyle">{{ title }}</text></slot>
+      </view>
+      <text v-if="description.length > 0" class="t-cell__description">{{ description }}</text>
+    </view>
+    <view class="t-cell__right">
+      <text v-if="note.length > 0" class="t-cell__note" :style="noteStyle">{{ note }}</text>
+      <slot name="note"></slot>
+      <t-icon v-if="arrow" class="t-cell__right-icon" name="chevron-right" size="48rpx" color="#00000066"></t-icon>
+      <t-icon v-if="rightIcon.length > 0" class="t-cell__right-icon" :style="rightIconStyle" :name="rightIcon" size="48rpx" color="#00000066"></t-icon>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Cell — 基于 packages/uniapp-components/cell 重写；具名插槽 + 事件 + 样式修饰类 */
+import { computed } from 'vue';
+
+const props = defineProps({
+  jumpType: { type: String, default: 'navigate-to' },
+  noteStyle: { type: String, default: '' },
+  rightIcon: { type: String, default: '' },
+  rightIconStyle: { type: String, default: '' },
+  titleStyle: { type: String, default: '' },
+  url: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  title: { type: String, default: '' },
+  description: { type: String, default: '' },
+  note: { type: String, default: '' },
+  align: { type: String, default: 'middle' },
+  leftIcon: { type: String, default: '' },
+  image: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+  arrow: { type: Boolean, default: false },
+  bordered: { type: Boolean, default: true },
+  hover: { type: Boolean, default: false },
+  required: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+});
+const emit = defineEmits(['click']);
+
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-cell'];
+  list.push('t-cell--' + props.align);
+  if (props.required) list.push('t-cell--required');
+  if (props.bordered) list.push('t-cell--bordered');
+  if (props.hover) list.push('t-cell--hover');
+  if (props.disabled) list.push('t-cell--disabled');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+
+function handleTap(): void {
+  if (props.disabled) return;
+  emit('click');
+  if (props.url.length > 0) {
+    if (props.jumpType === 'redirect-to') uni.redirectTo({ url: props.url });
+    else uni.navigateTo({ url: props.url });
+  }
+}
+</script>
+
+<style>
+
+/* 官方 cell.less 状态类 */
+.t-cell--middle { align-items: center; }
+.t-cell--required { color: #d54941; }
+
+.t-cell { flex-direction: row; align-items: center; padding-left: 32rpx; padding-right: 32rpx; padding-top: 32rpx; padding-bottom: 32rpx; background-color: #ffffff; }
+.t-cell--bordered { border-bottom-width: 2rpx; border-bottom-style: solid; border-bottom-color: #e8e8e8; }
+.t-cell--hover { background-color: #f7f7f7; }
+.t-cell--disabled { opacity: 0.4; }
+.t-cell--top { align-items: flex-start; }
+.t-cell--bottom { align-items: flex-end; }
+.t-cell__left-icon { width: 48rpx; height: 48rpx; margin-right: 16rpx; }
+.t-cell__left-image { width: 96rpx; height: 96rpx; margin-right: 16rpx; }
+.t-cell__right-icon { width: 48rpx; height: 48rpx; margin-left: 8rpx; }
+.t-cell__left { flex-direction: row; align-items: center; margin-right: 16rpx; }
+.t-cell__body { flex: 1; flex-direction: column; justify-content: center; }
+.t-cell__title-row { flex-direction: row; align-items: center; }
+.t-cell__title { font-size: 32rpx; color: #000000e6; }
+.t-cell__required { font-size: 32rpx; color: #d54941; margin-right: 4rpx; }
+.t-cell__description { font-size: 28rpx; color: #00000099; margin-top: 8rpx; }
+.t-cell__right { flex-direction: row; align-items: center; margin-left: 16rpx; }
+.t-cell__note { font-size: 32rpx; color: #00000066; }
+.t-cell__arrow { font-size: 32rpx; color: #00000066; margin-left: 8rpx; }
+</style>

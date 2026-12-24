@@ -1,0 +1,24 @@
+{
+  "id": "tdesign-uniapp-x-lite",
+  "displayName": "TDesign uni-app x Lite",
+  "version": "0.1.0",
+  "description": "基于 packages/uniapp-components 最新源码重写的 uni-app x 标杆组件（蒸汽模式 + VDOM 模式双兼容，多端编译验证）",
+  "keywords": ["tdesign", "uni-app-x", "uvue", "uts", "components"],
+  "engines": { "HBuilderX": "^5.39" },
+  "dcloudext": {
+    "category": ["前端组件", "通用组件"],
+    "sale": { "regular": { "price": "0.00" }, "sourcecode": { "price": "0.00" } },
+    "declaration": { "ads": "无", "data": "无", "permissions": "无" },
+    "npmurl": ""
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "client": {
+        "App": { "app-vue": "n", "app-nvue": "n", "app-uvue": "y" },
+        "Vue": { "vue2": "n", "vue3": "y" }
+      }
+    }
+  }
+}

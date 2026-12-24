@@ -1,0 +1,63 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view class="t-side-bar__list">
+      <view v-for="(item, i) in options" :key="i" :class="itemClass(i)" @click="onTap(i)">
+        <t-icon v-if="iconOf(i).length > 0" class="t-side-bar__icon" :name="iconOf(i)" size="40rpx" @click="onTap(i)"></t-icon>
+        <text :class="itemTextClass(i)">{{ item }}</text>
+        <view v-if="i === activeIndex" class="t-side-bar__line"></view>
+      </view>
+    </view>
+    <view class="t-side-bar__content"><slot></slot></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign SideBar — 复用父子联动范式；206rpx 宽侧栏 + 激活线条，value 驱动激活态。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  options: { type: Array, default: (): string[] => [] },
+  values: { type: String, default: '' },
+  icons: { type: String, default: '' },
+  disabledIndexes: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'click', 'update:value']);
+const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { if (v.length > 0) inner.value = v; });
+const valueList = computed<Array<string>>(() => props.values.length > 0 ? props.values.split(',') : []);
+const iconList = computed<Array<string>>(() => props.icons.length > 0 ? props.icons.split(',') : []);
+const disabledList = computed<Array<string>>(() => props.disabledIndexes.length > 0 ? props.disabledIndexes.split(',') : []);
+const activeIndex = computed<number>(() => {
+  const k: number = valueList.value.indexOf(inner.value);
+  return k >= 0 ? k : 0;
+});
+const rootClass = computed<string>(() => 't-side-bar' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : ''; }
+function isDisabled(i: number): boolean { return disabledList.value.indexOf(i.toString()) >= 0; }
+function itemClass(i: number): string { return 't-side-bar__item' + (i === activeIndex.value ? ' t-side-bar__item--active' : '') + (isDisabled(i) ? ' t-side-bar__item--disabled' : ''); }
+function itemTextClass(i: number): string { return 't-side-bar__item-text' + (i === activeIndex.value ? ' t-side-bar__item-text--active' : '') + (isDisabled(i) ? ' t-side-bar__item-text--disabled' : ''); }
+function onTap(i: number): void {
+  if (isDisabled(i)) return;
+  const v: string = i < valueList.value.length ? valueList.value[i] : i.toString();
+  inner.value = v;
+  emit('update:value', v);
+  emit('change', v);
+  emit('click', v);
+}
+</script>
+
+<style>
+.t-side-bar { flex-direction: row; background-color: #f3f3f3; }
+.t-side-bar__list { width: 206rpx; flex-direction: column; }
+.t-side-bar__item { position: relative; align-items: center; justify-content: center; height: 108rpx; }
+.t-side-bar__item-text { font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+.t-side-bar__item-text--active { color: #0052d9; }
+.t-side-bar__item-text--disabled { color: rgba(0, 0, 0, 0.26); }
+.t-side-bar__item--active { background-color: #ffffff; border-radius: 18rpx; }
+.t-side-bar__line { position: absolute; left: 0; top: 34rpx; width: 6rpx; height: 40rpx; background-color: #0052d9; border-radius: 8rpx; }
+.t-side-bar__content { flex: 1; background-color: #ffffff; padding: 24rpx; }
+.t-side-bar__icon { margin-bottom: 8rpx; }
+</style>

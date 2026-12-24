@@ -1,0 +1,67 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">SwiperNav 轮播导航</text>
+    <text class="page__desc">轮播组件的页码指示器与两侧控制按钮。</text>
+    <text class="page__notice">SwiperNav · 官方附属子组件，UTS 下独立形态</text>
+    <view class="page__section">
+      <text class="page__label">SwiperNav 轮播导航</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">点状指示器</text>
+      <view class="page__row">
+        <t-swiper-nav custom-style="margin-right: 16px" :total="4" :current="1" type="dots" @change="onChange"></t-swiper-nav>
+      </view>
+      <text class="page__sub">点条状指示器</text>
+      <view class="page__row">
+        <t-swiper-nav custom-style="margin-right: 16px" :total="4" :current="2" type="dots-bar" @change="onChange"></t-swiper-nav>
+      </view>
+      <text class="page__sub">分式页码</text>
+      <view class="page__row">
+        <t-swiper-nav custom-style="margin-right: 16px" :total="5" :current="2" type="fraction" @change="onChange"></t-swiper-nav>
+      </view>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">两侧控制按钮</text>
+      <view class="page__row">
+        <t-swiper-nav custom-style="margin-right: 16px" :total="4" :current="1" :show-controls="true" @prev="onPrev" @next="onNext" @change="onChange"></t-swiper-nav>
+      </view>
+      <text class="page__sub">纵向与位置</text>
+      <view class="page__row">
+        <t-swiper-nav custom-style="margin-right: 16px" :total="3" :current="0" direction="vertical" pagination-position="right" @change="onChange"></t-swiper-nav>
+      </view>
+      <text class="page__sub">少于最小数量隐藏</text>
+      <view class="page__row">
+        <t-swiper-nav custom-style="margin-right: 16px" :total="1" :min-show-num="2" @change="onChange"></t-swiper-nav>
+      </view>
+      <text class="page__status">{{ status }}</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+const status = ref<string>('ready');
+function onChange(v: number): void { status.value = 'change: ' + v.toString(); }
+function onPrev(): void { status.value = 'prev'; }
+function onNext(): void { status.value = 'next'; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

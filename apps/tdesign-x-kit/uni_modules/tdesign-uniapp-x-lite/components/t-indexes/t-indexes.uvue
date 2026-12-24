@@ -1,0 +1,46 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view class="t-indexes__content"><slot></slot></view>
+    <view class="t-indexes__sidebar" :style="sidebarStyle">
+      <text v-for="(item, i) in indexList" :key="i" :class="itemClass(i)" @click="onTap(i)">{{ item }}</text>
+    </view>
+    <text v-if="tips.length > 0" class="t-indexes__tips">{{ tips }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Indexes — 右侧索引条 + 内容区，激活态由 current 计算派发。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  indexList: { type: String, default: 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' },
+  current: { type: String, default: '' },
+  defaultCurrent: { type: String, default: '' },
+  showFullIndex: { type: Boolean, default: false },
+  sticky: { type: Boolean, default: true },
+  stickyOffset: { type: Number, default: 0 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'select']);
+const inner = ref<string>(props.current.length > 0 ? props.current : props.defaultCurrent);
+watch(() => props.current, (v: string) => { if (v.length > 0) inner.value = v; });
+const indexList = computed<Array<string>>(() => props.indexList.length > 0 ? props.indexList.split(',') : []);
+const tips = computed<string>(() => inner.value);
+const sidebarStyle = computed<string>(() => 'top: ' + props.stickyOffset.toString() + 'px');
+const rootClass = computed<string>(() => 't-indexes' + (props.sticky ? ' t-indexes--sticky' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function itemClass(i: number): string { return 't-indexes__item' + (indexList.value[i] === inner.value ? ' t-indexes__item--active' : ''); }
+function onTap(i: number): void {
+  inner.value = indexList.value[i];
+  emit('change', inner.value);
+  emit('select', inner.value);
+}
+</script>
+
+<style>
+.t-indexes { position: relative; flex-direction: row; background-color: #ffffff; }
+.t-indexes__content { flex: 1; }
+.t-indexes__sidebar { position: absolute; right: 16rpx; top: 0; flex-direction: column; align-items: center; }
+.t-indexes__item { width: 40rpx; height: 40rpx; text-align: center; font-size: 24rpx; color: rgba(0, 0, 0, 0.9); line-height: 40rpx; }
+.t-indexes__item--active { background-color: #0052d9; color: #ffffff; border-radius: 50%; }
+.t-indexes__tips { position: absolute; right: 80rpx; top: 40%; width: 96rpx; height: 96rpx; text-align: center; line-height: 96rpx; font-size: 40rpx; color: #0052d9; background-color: #f2f3ff; border-radius: 12rpx; }
+</style>

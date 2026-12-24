@@ -1,0 +1,125 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view :class="minusClass" @click="minus">
+      <t-icon class="t-stepper__minus-icon" name="remove" :size="iconSize" :color="minusColor" @click="minus"></t-icon>
+    </view>
+    <view :class="inputWrapClass">
+      <input v-if="!disableInput && !disabled" :class="inputClass" :style="inputStyle" :value="valueText" type="number" @input="onInput" @focus="onFocus" @blur="onBlur"></input>
+      <text v-else :class="inputClass" :style="inputStyle">{{ valueText }}</text>
+    </view>
+    <view :class="plusClass" @click="plus">
+      <t-icon class="t-stepper__plus-icon" name="add" :size="iconSize" :color="plusColor" @click="plus"></t-icon>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Stepper — 按 stepper.less 的 size/theme/disabled 矩阵与 stepper.vue 的加减逻辑重写。
+ * 官方输入框用原生 <input>，复用第 26 轮的 UTS InputEvent 范式；disableInput/disabled 时用 <text> 承载。
+ */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  defaultValue: { type: Number, default: 0 },
+  customStyle: { type: String, default: '' },
+  value: { type: Number, default: 0 },
+  min: { type: Number, default: 0 },
+  max: { type: Number, default: 100 },
+  step: { type: Number, default: 1 },
+  size: { type: String, default: 'medium' },
+  theme: { type: String, default: 'normal' },
+  disabled: { type: Boolean, default: false },
+  disableInput: { type: Boolean, default: false },
+  integer: { type: Boolean, default: true },
+  inputWidth: { type: Number, default: 0 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'overlimit', 'blur', 'focus']);
+const current = ref<number>(props.value !== 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: number) => { current.value = v; });
+const valueText = computed<string>(() => {
+  if (props.integer) return Math.round(current.value).toString();
+  return current.value.toString();
+});
+const atMin = computed<boolean>(() => current.value <= props.min);
+const atMax = computed<boolean>(() => current.value >= props.max);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-stepper', 't-stepper--' + props.size, 't-stepper--' + props.theme];
+  if (props.disabled) l.push('t-stepper--disabled', 't-stepper--' + props.theme + '-disabled');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const minusClass = computed<string>(() => {
+  const l: string[] = ['t-stepper__minus', 't-stepper__minus--' + props.theme, 't-stepper__icon--' + props.size];
+  if (props.disabled || atMin.value) l.push('t-stepper--' + props.theme + '-disabled');
+  return l.join(' ');
+});
+const plusClass = computed<string>(() => {
+  const l: string[] = ['t-stepper__plus', 't-stepper__plus--' + props.theme, 't-stepper__icon--' + props.size];
+  if (props.disabled || atMax.value) l.push('t-stepper--' + props.theme + '-disabled');
+  return l.join(' ');
+});
+const inputWrapClass = computed<string>(() => 't-stepper__input--' + props.theme + (props.disabled ? ' t-stepper--' + props.theme + '-disabled' : ''));
+const inputClass = computed<string>(() => 't-stepper__input t-stepper__input--' + props.size);
+const inputStyle = computed<string>(() => props.inputWidth > 0 ? 'width: ' + props.inputWidth.toString() + 'px' : '');
+const iconSize = computed<string>(() => {
+  if (props.size === 'small') return '24rpx';
+  if (props.size === 'large') return '40rpx';
+  return '32rpx';
+});
+const minusColor = computed<string>(() => (props.disabled || atMin.value) ? 'rgba(0, 0, 0, 0.26)' : 'rgba(0, 0, 0, 0.9)');
+const plusColor = computed<string>(() => (props.disabled || atMax.value) ? 'rgba(0, 0, 0, 0.26)' : 'rgba(0, 0, 0, 0.9)');
+function clamp(v: number): number {
+  let n: number = v;
+  if (n < props.min) n = props.min;
+  if (n > props.max) n = props.max;
+  if (props.integer) n = Math.round(n);
+  return n;
+}
+function onInput(e: InputEvent): void {
+  const v: string = e.detail.value;
+  const n: number = props.integer ? parseInt(v) : parseFloat(v);
+  if (isNaN(n)) return;
+  current.value = clamp(n);
+  emit('change', current.value);
+}
+function onFocus(): void { emit('focus'); }
+function onBlur(): void { emit('blur'); }
+function minus(): void {
+  if (props.disabled) return;
+  if (atMin.value) { emit('overlimit', 'minus'); return; }
+  current.value = clamp(current.value - props.step);
+  emit('change', current.value);
+}
+function plus(): void {
+  if (props.disabled) return;
+  if (atMax.value) { emit('overlimit', 'plus'); return; }
+  current.value = clamp(current.value + props.step);
+  emit('change', current.value);
+}
+</script>
+
+<style>
+.t-stepper { flex-direction: row; align-items: center; color: rgba(0, 0, 0, 0.9); }
+.t-stepper--small { height: 40rpx; font-size: 20rpx; }
+.t-stepper--medium { height: 48rpx; font-size: 24rpx; }
+.t-stepper--large { height: 56rpx; font-size: 32rpx; }
+.t-stepper__minus, .t-stepper__plus { padding: 8rpx; box-sizing: border-box; align-items: center; justify-content: center; }
+.t-stepper__icon--small { width: 40rpx; height: 40rpx; }
+.t-stepper__icon--medium { width: 48rpx; height: 48rpx; }
+.t-stepper__icon--large { width: 56rpx; height: 56rpx; }
+.t-stepper__input { margin-left: 8rpx; margin-right: 8rpx; text-align: center; box-sizing: border-box; color: rgba(0, 0, 0, 0.9); }
+.t-stepper__input--small { width: 68rpx; font-size: 20rpx; }
+.t-stepper__input--medium { height: 48rpx; width: 76rpx; font-size: 24rpx; }
+.t-stepper__input--large { width: 90rpx; font-size: 32rpx; }
+.t-stepper__input--normal { height: 100%; }
+.t-stepper__minus--outline, .t-stepper__plus--outline { border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-stepper__input--outline { height: 100%; border-top-width: 2rpx; border-bottom-width: 2rpx; border-top-style: solid; border-bottom-style: solid; border-top-color: #dddddd; border-bottom-color: #dddddd; align-items: center; justify-content: center; }
+.t-stepper__minus--outline, .t-stepper__minus--filled { border-top-left-radius: 6rpx; border-bottom-left-radius: 6rpx; }
+.t-stepper__plus--outline, .t-stepper__plus--filled { border-top-right-radius: 6rpx; border-bottom-right-radius: 6rpx; }
+.t-stepper__minus--filled, .t-stepper__plus--filled, .t-stepper__input--filled { background-color: #f3f3f3; }
+.t-stepper__input--filled { height: 100%; align-items: center; justify-content: center; }
+.t-stepper--normal-disabled { color: rgba(0, 0, 0, 0.26); }
+.t-stepper--filled-disabled, .t-stepper--outline-disabled { color: rgba(0, 0, 0, 0.26); }
+.t-stepper--theme-disabled { color: rgba(0, 0, 0, 0.26); }
+</style>

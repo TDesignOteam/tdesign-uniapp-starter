@@ -1,0 +1,156 @@
+<template>
+  <view>
+    <view v-if="realVisible" :class="rootClass" :style="rootStyle">
+      <view :class="contentClass">
+        <text v-if="content.length > 0" class="t-popup__content-text">{{ content }}</text>
+        <slot name="content"></slot>
+        <slot></slot>
+      </view>
+      <view v-if="closeBtn" class="t-popup__close" @click="handleClose">
+        <t-icon name="close" size="48rpx" @click="handleClose"></t-icon>
+        <slot name="close-btn"></slot>
+      </view>
+    </view>
+    <t-overlay v-if="showOverlay" :visible="effectiveVisible" :z-index="overlayZEff" :duration="overlayDuration"
+      :prevent-scroll-through="preventScrollThrough" :using-custom-navbar="usingCustomNavbar"
+      custom-style="position: fixed;" @click="handleOverlayClick"></t-overlay>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Popup — 按 packages/uniapp-components/popup 的 popup.vue / popup.less / computed.js 重写。
+ * 官方 5 个 placement（top/bottom/left/right/center）+ t-fade-enter/leave-to 位移类、
+ * 240ms 过渡、z-index 11500、@radius-extraLarge 24rpx、复用 t-overlay。
+ * Web：CSS transition + 官方位移类；App 蒸汽模式：UTS 8 帧 + 精确 px 内联 translate/opacity
+ * （蒸汽模式不支持百分比 translate 与 CSS 动画，见 t-loading / t-transition 的同类处理）。
+ */
+import { computed, ref, watch, onUnmounted } from 'vue';
+const props = defineProps({
+  defaultVisible: { type: Boolean, default: false },
+  overlayProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customStyle: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  placement: { type: String, default: 'top' },
+  duration: { type: Number, default: 240 },
+  closeBtn: { type: Boolean, default: false },
+  closeOnOverlayClick: { type: Boolean, default: true },
+  showOverlay: { type: Boolean, default: true },
+  preventScrollThrough: { type: Boolean, default: true },
+  usingCustomNavbar: { type: Boolean, default: false },
+  content: { type: String, default: '' },
+  maxWidth: { type: String, default: '' },
+  zIndex: { type: Number, default: 11500 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['update:visible', 'visible-change', 'close']);
+const SHIFT_Y: number = 900;
+const SHIFT_X: number = 450;
+const effectiveVisible = computed<boolean>(() => props.visible || props.defaultVisible);
+const realVisible = ref<boolean>(effectiveVisible.value);
+const phase = ref<string>(effectiveVisible.value ? 'enter-to' : 'leave-to');
+// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+const frame = ref<number>(effectiveVisible.value ? 8 : 0);
+let frameTimer: number = 0;
+// #endif
+let phaseTimer: number = 0;
+let hideTimer: number = 0;
+const overlayZ = computed<number>(() => props.zIndex - 500);
+const overlayZEff = computed<number>(() => {
+  const z = props.overlayProps.getNumber('zIndex');
+  return z == null ? overlayZ.value : z;
+});
+const overlayDuration = computed<number>(() => {
+  const d = props.overlayProps.getNumber('duration');
+  return d == null ? props.duration : d;
+});
+const contentClass = computed<string>(() => 't-popup__content ' + (props.preventScrollThrough ? 't-popup__content--prevent' : ''));
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-popup', 't-popup--' + props.placement];
+  if (phase.value === 'enter') list.push('t-fade-enter');
+  if (phase.value === 'leave-to') list.push('t-fade-leave-to');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => {
+  let s: string = 'z-index: ' + props.zIndex.toString() + '; transition-duration: ' + props.duration.toString() + 'ms';
+  if ((props.placement === 'top' || props.placement === 'bottom') && props.maxWidth.length > 0) s += '; max-width: ' + props.maxWidth;
+  if (props.customStyle.length > 0) s += '; ' + props.customStyle;
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  const p: number = frame.value / 8;
+  const off: number = 1 - p;
+  if (props.placement === 'top') s += '; transform: translateY(-' + (SHIFT_Y * off).toString() + 'px)';
+  if (props.placement === 'bottom') s += '; transform: translateY(' + (SHIFT_Y * off).toString() + 'px)';
+  if (props.placement === 'left') s += '; transform: translateX(-' + (SHIFT_X * off).toString() + 'px)';
+  if (props.placement === 'right') s += '; transform: translateX(' + (SHIFT_X * off).toString() + 'px)';
+  s += '; opacity: ' + p.toString();
+  // #endif
+  return s;
+});
+function setVisible(v: boolean, trigger: string): void {
+  emit('update:visible', v);
+  emit('visible-change', v);
+  if (!v) emit('close', trigger);
+}
+function handleOverlayClick(): void { if (props.closeOnOverlayClick) setVisible(false, 'overlay'); }
+function handleClose(): void { setVisible(false, 'close-btn'); }
+function runEnter(): void {
+  clearTimeout(hideTimer);
+  realVisible.value = true;
+  phase.value = 'enter';
+  clearTimeout(phaseTimer);
+  phaseTimer = setTimeout(() => { phase.value = 'enter-to'; }, 30);
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  clearInterval(frameTimer);
+  frame.value = 0;
+  let n = 0;
+  frameTimer = setInterval(() => { n++; frame.value = n; if (n >= 8) clearInterval(frameTimer); }, Math.max(16, props.duration / 8));
+  // #endif
+}
+function runLeave(): void {
+  phase.value = 'leave';
+  clearTimeout(phaseTimer);
+  phaseTimer = setTimeout(() => { phase.value = 'leave-to'; }, 30);
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  clearInterval(frameTimer);
+  let n = 8;
+  frameTimer = setInterval(() => { n--; frame.value = n; if (n <= 0) clearInterval(frameTimer); }, Math.max(16, props.duration / 8));
+  // #endif
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => { realVisible.value = false; }, props.duration + 30);
+}
+watch(() => props.visible, (v: boolean) => { if (v) runEnter(); else runLeave(); });
+onUnmounted(() => {
+  clearTimeout(phaseTimer);
+  clearTimeout(hideTimer);
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  clearInterval(frameTimer);
+  // #endif
+});
+</script>
+
+<style>
+.t-popup { position: fixed; z-index: 11500; background-color: #ffffff; }
+.t-popup__content { position: relative; height: 100%; }
+.t-popup__content--prevent { overflow: hidden; }
+.t-popup__content-text { font-size: 28rpx; color: #000000e6; }
+.t-popup__close { position: absolute; top: 0; right: 0; padding: 20rpx; color: #000000e6; }
+.t-popup--top { top: 0; left: 0; right: 0; margin-left: auto; margin-right: auto; width: 100%; border-bottom-left-radius: 24rpx; border-bottom-right-radius: 24rpx; }
+.t-popup--bottom { bottom: 0; left: 0; right: 0; margin-left: auto; margin-right: auto; width: 100%; border-top-left-radius: 24rpx; border-top-right-radius: 24rpx; }
+.t-popup--left { top: 0; left: 0; height: 100%; }
+.t-popup--right { top: 0; right: 0; height: 100%; }
+.t-popup--center { top: 50%; left: 50%; border-radius: 24rpx; }
+/* #ifdef WEB */
+.t-popup { transition: all 240ms ease; }
+.t-popup--center { transform: scale(1) translate3d(-50%, -50%, 0); transform-origin: 0% 0%; }
+.t-popup.t-fade-enter.t-popup--top, .t-popup.t-fade-leave-to.t-popup--top { transform: translateY(-100%); }
+.t-popup.t-fade-enter.t-popup--bottom, .t-popup.t-fade-leave-to.t-popup--bottom { transform: translateY(100%); }
+.t-popup.t-fade-enter.t-popup--left, .t-popup.t-fade-leave-to.t-popup--left { transform: translateX(-100%); }
+.t-popup.t-fade-enter.t-popup--right, .t-popup.t-fade-leave-to.t-popup--right { transform: translateX(100%); }
+.t-popup.t-fade-enter.t-popup--center, .t-popup.t-fade-leave-to.t-popup--center { transform: scale(0.6) translate3d(-50%, -50%, 0); opacity: 0; }
+/* #endif */
+/* #ifdef APP-ANDROID || APP-IOS || APP-HARMONY */
+/* 蒸汽模式不支持百分比 translate 居中，用设计稿一半的 px 负边距近似 */
+.t-popup--center { margin-left: -195px; margin-top: -211px; }
+/* #endif */
+</style>

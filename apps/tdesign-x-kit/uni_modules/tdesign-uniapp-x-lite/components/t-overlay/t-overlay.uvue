@@ -1,0 +1,33 @@
+<template>
+  <view v-if="visible" :class="rootClass" :style="rootStyle + '; ' + customStyle" @click="handleTap">
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  backgroundColor: { type: String, default: 'rgba(0, 0, 0, 0.6)' },
+  zIndex: { type: Number, default: 11000 },
+  duration: { type: Number, default: 300 },
+  preventScrollThrough: { type: Boolean, default: false },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-overlay'];
+  if (props.preventScrollThrough) list.push('t-overlay--prevent-scroll');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => 'background-color: ' + props.backgroundColor + '; z-index: ' + props.zIndex.toString() + '; transition-duration: ' + props.duration.toString() + 'ms');
+function handleTap(): void { emit('click'); }
+</script>
+
+<style>
+.t-overlay--prevent-scroll { overflow: hidden; }
+.t-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; }
+</style>

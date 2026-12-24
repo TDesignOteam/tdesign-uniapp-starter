@@ -1,0 +1,54 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text class="t-dropdown-item__label">{{ label }}</text>
+    <view class="t-dropdown-item__body">
+      <view v-for="(opt, i) in options" :key="i" :class="optionClass(i)" @click="onSelect(i)">
+        <text :class="optionTextClass(i)">{{ opt }}</text>
+        <t-icon v-if="i === current" name="check" size="36rpx" color="#0052d9" @click="onSelect(i)"></t-icon>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign DropdownItem — 单个下拉菜单项形态（label/options/optionsColumns/multiple/placement/disabled）。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  label: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  options: { type: String, default: '' },
+  optionsColumns: { type: Number, default: 1 },
+  multiple: { type: Boolean, default: false },
+  placement: { type: String, default: 'left' },
+  disabled: { type: Boolean, default: false },
+  keepLabelActive: { type: Boolean, default: false },
+  keys: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'close', 'confirm', 'reset']);
+const current = ref<number>(props.value.length > 0 ? parseInt(props.value) : (props.defaultValue.length > 0 ? parseInt(props.defaultValue) : -1));
+const options = computed<Array<string>>(() => props.options.length > 0 ? props.options.split(',') : []);
+const rootClass = computed<string>(() => 't-dropdown-item' + (props.placement === 'right' ? ' t-dropdown-item--right' : '') + (props.disabled ? ' t-dropdown-item--disabled' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function optionClass(i: number): string { return 't-dropdown-item__option' + (i === current.value ? ' t-dropdown-item__option--active' : ''); }
+function optionTextClass(i: number): string { return 't-dropdown-item__option-text' + (i === current.value ? ' t-dropdown-item__option-text--active' : '') + (props.disabled ? ' t-dropdown-item__option-text--disabled' : ''); }
+function onSelect(i: number): void {
+  if (props.disabled) return;
+  current.value = i;
+  emit('change', i.toString());
+  emit('close');
+  emit('confirm', i.toString());
+}
+</script>
+
+<style>
+.t-dropdown-item--right { align-items: flex-end; }
+.t-dropdown-item { flex-direction: column; background-color: #ffffff; }
+.t-dropdown-item__label { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); padding: 24rpx; }
+.t-dropdown-item__body { flex-direction: column; }
+.t-dropdown-item__option { flex-direction: row; align-items: center; justify-content: space-between; height: 96rpx; padding-left: 32rpx; padding-right: 32rpx; }
+.t-dropdown-item__option-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-dropdown-item__option-text--active { color: #0052d9; }
+.t-dropdown-item__option-text--disabled { color: rgba(0, 0, 0, 0.26); }
+</style>

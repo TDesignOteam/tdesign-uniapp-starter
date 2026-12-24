@@ -1,0 +1,49 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view :class="labelClass">
+      <text v-if="requiredMark" class="t-form-item__required">*</text>
+      <text :class="labelTextClass">{{ label }}</text>
+    </view>
+    <view :class="contentClass"><slot></slot></view>
+    <text v-if="help.length > 0" class="t-form-item__help">{{ help }}</text>
+    <t-icon v-if="arrow" class="t-form-item__arrow" name="chevron-right" size="40rpx"></t-icon>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign FormItem — label/name/requiredMark/rules/help/arrow/align 形态，配合 t-form 使用。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  label: { type: String, default: '' },
+  status: { type: String, default: 'default' },
+  name: { type: String, default: '' },
+  requiredMark: { type: Boolean, default: false },
+  help: { type: String, default: '' },
+  arrow: { type: Boolean, default: false },
+  contentAlign: { type: String, default: 'left' },
+  labelAlign: { type: String, default: 'right' },
+  labelWidth: { type: String, default: '81px' },
+  rules: { type: String, default: '' },
+  showErrorMessage: { type: Boolean, default: true },
+  customClass: { type: String, default: '' },
+});
+const rootClass = computed<string>(() => 't-form-item t-form-item--' + props.labelAlign + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const labelClass = computed<string>(() => 't-form-item__label t-form-item__label--' + props.labelAlign);
+const contentClass = computed<string>(() => 't-form-item__content t-form-item__content--' + props.contentAlign);
+const labelTextClass = computed<string>(() => 't-form-item__label-text' + (props.status === 'warning' ? ' t-form-item__label-text--warning' : ''));
+</script>
+
+<style>
+.t-form-item__label-text--warning { color: #e37318; }
+.t-form-item { flex-direction: row; align-items: center; padding: 24rpx 32rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-form-item__label { flex-direction: row; align-items: center; width: 162rpx; }
+.t-form-item__label--right { justify-content: flex-end; }
+.t-form-item__label-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-form-item__required { font-size: 28rpx; color: #d54941; margin-right: 8rpx; }
+.t-form-item__content { flex: 1; }
+.t-form-item__content--center { align-items: center; }
+.t-form-item__content--right { align-items: flex-end; }
+.t-form-item__help { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-top: 8rpx; }
+.t-form-item__arrow { margin-left: 16rpx; }
+</style>

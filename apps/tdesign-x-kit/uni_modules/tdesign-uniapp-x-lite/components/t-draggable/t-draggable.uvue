@@ -1,0 +1,52 @@
+<template>
+  <view :class="rootClass" :style="itemStyle" @touchstart="onStart" @touchmove="onMove" @touchend="onEnd" @click="onTap">
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Draggable — 官方 draggable.vue 的 UTS 等价实现：TouchEvent 位移 + px 内联 transform。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  direction: { type: String, default: 'all' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['start', 'move', 'end']);
+const x = ref<number>(0);
+const y = ref<number>(0);
+let startX: number = 0;
+let startY: number = 0;
+let baseX: number = 0;
+let baseY: number = 0;
+let lastTouch: number = 0;
+const rootClass = computed<string>(() => 't-draggable' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const itemStyle = computed<string>(() => props.customStyle + '; transform: translate(' + x.value.toString() + 'px, ' + y.value.toString() + 'px)');
+function onStart(e: TouchEvent): void {
+  lastTouch = Date.now();
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+  baseX = x.value;
+  baseY = y.value;
+  emit('start');
+}
+function onMove(e: TouchEvent): void {
+  if (props.direction !== 'vertical') x.value = baseX + e.touches[0].clientX - startX;
+  if (props.direction !== 'horizontal') y.value = baseY + e.touches[0].clientY - startY;
+  emit('move', x.value);
+}
+function onEnd(): void { emit('end', x.value); }
+// 鼠标/预览路径：点击一次产生可见位移
+function onTap(): void {
+  if (Date.now() - lastTouch < 500) return;
+  emit('start');
+  if (props.direction !== 'vertical') x.value = x.value + 12;
+  if (props.direction !== 'horizontal') y.value = y.value + 12;
+  emit('move', x.value);
+  emit('end', x.value);
+}
+</script>
+
+<style>
+.t-draggable { position: relative; }
+</style>

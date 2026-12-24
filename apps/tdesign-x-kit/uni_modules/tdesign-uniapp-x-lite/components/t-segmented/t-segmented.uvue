@@ -1,0 +1,99 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view class="t-segmented__group">
+      <view class="t-segmented__thumb" :style="thumbStyle"></view>
+      <view v-for="(item, index) in labels" :key="index" :class="itemClass(index)" @click="handleSelect(index)">
+        <view class="t-segmented__item-inner">
+          <t-icon v-if="iconAt(index).length > 0" class="t-segmented__item-icon" :name="iconAt(index)" size="32rpx" @click="handleSelect(index)"></t-icon>
+          <text :class="labelClass(index)">{{ item }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Segmented — 按 segmented.less 的 7 个令牌与 _example 3 类示例重写。
+ * 官方 options 支持 string[]/number[]/SegmentedItem[]；UTS 约束下用 string[]（标签即值），
+ * 对象的 icon/disabled 用平行字符串 iconNames / disabledIndexes 承载。
+ */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  options: { type: Array, default: (): string[] => [] },
+  value: { type: Number, default: -1 },
+  defaultValue: { type: Number, default: 0 },
+  block: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  iconNames: { type: String, default: '' },
+  disabledIndexes: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value']);
+const labels = computed<string[]>(() => props.options as string[]);
+const inner = ref<number>(props.value >= 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: number) => { if (v >= 0) inner.value = v; });
+const count = computed<number>(() => labels.value.length > 0 ? labels.value.length : 1);
+const thumbStyle = computed<string>(() => {
+  const w: number = 100 / count.value;
+  return 'width: ' + w.toString() + '%; left: ' + (inner.value * w).toString() + '%';
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-segmented'];
+  if (props.block) list.push('t-segmented--block');
+  if (props.disabled) list.push('t-segmented--disabled');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+function iconAt(index: number): string {
+  if (props.iconNames.length === 0) return '';
+  const parts: string[] = props.iconNames.split(',');
+  if (index >= parts.length) return '';
+  return parts[index];
+}
+function isItemDisabled(index: number): boolean {
+  if (props.disabled) return true;
+  if (props.disabledIndexes.length === 0) return false;
+  const parts: string[] = props.disabledIndexes.split(',');
+  return parts.indexOf(index.toString()) >= 0;
+}
+function itemClass(index: number): string {
+  const list: string[] = ['t-segmented__item'];
+  if (index === inner.value) list.push('t-segmented__item--active');
+  if (isItemDisabled(index)) list.push('t-segmented__item--disabled');
+  if (props.block) list.push('t-segmented__item--block');
+  return list.join(' ');
+}
+function labelClass(index: number): string {
+  const list: string[] = ['t-segmented__item-label'];
+  if (index === inner.value) list.push('t-segmented__item-label--active');
+  if (isItemDisabled(index)) list.push('t-segmented__item-label--disabled');
+  return list.join(' ');
+}
+function handleSelect(index: number): void {
+  if (isItemDisabled(index)) return;
+  inner.value = index;
+  emit('change', index);
+  emit('update:value', index);
+}
+</script>
+
+<style>
+.t-segmented { padding-top: 4rpx; padding-bottom: 4rpx; padding-left: 4rpx; padding-right: 4rpx; background-color: #eeeeee; border-radius: 8rpx; }
+.t-segmented--block { width: 100%; }
+.t-segmented__group { position: relative; flex-direction: row; align-items: stretch; width: 100%; }
+.t-segmented__thumb { position: absolute; top: 0; height: 100%; background-color: #ffffff; border-radius: 8rpx; }
+.t-segmented__item { position: relative; flex: none; padding-top: 6rpx; padding-bottom: 6rpx; padding-left: 24rpx; padding-right: 24rpx; text-align: center; }
+.t-segmented__item--block { flex: 1; }
+.t-segmented__item-inner { flex-direction: row; align-items: center; justify-content: center; }
+.t-segmented__item-icon { margin-right: 8rpx; }
+.t-segmented__item-label { font-size: 28rpx; color: #000000e6; }
+.t-segmented__item-label--active { font-weight: 600; color: #0052d9; }
+.t-segmented__item-label--disabled { color: #00000042; }
+
+/* #ifdef WEB */
+.t-segmented__thumb { transition: all 0.2s cubic-bezier(0.38, 0, 0.24, 1); will-change: transform, width; }
+.t-segmented__item-label { transition: all 0.2s cubic-bezier(0.38, 0, 0.24, 1); }
+/* #endif */
+</style>

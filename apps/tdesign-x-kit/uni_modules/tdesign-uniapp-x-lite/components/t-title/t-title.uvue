@@ -1,0 +1,41 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text :class="textClass">{{ content }}</text>
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  level: { type: String, default: 'h1' },
+  ellipsis: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-title'];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const textClass = computed<string>(() => {
+  const list: string[] = ['t-title__text'];
+  list.push('t-title__text--' + props.level);
+  list.push('t-title--' + props.level);
+  if (props.ellipsis) list.push('t-title__text--ellipsis');
+  return list.join(' ');
+});
+</script>
+
+<style>
+.t-title { flex-direction: row; align-items: center; }
+.t-title__text { color: #000000e6; font-weight: 600; }
+.t-title__text--h1 { font-size: 72rpx; }
+.t-title__text--h2 { font-size: 56rpx; }
+.t-title__text--h3 { font-size: 48rpx; }
+.t-title__text--h4 { font-size: 36rpx; }
+.t-title__text--h5 { font-size: 32rpx; }
+.t-title__text--h6 { font-size: 28rpx; }
+.t-title__text--ellipsis { overflow: hidden; }
+</style>

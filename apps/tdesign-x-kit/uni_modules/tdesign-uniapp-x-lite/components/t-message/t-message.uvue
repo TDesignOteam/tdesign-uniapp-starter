@@ -1,0 +1,80 @@
+<template>
+  <view v-if="shown" :class="rootClass" :style="rootStyle">
+    <t-icon v-if="icon.length > 0" class="t-message__icon" :name="icon" size="44rpx" :color="iconColor"></t-icon>
+    <text :class="contentClass">{{ content }}</text>
+    <text v-if="link.length > 0" class="t-message__link" @click="onLinkClick">{{ link }}</text>
+    <t-icon v-if="closeBtn" class="t-message__close" name="close" size="40rpx" @click="onClose"></t-icon>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Message — 按 message 的 theme/align/duration/closeBtn/icon 形态重写，UTS 定时器自动隐藏。 */
+import { computed, ref, watch, onUnmounted } from 'vue';
+const props = defineProps({
+  defaultVisible: { type: Boolean, default: true },
+  single: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  theme: { type: String, default: 'info' },
+  align: { type: String, default: 'left' },
+  duration: { type: Number, default: 3000 },
+  gap: { type: Number, default: 12 },
+  icon: { type: String, default: 'info-circle-filled' },
+  closeBtn: { type: Boolean, default: false },
+  link: { type: String, default: '' },
+  marquee: { type: Boolean, default: false },
+  offset: { type: String, default: '' },
+  visible: { type: Boolean, default: true },
+  zIndex: { type: Number, default: 15000 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['duration-end', 'close', 'link-click', 'action-btn-click', 'close-btn-click']);
+const shown = ref<boolean>(props.defaultVisible);
+let timer: number = 0;
+watch(() => props.visible, (v: boolean) => { shown.value = v; if (v) start(); });
+function start(): void {
+  clearTimeout(timer);
+  if (props.duration > 0) timer = setTimeout(() => { shown.value = false; emit('duration-end'); }, props.duration);
+}
+if (shown.value) start();
+const iconColor = computed<string>(() => {
+  if (props.theme === 'success') return '#2ba471';
+  if (props.theme === 'warning') return '#e37318';
+  if (props.theme === 'error') return '#d54941';
+  return '#0052d9';
+});
+const rootClass = computed<string>(() => 't-message t-message--' + props.theme + (props.single ? ' t-message--single' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function offsetUnit(v: string): string {
+  const digits: string = '0123456789-';
+  let all: boolean = v.length > 0;
+  for (let i = 0; i < v.length; i++) if (digits.indexOf(v.charAt(i)) < 0) all = false;
+  return all ? v + 'px' : v;
+}
+const rootStyle = computed<string>(() => {
+  let s: string = 'z-index: ' + props.zIndex.toString() + '; margin-bottom: ' + props.gap.toString() + 'px;';
+  if (props.offset.length > 0) {
+    const l: string[] = props.offset.split(',');
+    if (l.length > 0 && l[0].length > 0) s += 'margin-top: ' + offsetUnit(l[0]) + ';';
+    if (l.length > 1 && l[1].length > 0) s += 'margin-left: ' + offsetUnit(l[1]) + ';';
+  }
+  return s + props.customStyle;
+});
+const contentClass = computed<string>(() => 't-message__content t-message__content--' + props.align + (props.marquee ? ' t-message__content--marquee' : ''));
+function onLinkClick(): void { emit('link-click'); }
+function onClose(): void { shown.value = false; emit('close'); emit('close-btn-click'); }
+onUnmounted(() => { clearTimeout(timer); });
+</script>
+
+<style>
+.t-message { flex-direction: row; align-items: center; padding: 24rpx; border-radius: 12rpx; background-color: #f2f3ff; }
+.t-message--success { background-color: #e3f9e9; }
+.t-message--warning { background-color: #fff1e9; }
+.t-message--error { background-color: #fff0ed; }
+.t-message__icon { margin-right: 16rpx; }
+.t-message__content { flex: 1; font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-message__content--center { text-align: center; }
+.t-message--single { border-radius: 0; }
+.t-message__content--marquee { white-space: nowrap; overflow: hidden; }
+.t-message__link { font-size: 28rpx; color: #0052d9; margin-left: 16rpx; }
+.t-message__close { margin-left: 16rpx; }
+</style>

@@ -1,0 +1,70 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text :class="textClass">{{ display }}</text>
+    <text v-if="content.length > 0 && content !== 'default'" class="t-count-down__content">{{ content }}</text>
+    <text v-if="splitWithUnit" class="t-count-down__unit">{{ unitText }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign CountDown — 按 count-down.less 的 size/theme/format 令牌重写，UTS 定时器驱动。 */
+import { computed, ref, watch, onUnmounted } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  time: { type: Number, default: 0 },
+  autoStart: { type: Boolean, default: true },
+  format: { type: String, default: 'HH:mm:ss' },
+  millisecond: { type: Boolean, default: false },
+  size: { type: String, default: 'medium' },
+  splitWithUnit: { type: Boolean, default: false },
+  theme: { type: String, default: 'default' },
+  content: { type: String, default: 'default' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'finish']);
+const remain = ref<number>(props.time);
+let timer: number = 0;
+const pad = (n: number): string => n < 10 ? '0' + n.toString() : n.toString();
+const display = computed<string>(() => {
+  let t: number = remain.value;
+  if (t < 0) t = 0;
+  const ms: number = t % 1000;
+  const total: number = Math.floor(t / 1000);
+  const ss: number = total % 60;
+  const mm: number = Math.floor(total / 60) % 60;
+  const hh: number = Math.floor(total / 3600);
+  const dd: number = Math.floor(hh / 24);
+  let f: string = props.format;
+  f = f.replace('DD', pad(dd)).replace('HH', pad(hh)).replace('mm', pad(mm)).replace('ss', pad(ss)).replace('SSS', ms.toString().substring(0, 3));
+  return f;
+});
+const unitText = computed<string>(() => props.format.indexOf('HH') >= 0 ? '时:分:秒' : '分:秒');
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-count-down', 't-count-down--' + props.size, 't-count-down--' + props.theme];
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const textClass = computed<string>(() => 't-count-down__text t-count-down__text--' + props.size + ' t-count-down__text--' + props.theme);
+function start(): void {
+  clearInterval(timer);
+  const step: number = props.millisecond ? 50 : 1000;
+  timer = setInterval(() => {
+    remain.value = remain.value - step;
+    if (remain.value <= 0) { remain.value = 0; clearInterval(timer); emit('finish'); }
+    else emit('change', remain.value);
+  }, step);
+}
+watch(() => props.time, (v: number) => { remain.value = v; if (props.autoStart) start(); });
+if (props.autoStart) start();
+onUnmounted(() => { clearInterval(timer); });
+</script>
+
+<style>
+.t-count-down { flex-direction: row; align-items: center; }
+.t-count-down__text { color: rgba(0, 0, 0, 0.9); }
+.t-count-down__text--small { font-size: 24rpx; }
+.t-count-down__text--medium { font-size: 28rpx; }
+.t-count-down__text--large { font-size: 32rpx; }
+.t-count-down__text--round, .t-count-down__text--square { color: #d54941; padding-left: 8rpx; padding-right: 8rpx; background-color: #ffffff; border-radius: 6rpx; }
+.t-count-down__text--round { border-radius: 999px; }
+</style>

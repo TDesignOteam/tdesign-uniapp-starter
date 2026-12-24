@@ -1,0 +1,48 @@
+<template>
+  <t-draggable v-if="draggable.length > 0" :custom-style="rootStyle" :direction="dragDirection" @start="onDragStart" @end="onDragEnd">
+    <view class="t-fab" @click="handleTap">
+      <t-button :class="buttonClass" theme="primary" shape="circle" size="large" :icon="icon" :content="text" custom-style="color: #ffffff;" @click="handleTap"></t-button>
+    </view>
+  </t-draggable>
+  <view v-else class="t-fab" :style="rootStyle" @click="handleTap">
+    <t-button :class="buttonClass" theme="primary" shape="circle" size="large" :icon="icon" :content="text" custom-style="color: #ffffff;" @click="handleTap"></t-button>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Fab — 按 fab.vue / fab.less 与 _example/base 重写基础悬浮按钮形态。
+ * 官方 draggable/yBounds 依赖手势与 movable-view，UTS 严格模式下单独演进；
+ * 本版保留 fixed 定位（默认 right:16px;bottom:32px）、icon/text、buttonProps 透传的主要字段与 click。
+ */
+import { computed } from 'vue';
+const props = defineProps({
+  yBounds: { type: String, default: '' },
+  draggable: { type: String, default: '' },
+  style: { type: String, default: '' },
+  buttonProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customStyle: { type: String, default: 'right: 16px; bottom: 32px;' },
+  icon: { type: String, default: 'add' },
+  text: { type: String, default: '' },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click', 'drag-start', 'drag-end']);
+const rootStyle = computed<string>(() => props.customStyle);
+const dragDirection = computed<string>(() => {
+  if (props.draggable === 'vertical' || props.draggable === 'horizontal') return props.draggable;
+  return 'all';
+});
+function onDragStart(): void { emit('drag-start'); }
+function onDragEnd(v: number): void { emit('drag-end', v); }
+const buttonClass = computed<string>(() => 't-fab__button' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function handleTap(): void { emit('click'); }
+</script>
+
+<style>
+.t-fab { position: fixed; }
+.t-fab__button { width: 96rpx; height: 96rpx; }
+/* #ifdef WEB */
+.t-fab__button { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); }
+/* #endif */
+</style>

@@ -1,0 +1,50 @@
+<template>
+  <t-popup :visible="visible" :placement="placement" :show-overlay="showOverlay" :z-index="zIndex"
+    :close-on-overlay-click="closeOnOverlayClick" :overlay-props="overlayProps" @visible-change="onVisibleChange" @close="onPopupClose">
+    <view :class="rootClass" :style="customStyle">
+      <text v-if="title.length > 0" class="t-drawer__title">{{ title }}</text>
+      <view class="t-drawer__sidebar">
+        <view v-for="(item, i) in items" :key="i" class="t-drawer__item" @click="onItem(i)">
+          <text class="t-drawer__item-text">{{ item }}</text>
+        </view>
+      </view>
+    </view>
+  </t-popup>
+</template>
+
+<script setup lang="uts">
+/** TDesign Drawer — 按 drawer.vue/drawer.less 重写，复用 t-popup 的 left/right 抽屉与遮罩能力。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  placement: { type: String, default: 'right' },
+  title: { type: String, default: '' },
+  items: { type: Array, default: (): string[] => [] },
+  showOverlay: { type: Boolean, default: true },
+  closeOnOverlayClick: { type: Boolean, default: true },
+  destroyOnClose: { type: Boolean, default: false },
+  overlayProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  usingCustomNavbar: { type: Boolean, default: false },
+  zIndex: { type: Number, default: 11500 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['close', 'item-click', 'overlay-click', 'update:visible']);
+const rootClass = computed<string>(() => 't-drawer' + (props.destroyOnClose ? ' t-drawer--destroy-on-close' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function onVisibleChange(v: boolean): void {
+  emit('update:visible', v);
+  if (!v) emit('close');
+}
+function onItem(i: number): void { emit('item-click', i); }
+function onPopupClose(trigger: string): void {
+  if (trigger === 'overlay') emit('overlay-click');
+}
+</script>
+
+<style>
+.t-drawer { width: 560rpx; height: 100%; background-color: #ffffff; flex-direction: column; }
+.t-drawer__title { font-size: 36rpx; font-weight: 600; color: rgba(0, 0, 0, 0.9); padding-top: 48rpx; padding-bottom: 16rpx; padding-left: 32rpx; padding-right: 32rpx; }
+.t-drawer__sidebar { flex-direction: column; }
+.t-drawer__item { padding: 32rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-drawer__item-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+</style>

@@ -1,0 +1,65 @@
+<template>
+  <view :class="rootClass" :style="itemStyle" @click="tap">
+    <view :class="contentClass">
+      <t-icon v-if="icon.length > 0" class="t-grid-item__icon" :name="icon" size="48rpx" color="#0052d9" @click="tap"></t-icon>
+      <image v-else-if="image.length > 0" class="t-grid-item__image" :src="image" mode="aspectFit"></image>
+      <view :class="wordsClass">
+        <text class="t-grid-item__text">{{ text }}</text>
+        <text v-if="description.length > 0" class="t-grid-item__description">{{ description }}</text>
+        <text v-if="url.length > 0" class="t-grid-item__url">{{ url }}</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign GridItem — 图标/图片 + 文本/描述 + column 宽度 + left/center 对齐。 */
+import { computed } from 'vue';
+const props = defineProps({
+  imageProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  badgeProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  jumpType: { type: String, default: 'navigate-to' },
+  layout: { type: String, default: 'vertical' },
+  url: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  text: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  image: { type: String, default: '' },
+  description: { type: String, default: '' },
+  column: { type: Number, default: 4 },
+  align: { type: String, default: 'center' },
+  theme: { type: String, default: 'default' },
+  hover: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-grid-item'];
+  if (props.align === 'left') l.push('t-grid-item--left');
+  if (props.layout === 'horizontal') l.push('t-grid-item--horizontal');
+  if (props.hover) l.push('t-grid-item--hover');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const contentClass = computed<string>(() => 't-grid-item__content' + (props.align === 'left' ? ' t-grid-item__content--left' : ''));
+const wordsClass = computed<string>(() => 't-grid-item__words' + (props.align === 'left' ? ' t-grid-item__words--left' : ''));
+const itemStyle = computed<string>(() => {
+  const w: number = 100 / props.column;
+  return 'width: ' + w.toString() + '%; padding-top: 32rpx; padding-bottom: 32rpx' + (props.customStyle.length > 0 ? '; ' + props.customStyle : '');
+});
+function tap(): void { emit('click'); }
+</script>
+
+<style>
+.t-grid-item--horizontal { flex-direction: row; }
+.t-grid-item { align-items: center; justify-content: center; background-color: #ffffff; }
+.t-grid-item--hover { background-color: #f3f3f3; }
+.t-grid-item__content { flex-direction: column; align-items: center; justify-content: center; }
+.t-grid-item__content--left { align-items: flex-start; }
+.t-grid-item__icon { width: 48rpx; height: 48rpx; }
+.t-grid-item__image { width: 96rpx; height: 96rpx; }
+.t-grid-item__words { flex-direction: column; align-items: center; }
+.t-grid-item__words--left { align-items: flex-start; }
+.t-grid-item__text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); padding-top: 16rpx; }
+.t-grid-item__description { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); }
+</style>

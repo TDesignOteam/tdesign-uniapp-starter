@@ -1,0 +1,80 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view v-if="!removed" :class="layerClass" :style="layerStyle" @click="onLayerTap">
+      <text v-for="(n, i) in marks" :key="i" :class="markClass" :style="markStyle(i)">{{ markText }}</text>
+    </view>
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Watermark — 重复半透明文本水印覆盖层（官方 canvas 绘制在蒸汽模式的等价降级）。 */
+import { computed, ref, onUnmounted } from 'vue';
+const props = defineProps({
+  x: { type: Number, default: 0 },
+  y: { type: Number, default: 0 },
+  zIndex: { type: Number, default: 10 },
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: 'TDesign' },
+  alpha: { type: Number, default: 1 },
+  width: { type: Number, default: 120 },
+  height: { type: Number, default: 64 },
+  isRepeat: { type: Boolean, default: true },
+  layout: { type: String, default: 'rectangular' },
+  lineSpace: { type: Number, default: 16 },
+  movable: { type: Boolean, default: false },
+  moveInterval: { type: Number, default: 3000 },
+  offset: { type: String, default: '' },
+  removable: { type: Boolean, default: true },
+  rotate: { type: Number, default: -22 },
+  watermarkContent: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const count: number = props.isRepeat ? 12 : 1;
+const marks: number[] = [];
+for (let i = 0; i < count; i++) marks.push(i);
+const rootClass = computed<string>(() => 't-watermark' + (props.layout === 'hexagonal' ? ' t-watermark--hexagonal' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const layerClass = computed<string>(() => 't-watermark__layer' + (props.layout === 'hexagonal' ? ' t-watermark__layer--hexagonal' : ''));
+const markClass = computed<string>(() => 't-watermark__mark');
+// movable/moveInterval：UTS 帧索引驱动水印位移，替代官方 canvas 动画（蒸汽模式无 canvas）
+const removed = ref<boolean>(false);
+function onLayerTap(): void { if (props.removable) removed.value = true; }
+function offUnit(v: string): string {
+  const d: string = '0123456789-';
+  let all: boolean = v.length > 0;
+  for (let i = 0; i < v.length; i++) if (d.indexOf(v.charAt(i)) < 0) all = false;
+  return all ? v + 'px' : v;
+}
+const layerStyle = computed<string>(() => {
+  let s: string = 'left: ' + props.x.toString() + 'px; top: ' + props.y.toString() + 'px; z-index: ' + props.zIndex.toString() + ';';
+  if (props.offset.length > 0) {
+    const l: string[] = props.offset.split(',');
+    if (l.length > 0 && l[0].length > 0) s += 'margin-top: ' + offUnit(l[0]) + ';';
+    if (l.length > 1 && l[1].length > 0) s += 'margin-left: ' + offUnit(l[1]) + ';';
+  }
+  return s;
+});
+const markText = computed<string>(() => {
+  const c = props.watermarkContent.getString('content');
+  return c == null || c.length === 0 ? props.content : c;
+});
+const frame = ref<number>(0);
+let timer: number = 0;
+if (props.movable) {
+  timer = setInterval(() => { frame.value = (frame.value + 1) % 4; }, Math.max(200, Math.floor(props.moveInterval / 4)));
+}
+onUnmounted(() => { clearInterval(timer); });
+function markStyle(i: number): string {
+  let s: string = 'width: ' + props.width.toString() + 'px; height: ' + props.height.toString() + 'px; opacity: ' + (props.alpha * 0.12).toString();
+  s = s + '; margin-bottom: ' + props.lineSpace.toString() + 'px; transform: rotate(' + props.rotate.toString() + 'deg)';
+  if (props.movable) s = s + '; margin-left: ' + (((i + frame.value) % 4) * 4).toString() + 'px';
+  return s;
+}
+</script>
+
+<style>
+.t-watermark { position: relative; }
+.t-watermark__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: row; flex-wrap: wrap; align-content: center; }
+.t-watermark__layer--hexagonal { padding-left: 60px; }
+.t-watermark__mark { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); text-align: center; }
+</style>

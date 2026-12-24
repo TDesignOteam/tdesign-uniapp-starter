@@ -1,0 +1,90 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-picker :visible="visible" :options="optionText" :value="indexText" :title="title"
+      :header="header" :cancel-btn="localeCancel" :confirm-btn="localeConfirm" :popup-props="popupProps" :use-popup="usePopup" @confirm="onConfirm" @pick="onPick" @cancel="onCancel" @update:visible="onVisible"></t-picker>
+    <text class="t-date-time-picker__format">{{ format }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign DateTimePicker — 复用 t-picker 多列能力；年月日时分列用纯算术生成，不依赖 dayjs。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  defaultValue: { type: String, default: '' },
+  showWeek: { type: Boolean, default: false },
+  steps: { type: Object, default: (): UTSJSONObject => ({}) },
+  usePopup: { type: Boolean, default: true },
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  mode: { type: String, default: 'date' },
+  format: { type: String, default: 'YYYY-MM-DD HH:mm:ss' },
+  title: { type: String, default: '选择日期' },
+  header: { type: Boolean, default: true },
+  cancelBtn: { type: String, default: '取消' },
+  confirmBtn: { type: String, default: '确定' },
+  autoClose: { type: Boolean, default: true },
+  start: { type: String, default: '2020' },
+  end: { type: String, default: '2030' },
+  customLocale: { type: String, default: 'zh' },
+  filter: { type: String, default: '' },
+  formatter: { type: String, default: '' },
+  popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'confirm', 'cancel', 'pick', 'update:value', 'update:visible', 'close']);
+const selected = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+const localeCancel = computed<string>(() => props.customLocale === 'en' ? 'Cancel' : props.cancelBtn);
+const localeConfirm = computed<string>(() => props.customLocale === 'en' ? 'Confirm' : props.confirmBtn);
+const years = computed<string>(() => {
+  const a: number = parseInt(props.start);
+  const b: number = parseInt(props.end);
+  const l: string[] = [];
+  for (let y = a; y <= b; y++) l.push(y.toString());
+  return l.join(',');
+});
+const nums = (n: number): string => {
+  const l: string[] = [];
+  for (let i = 1; i <= n; i++) l.push(i < 10 ? '0' + i.toString() : i.toString());
+  return l.join(',');
+};
+const optionText = computed<string>(() => {
+  const l: string[] = [years.value, nums(12), nums(31)];
+  if (props.showWeek) l.push('日,一,二,三,四,五,六');
+  if (props.mode === 'minute' || props.mode === 'hour' || props.mode === 'second') l.push(nums(60).split(',').slice(0, 24).join(','));
+  if (props.mode === 'minute' || props.mode === 'second') {
+    const step = props.steps.getNumber('minute');
+    const s: number = step == null || step < 1 ? 1 : step;
+    const l2: string[] = [];
+    for (let i = 0; i < 60; i += s) l2.push(i < 10 ? '0' + i.toString() : i.toString());
+    l.push(l2.join(','));
+  }
+  return l.join(';');
+});
+const indexText = computed<string>(() => {
+  if (selected.value.length > 0) return selected.value;
+  return '6,11,0';
+});
+const confirmText = computed<string>(() => props.confirmBtn.length > 0 ? props.confirmBtn : '确定');
+const rootClass = computed<string>(() => 't-date-time-picker' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function onConfirm(v: string): void {
+  selected.value = v;
+  emit('update:value', v);
+  emit('change', v);
+  emit('confirm', v);
+  emit('close');
+  if (props.autoClose) emit('update:visible', false);
+}
+// 官方 pick 是"选中值发生变化时触发"（change/confirm 才是确认按钮点击时触发），由 t-picker 的点选转发
+function onPick(v: string): void {
+  selected.value = v;
+  emit('pick', v);
+}
+function onCancel(): void { emit('cancel'); emit('close'); if (props.autoClose) emit('update:visible', false); }
+function onVisible(v: boolean): void { emit('update:visible', v); }
+</script>
+
+<style>
+.t-date-time-picker { flex-direction: column; height: 1px; }
+.t-date-time-picker__format { font-size: 20rpx; color: #00000066; }
+</style>

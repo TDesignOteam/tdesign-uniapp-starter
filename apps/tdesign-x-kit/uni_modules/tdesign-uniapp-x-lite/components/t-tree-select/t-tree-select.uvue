@@ -1,0 +1,85 @@
+<template>
+  <view :class="rootClass" :style="heightStyle">
+    <view class="t-tree-select__nav">
+      <text v-for="(g, i) in groups" :key="i" :class="navClass(i)" @click="setGroup(i)">{{ g }}</text>
+    </view>
+    <text v-if="customLabel.length > 0" class="t-tree-select__col-label">{{ customLabel }}</text>
+    <view class="t-tree-select__content">
+      <text v-for="(item, i) in currentItems" :key="i" :class="itemClass(i)" @click="onItem(i)">{{ item }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign TreeSelect — 左右两栏父子范式；options 用 "A:a,b;B:c,d" 承载官方树形数据。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  options: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  customValue: { type: String, default: '' },
+  height: { type: Number, default: 336 },
+  multiple: { type: Boolean, default: false },
+  keys: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value']);
+const groupIndex = ref<number>(0);
+const selected = ref<string>(props.customValue.length > 0 ? props.customValue : (props.value.length > 0 ? props.value : props.defaultValue));
+const selectedList = ref<string>(props.multiple ? selected.value : '');
+const groups = computed<Array<string>>(() => {
+  const l: string[] = [];
+  const gs: string[] = props.options.length > 0 ? props.options.split(';') : [];
+  for (let i = 0; i < gs.length; i++) l.push(gs[i].split(':')[0]);
+  return l;
+});
+const items = computed<Array<Array<string>>>(() => {
+  const l: Array<Array<string>> = [];
+  const gs: string[] = props.options.length > 0 ? props.options.split(';') : [];
+  for (let i = 0; i < gs.length; i++) {
+    const parts: string[] = gs[i].split(':');
+    l.push(parts.length > 1 ? parts[1].split(',') : []);
+  }
+  return l;
+});
+const currentItems = computed<Array<string>>(() => groupIndex.value < items.value.length ? items.value[groupIndex.value] : []);
+const heightStyle = computed<string>(() => 'height: ' + props.height.toString() + 'px; ' + props.customStyle);
+const customLabel = computed<string>(() => { const k = props.keys.getString('label'); return k == null ? '' : k; });
+const rootClass = computed<string>(() => 't-tree-select' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function navClass(i: number): string { return 't-tree-select__nav-item' + (i === groupIndex.value ? ' t-tree-select__nav-item--active' : ''); }
+function itemKey(i: number): string { return groupIndex.value.toString() + '-' + i.toString(); }
+function isSelected(key: string): boolean {
+  if (!props.multiple) return selected.value === key;
+  return selectedList.value.length > 0 && selectedList.value.split(',').indexOf(key) >= 0;
+}
+function itemClass(i: number): string { return 't-tree-select__item' + (isSelected(itemKey(i)) ? ' t-tree-select__item--active' : ''); }
+function setGroup(i: number): void { groupIndex.value = i; }
+function onItem(i: number): void {
+  const v: string = itemKey(i);
+  if (props.multiple) {
+    const l: Array<string> = selectedList.value.length > 0 ? selectedList.value.split(',') : [];
+    const k: number = l.indexOf(v);
+    if (k >= 0) l.splice(k, 1); else l.push(v);
+    selectedList.value = l.join(',');
+    selected.value = selectedList.value;
+    emit('update:value', selectedList.value);
+    emit('change', selectedList.value);
+    return;
+  }
+  selected.value = v;
+  emit('update:value', v);
+  emit('change', v);
+}
+</script>
+
+<style>
+.t-tree-select { flex-direction: row; background-color: #ffffff; }
+.t-tree-select__nav { width: 206rpx; flex-direction: column; background-color: #f3f3f3; }
+.t-tree-select__nav-item { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); padding: 24rpx; }
+.t-tree-select__nav-item--active { background-color: #ffffff; color: #0052d9; }
+.t-tree-select__col-label { font-size: 22rpx; color: #00000066; padding: 8rpx 24rpx; }
+.t-tree-select__content { flex: 1; flex-direction: column; padding: 24rpx; }
+.t-tree-select__item { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); padding: 16rpx; }
+.t-tree-select__item--active { color: #0052d9; }
+</style>

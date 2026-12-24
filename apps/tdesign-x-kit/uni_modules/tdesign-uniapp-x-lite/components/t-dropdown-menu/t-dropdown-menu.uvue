@@ -1,0 +1,76 @@
+<template>
+  <view :class="rootClass" :style="rootStyle">
+    <view class="t-dropdown-menu__bar">
+      <view v-for="(label, i) in labels" :key="i" :class="titleClass(i)" @click="onTitle(i)">
+        <text :class="titleTextClass(i)">{{ label }}</text>
+        <t-icon :class="arrowClass(i)" :name="arrowIcon" size="40rpx" @click="onTitle(i)"></t-icon>
+      </view>
+    </view>
+    <view v-if="active >= 0" class="t-dropdown-menu__body">
+      <view v-for="(opt, i) in currentOptions" :key="i" :class="optionClass(i)" @click="onOption(i)">
+        <text :class="optionTextClass(i)">{{ opt }}</text>
+        <t-icon v-if="i === selected" class="t-dropdown-menu__option-check" name="check" size="36rpx" color="#0052d9" @click="onOption(i)"></t-icon>
+      </view>
+    </view>
+    <t-overlay v-if="showOverlay && active >= 0" :visible="true" :z-index="11500" custom-style="position: fixed;" @click="close"></t-overlay>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign DropdownMenu — 复用父子联动 + popup/overlay 范式；96rpx 菜单栏 + 展开选项体。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  labels: { type: String, default: '' },
+  options: { type: String, default: '' },
+  value: { type: String, default: '' },
+  arrowIcon: { type: String, default: 'caret-down-small' },
+  closeOnClickOverlay: { type: Boolean, default: true },
+  duration: { type: Number, default: 200 },
+  showOverlay: { type: Boolean, default: true },
+  zIndex: { type: Number, default: 11600 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['open', 'close', 'change', 'update:value']);
+const active = ref<number>(-1);
+const selected = ref<number>(-1);
+watch(() => props.value, (v: string) => { if (v.length > 0) selected.value = parseInt(v); });
+const labels = computed<Array<string>>(() => props.labels.length > 0 ? props.labels.split(',') : []);
+const currentOptions = computed<Array<string>>(() => props.options.length > 0 ? props.options.split(',') : []);
+const rootClass = computed<string>(() => 't-dropdown-menu' + (props.closeOnClickOverlay ? ' t-dropdown-menu--close-on-overlay' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const rootStyle = computed<string>(() => 'z-index: ' + props.zIndex.toString() + '; transition-duration: ' + props.duration.toString() + 'ms; ' + props.customStyle);
+function titleClass(i: number): string { return 't-dropdown-menu__item' + (i === active.value ? ' t-dropdown-menu__item--active' : ''); }
+function titleTextClass(i: number): string { return 't-dropdown-menu__title' + (i === active.value ? ' t-dropdown-menu__title--active' : ''); }
+function arrowClass(i: number): string { return 't-dropdown-menu__icon' + (i === active.value ? ' t-dropdown-menu__icon--active' : ''); }
+function optionClass(i: number): string { return 't-dropdown-menu__option' + (i === selected.value ? ' t-dropdown-menu__option--active' : ''); }
+function optionTextClass(i: number): string { return 't-dropdown-menu__option-text' + (i === selected.value ? ' t-dropdown-menu__option-text--active' : ''); }
+function onTitle(i: number): void {
+  active.value = active.value === i ? -1 : i;
+  if (active.value >= 0) emit('open'); else emit('close');
+}
+function onOption(i: number): void {
+  selected.value = i;
+  emit('update:value', i.toString());
+  emit('change', i.toString());
+  close();
+}
+function close(): void {
+  if (active.value < 0) return;
+  active.value = -1;
+  emit('close');
+}
+</script>
+
+<style>
+.t-dropdown-menu { position: relative; flex-direction: column; background-color: #ffffff; }
+.t-dropdown-menu__bar { flex-direction: row; align-items: center; height: 96rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-dropdown-menu__item { flex: 1; flex-direction: row; align-items: center; justify-content: center; }
+.t-dropdown-menu__title { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-dropdown-menu__title--active { color: #0052d9; }
+.t-dropdown-menu__icon { margin-left: 8rpx; }
+.t-dropdown-menu__icon--active { color: #0052d9; }
+.t-dropdown-menu__body { position: absolute; top: 96rpx; left: 0; right: 0; flex-direction: column; background-color: #ffffff; z-index: 11600; max-height: 560rpx; }
+.t-dropdown-menu__option { flex-direction: row; align-items: center; justify-content: space-between; height: 96rpx; padding-left: 32rpx; padding-right: 32rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-dropdown-menu__option-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-dropdown-menu__option-text--active { color: #0052d9; }
+</style>

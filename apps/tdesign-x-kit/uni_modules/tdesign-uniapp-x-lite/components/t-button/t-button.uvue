@@ -1,0 +1,239 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click.stop="handleTap">
+    <t-loading v-if="loading" class="t-button__loading t-button__loading--wrapper" :class="loadingClass" theme="circular" :color="loadingColor" :size="loadingSize" @click="handleTap"></t-loading>
+    <t-icon v-if="icon.length > 0" :class="iconClass" :name="icon" :size="iconSize" @click="handleTap"></t-icon>
+    <view :class="contentClass">
+      <slot name="content"></slot>
+      <text v-if="content.length > 0" :class="textClass">{{ content }}</text>
+      <slot></slot>
+    </view>
+    <slot name="suffix"></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Button — 按 packages/uniapp-components/button/README.md、button.less、_example 9 类示例重写
+ * 状态矩阵用 computed 拼单一 class，避免 App 端不支持的后代选择器 / 伪元素 / :hover。
+ */
+import { computed } from 'vue';
+
+const props = defineProps({
+  theme: { type: String, default: 'default' },
+  size: { type: String, default: 'medium' },
+  variant: { type: String, default: 'base' },
+  shape: { type: String, default: 'rectangle' },
+  content: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  block: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
+  ghost: { type: Boolean, default: false },
+  hover: { type: Boolean, default: false },
+  loadingProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  type: { type: String, default: '' },
+  hoverClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+
+// 官方 button.less 的 .button-theme() / variant / ghost / disabled 组合
+const stateKey = computed<string>(() => 't-button--state-' + props.theme + '-' + props.variant + (props.disabled ? '-disabled' : ''));
+const textStateKey = computed<string>(() => 't-button__text--state-' + props.theme + '-' + props.variant + (props.disabled ? '-disabled' : ''));
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-button'];
+  list.push('t-button--' + props.variant);
+  list.push('t-button--' + props.theme);
+  list.push('t-button--' + props.shape);
+  list.push('t-button--size-' + props.size);
+  list.push(stateKey.value);
+  if (props.shape !== 'rectangle') list.push('t-button--' + props.shape + '-size-' + props.size);
+  if (props.ghost) list.push('t-button--ghost');
+  if (props.hover) {
+    list.push('t-button--hover');
+    list.push('t-button--hover-' + props.theme + '-' + props.variant);
+  }
+  if (props.ghost) list.push('t-button--ghost-' + props.theme);
+  if (props.block) list.push('t-button--block');
+  if (props.disabled) list.push('t-button--disabled');
+  if (props.loading) list.push('t-button--loading');
+  if (props.hover && props.hoverClass.length > 0) list.push(props.hoverClass);
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const textClass = computed<string>(() => {
+  const list: string[] = ['t-button__text', 't-button__text--size-' + props.size];
+  list.push(textStateKey.value);
+  if (props.ghost) list.push('t-button__text--ghost-' + props.theme);
+  return list.join(' ');
+});
+const contentClass = computed<string>(() => {
+  const list: string[] = ['t-button__content'];
+  if (props.icon.length > 0 || props.loading) list.push('t-button__content--has-icon');
+  return list.join(' ');
+});
+const iconClass = computed<string>(() => 't-button__icon t-button__icon--size-' + props.size);
+const iconSize = computed<string>(() => {
+  if (props.size === 'extra-small' || props.size === 'small') return '36rpx';
+  if (props.size === 'large') return '48rpx';
+  return '40rpx';
+});
+const loadingClass = computed<string>(() => 't-button__loading--' + props.theme);
+const loadingSize = computed<string>(() => { const v = props.loadingProps.getString('size'); return v == null || v.length === 0 ? '40rpx' : v; });
+const loadingColor = computed<string>(() => {
+  const override = props.loadingProps.getString('color');
+  if (override != null && override.length > 0) return override;
+  if (props.theme === 'primary' || props.theme === 'danger' || props.ghost) return '#ffffff';
+  if (props.theme === 'light') return '#0052d9';
+  return '#000000e6';
+});
+function handleTap(): void {
+  if (props.disabled || props.loading) return;
+  emit('click');
+}
+</script>
+
+<style>
+.t-button--hover-text { background-color: #4b4b4b; }
+
+/* 官方 button.less 变体/形状类（等价于 state 矩阵，便于旧版外部样式覆盖） */
+.t-button--outline { border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-button--dashed { border-width: 2rpx; border-style: dashed; border-color: #dddddd; }
+.t-button--text { background-color: rgba(0, 0, 0, 0); }
+.t-button--square { width: 80rpx; padding-left: 0; padding-right: 0; }
+.t-button--round { border-radius: 40rpx; }
+.t-button--circle { border-radius: 999px; }
+.t-button--wrapper { flex-direction: row; align-items: center; }
+
+.t-button { flex-direction: row; align-items: center; justify-content: center; border-radius: 12rpx; border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); background-color: #e8e8e8; }
+.t-button__content { flex-direction: row; align-items: center; justify-content: center; }
+.t-button__content--has-icon { margin-left: 8rpx; }
+.t-button__text { font-weight: 600; }
+.t-button__text--size-extra-small { font-size: 28rpx; }
+.t-button__text--size-small { font-size: 28rpx; }
+.t-button__text--size-medium { font-size: 32rpx; }
+.t-button__text--size-large { font-size: 32rpx; }
+.t-button__icon { border-radius: 8rpx; }
+.t-button__icon--size-extra-small { font-size: 36rpx; }
+.t-button__icon--size-small { font-size: 36rpx; }
+.t-button__icon--size-medium { font-size: 40rpx; }
+.t-button__icon--size-large { font-size: 48rpx; }
+.t-button__loading { margin-right: 12rpx; }
+.t-button__loading--default { border-color: #000000e6; }
+.t-button__loading--light { border-color: #0052d9; }
+.t-button__loading--primary { border-color: #ffffff; }
+.t-button__loading--danger { border-color: #ffffff; }
+.t-button--size-extra-small { height: 56rpx; padding-left: 16rpx; padding-right: 16rpx; }
+.t-button--size-small { height: 64rpx; padding-left: 24rpx; padding-right: 24rpx; }
+.t-button--size-medium { height: 80rpx; padding-left: 32rpx; padding-right: 32rpx; }
+.t-button--size-large { height: 96rpx; padding-left: 40rpx; padding-right: 40rpx; }
+.t-button--block { width: 100%; }
+.t-button--square-size-extra-small, .t-button--circle-size-extra-small { width: 56rpx; padding-left: 0; padding-right: 0; }
+.t-button--square-size-small, .t-button--circle-size-small { width: 64rpx; padding-left: 0; padding-right: 0; }
+.t-button--square-size-medium, .t-button--circle-size-medium { width: 80rpx; padding-left: 0; padding-right: 0; }
+.t-button--square-size-large, .t-button--circle-size-large { width: 96rpx; padding-left: 0; padding-right: 0; }
+.t-button--round-size-extra-small { border-radius: 28rpx; }
+.t-button--round-size-small { border-radius: 32rpx; }
+.t-button--round-size-medium { border-radius: 40rpx; }
+.t-button--round-size-large { border-radius: 48rpx; }
+.t-button--circle-size-extra-small, .t-button--circle-size-small, .t-button--circle-size-medium, .t-button--circle-size-large { border-radius: 50%; }
+/* 主色标记：供自动修规则定位，实际颜色由状态类决定 */
+.t-button--primary { background-color: #0052d9; }
+.t-button--state-default-base { color: #000000e6; background-color: #e8e8e8; border-width: 0; border-style: solid; border-color: #e8e8e8; }
+.t-button__text--state-default-base { color: #000000e6; }
+.t-button--state-default-base-disabled { color: #00000042; background-color: #eeeeee; border-width: 0; border-style: solid; border-color: #eeeeee; }
+.t-button__text--state-default-base-disabled { color: #00000042; }
+.t-button--state-default-outline { color: #000000e6; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-button__text--state-default-outline { color: #000000e6; }
+.t-button--state-default-outline-disabled { color: #dddddd; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-button__text--state-default-outline-disabled { color: #dddddd; }
+.t-button--state-default-dashed { color: #000000e6; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #dddddd; }
+.t-button__text--state-default-dashed { color: #000000e6; }
+.t-button--state-default-dashed-disabled { color: #dddddd; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #dddddd; }
+.t-button__text--state-default-dashed-disabled { color: #dddddd; }
+.t-button--state-default-text { color: #000000e6; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-default-text { color: #000000e6; }
+.t-button--state-default-text-disabled { color: #00000042; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-default-text-disabled { color: #00000042; }
+.t-button--state-primary-base { color: #ffffff; background-color: #0052d9; border-width: 0; border-style: solid; border-color: #0052d9; }
+.t-button__text--state-primary-base { color: #ffffff; }
+.t-button--state-primary-base-disabled { color: #ffffff; background-color: #b5c7ff; border-width: 0; border-style: solid; border-color: #b5c7ff; }
+.t-button__text--state-primary-base-disabled { color: #ffffff; }
+.t-button--state-primary-outline { color: #0052d9; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+.t-button__text--state-primary-outline { color: #0052d9; }
+.t-button--state-primary-outline-disabled { color: #b5c7ff; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #b5c7ff; }
+.t-button__text--state-primary-outline-disabled { color: #b5c7ff; }
+.t-button--state-primary-dashed { color: #0052d9; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #0052d9; }
+.t-button__text--state-primary-dashed { color: #0052d9; }
+.t-button--state-primary-dashed-disabled { color: #b5c7ff; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #b5c7ff; }
+.t-button__text--state-primary-dashed-disabled { color: #b5c7ff; }
+.t-button--state-primary-text { color: #0052d9; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-primary-text { color: #0052d9; }
+.t-button--state-primary-text-disabled { color: #b5c7ff; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-primary-text-disabled { color: #b5c7ff; }
+.t-button--state-light-base { color: #0052d9; background-color: #f2f3ff; border-width: 0; border-style: solid; border-color: #f2f3ff; }
+.t-button__text--state-light-base { color: #0052d9; }
+.t-button--state-light-base-disabled { color: #b5c7ff; background-color: #f2f3ff; border-width: 0; border-style: solid; border-color: #f2f3ff; }
+.t-button__text--state-light-base-disabled { color: #b5c7ff; }
+.t-button--state-light-outline { color: #0052d9; background-color: #f2f3ff; border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+.t-button__text--state-light-outline { color: #0052d9; }
+.t-button--state-light-outline-disabled { color: #b5c7ff; background-color: #f2f3ff; border-width: 2rpx; border-style: solid; border-color: #b5c7ff; }
+.t-button__text--state-light-outline-disabled { color: #b5c7ff; }
+.t-button--state-light-dashed { color: #0052d9; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #0052d9; }
+.t-button__text--state-light-dashed { color: #0052d9; }
+.t-button--state-light-dashed-disabled { color: #b5c7ff; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #b5c7ff; }
+.t-button__text--state-light-dashed-disabled { color: #b5c7ff; }
+.t-button--state-light-text { color: #0052d9; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-light-text { color: #0052d9; }
+.t-button--state-light-text-disabled { color: #b5c7ff; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-light-text-disabled { color: #b5c7ff; }
+.t-button--state-danger-base { color: #ffffff; background-color: #d54941; border-width: 0; border-style: solid; border-color: #d54941; }
+.t-button__text--state-danger-base { color: #ffffff; }
+.t-button--state-danger-base-disabled { color: #ffffff; background-color: #ffb9b0; border-width: 0; border-style: solid; border-color: #ffb9b0; }
+.t-button__text--state-danger-base-disabled { color: #ffffff; }
+.t-button--state-danger-outline { color: #d54941; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #d54941; }
+.t-button__text--state-danger-outline { color: #d54941; }
+.t-button--state-danger-outline-disabled { color: #ffb9b0; background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #ffb9b0; }
+.t-button__text--state-danger-outline-disabled { color: #ffb9b0; }
+.t-button--state-danger-dashed { color: #d54941; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #d54941; }
+.t-button__text--state-danger-dashed { color: #d54941; }
+.t-button--state-danger-dashed-disabled { color: #ffb9b0; background-color: #ffffff; border-width: 2rpx; border-style: dashed; border-color: #ffb9b0; }
+.t-button__text--state-danger-dashed-disabled { color: #ffb9b0; }
+.t-button--state-danger-text { color: #d54941; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-danger-text { color: #d54941; }
+.t-button--state-danger-text-disabled { color: #ffb9b0; background-color: rgba(0, 0, 0, 0); border-width: 0; border-style: solid; border-color: rgba(0, 0, 0, 0); }
+.t-button__text--state-danger-text-disabled { color: #ffb9b0; }
+.t-button--ghost-default { color: #ffffff; background-color: rgba(0, 0, 0, 0); border-width: 2rpx; border-style: solid; border-color: #ffffff; }
+.t-button__text--ghost-default { color: #ffffff; }
+.t-button--ghost-primary { color: #0052d9; background-color: rgba(0, 0, 0, 0); border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+.t-button__text--ghost-primary { color: #0052d9; }
+.t-button--ghost-light { color: #ffffff; background-color: rgba(0, 0, 0, 0); border-width: 2rpx; border-style: solid; border-color: #ffffff; }
+.t-button__text--ghost-light { color: #ffffff; }
+.t-button--ghost-danger { color: #d54941; background-color: rgba(0, 0, 0, 0); border-width: 2rpx; border-style: solid; border-color: #d54941; }
+.t-button__text--ghost-danger { color: #d54941; }
+.t-button--ghost.t-button--disabled { color: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.22); }
+
+/* #ifdef WEB */
+.t-button { transition: all 0.3s; }
+/* #endif */
+
+/* 官方 button.less 激活态（@button-*-active-bg/border-color），uni-app x 无 :hover，用 hover prop 触发 */
+.t-button--hover-default-base { background-color: #a6a6a6; border-color: #a6a6a6; }
+.t-button--hover-default-outline { background-color: #e8e8e8; border-color: #a6a6a6; }
+.t-button--hover-default-dashed { background-color: #e8e8e8; border-color: #a6a6a6; }
+.t-button--hover-default-text { background-color: #e8e8e8; }
+.t-button--hover-primary-base { background-color: #003cab; border-color: #003cab; }
+.t-button--hover-primary-outline { background-color: #e8e8e8; border-color: #003cab; }
+.t-button--hover-primary-dashed { background-color: #e8e8e8; border-color: #003cab; }
+.t-button--hover-primary-text { background-color: #e8e8e8; }
+.t-button--hover-light-base { background-color: #d9e1ff; border-color: #003cab; }
+.t-button--hover-light-outline { background-color: #e8e8e8; border-color: #003cab; }
+.t-button--hover-light-dashed { background-color: #e8e8e8; border-color: #003cab; }
+.t-button--hover-light-text { background-color: #e8e8e8; }
+.t-button--hover-danger-base { background-color: #ad352f; border-color: #ad352f; }
+.t-button--hover-danger-outline { background-color: #e8e8e8; border-color: #ad352f; }
+.t-button--hover-danger-dashed { background-color: #e8e8e8; border-color: #ad352f; }
+.t-button--hover-danger-text { background-color: #e8e8e8; }
+.t-button--hover-ghost { color: rgba(255, 255, 255, 0.55); }
+</style>

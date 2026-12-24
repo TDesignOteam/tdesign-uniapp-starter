@@ -1,0 +1,79 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view @click="toggle"><slot></slot></view>
+    <view v-if="shown" :class="bubbleClass">
+      <text :class="textClass">{{ content }}</text>
+      <view v-if="showArrow" :class="arrowClass"></view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Popover — 按 popover.less 的 theme/placement/showArrow 重写；触发元素走默认插槽。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  defaultVisible: { type: Boolean, default: false },
+  content: { type: String, default: '' },
+  placement: { type: String, default: 'top' },
+  theme: { type: String, default: 'dark' },
+  showArrow: { type: Boolean, default: true },
+  closeOnClickOutside: { type: Boolean, default: true },
+  fixed: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['visible-change', 'update:visible']);
+const shown = ref<boolean>(props.visible || props.defaultVisible);
+watch(() => props.visible, (v: boolean) => { shown.value = v; });
+const dir = computed<string>(() => {
+  if (props.placement.indexOf('bottom') === 0) return 'bottom';
+  if (props.placement.indexOf('left') === 0) return 'left';
+  if (props.placement.indexOf('right') === 0) return 'right';
+  return 'top';
+});
+const rootClass = computed<string>(() => 't-popover' + (props.closeOnClickOutside ? ' t-popover--close-outside' : '') + (props.fixed ? ' t-popover--fixed' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const bubbleClass = computed<string>(() => 't-popover__content t-popover__content--' + dir.value + ' t-popover__content--' + props.theme);
+const textClass = computed<string>(() => 't-popover__text t-popover__text--' + props.theme);
+const arrowClass = computed<string>(() => 't-popover__arrow t-popover__arrow--' + dir.value + ' t-popover__arrow--' + props.theme);
+function toggle(): void {
+  shown.value = !shown.value;
+  emit('update:visible', shown.value);
+  emit('visible-change', shown.value);
+}
+</script>
+
+<style>
+.t-popover { position: relative; align-items: center; }
+.t-popover--fixed { position: fixed; }
+.t-popover__content { position: absolute; padding: 24rpx; border-radius: 12rpx; z-index: 2; }
+.t-popover__content--top, .t-popover__content--bottom { left: 0; }
+.t-popover__content--top { bottom: 100%; margin-bottom: 16rpx; }
+.t-popover__content--bottom { top: 100%; margin-top: 16rpx; }
+.t-popover__content--left { right: 100%; margin-right: 16rpx; top: 0; }
+.t-popover__content--right { left: 100%; margin-left: 16rpx; top: 0; }
+.t-popover__text { font-size: 28rpx; }
+.t-popover__content--dark { background-color: rgba(0, 0, 0, 0.9); }
+.t-popover__text--dark { color: #ffffff; }
+.t-popover__content--light { background-color: #ffffff; }
+.t-popover__text--light { color: rgba(0, 0, 0, 0.9); }
+.t-popover__content--brand { background-color: #f2f3ff; }
+.t-popover__text--brand { color: #0052d9; }
+.t-popover__content--success { background-color: #e3f9e9; }
+.t-popover__text--success { color: #2ba471; }
+.t-popover__content--warning { background-color: #fff1e9; }
+.t-popover__text--warning { color: #e37318; }
+.t-popover__content--error { background-color: #fff0ed; }
+.t-popover__text--error { color: #d54941; }
+.t-popover__arrow { position: absolute; width: 16rpx; height: 16rpx; transform: rotate(45deg); }
+.t-popover__arrow--top { bottom: -8rpx; left: 50%; }
+.t-popover__arrow--bottom { top: -8rpx; left: 50%; }
+.t-popover__arrow--left { right: -8rpx; top: 24rpx; }
+.t-popover__arrow--right { left: -8rpx; top: 24rpx; }
+.t-popover__arrow--dark { background-color: rgba(0, 0, 0, 0.9); }
+.t-popover__arrow--light { background-color: #ffffff; }
+.t-popover__arrow--brand { background-color: #f2f3ff; }
+.t-popover__arrow--success { background-color: #e3f9e9; }
+.t-popover__arrow--warning { background-color: #fff1e9; }
+.t-popover__arrow--error { background-color: #fff0ed; }
+</style>

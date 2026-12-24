@@ -1,0 +1,63 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">ImageViewer 图片预览</text>
+    <text class="page__desc">用于全屏预览一组图片。</text>
+    <text class="page__notice">ImageViewer · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">ImageViewer 图片预览</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">点击打开预览</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="预览图片" @click="open(0)"></t-button>
+      </view>
+      <t-image-viewer :visible="active === 0" images="/static/icon1.png,/static/icon2.png" :show-index="true" :close-btn="true" @close="onClose" @change="onChange" @index-change="onIndexChange" @update:visible="onVisible"></t-image-viewer>
+      <text class="page__sub">用于图片内容的缩略展示与查看。</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开" @click="open(1)"></t-button>
+        <t-image-viewer :visible="active === 1" images="/static/icon1.png,/static/icon2.png" :show-index="true" :close-btn="true" @close="onClose" @update:visible="onVisible" custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" background-color="#000000" :max-zoom="3"></t-image-viewer>
+      </view>
+      <text class="page__group">带操作图片预览</text>
+      <text class="page__sub">示例 2</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开" @click="open(2)"></t-button>
+        <t-image-viewer :visible="active === 2" images="/static/icon1.png,/static/icon2.png" :show-index="true" :close-btn="true" @close="onClose" @update:visible="onVisible" custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :delete-btn="true" :initial-index="1" @delete="onDelete" :image-props="objCfg" :lazy="true"></t-image-viewer>
+      </view>
+      <text class="page__status">{{ status }}</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+const objCfg: UTSJSONObject = { mode: 'aspectFill' };
+import { ref } from 'vue';
+const active = ref<number>(-1);
+const status = ref<string>('ready');
+function open(i: number): void { active.value = i; status.value = 'open'; }
+function onClose(): void { status.value = 'close'; }
+function onDelete(i: number): void { status.value = 'delete: ' + i.toString(); }
+function onChange(v: number): void { status.value = 'change: ' + v.toString(); }
+function onIndexChange(v: number): void { status.value = 'index: ' + v.toString(); }
+function onVisible(v: boolean): void { if (!v) active.value = -1; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

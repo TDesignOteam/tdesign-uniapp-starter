@@ -1,0 +1,14 @@
+/**
+ * TDesign Dialog 命令式入口：官方 dialog/index.js 通过 getInstance 找到页面实例再 show(options)；
+ * UTS 无实例查找能力，改为模块级响应式单例，与 visible prop 双通道驱动。
+ */
+import { ref } from 'vue';
+export const dialogCmdVisible = ref<boolean>(false);
+export const dialogCmdTitle = ref<string>('');
+export const dialogCmdContent = ref<string>('');
+export function showDialog(title: string, content: string): void {
+  dialogCmdTitle.value = title;
+  dialogCmdContent.value = content;
+  dialogCmdVisible.value = true;
+}
+export function hideDialog(): void { dialogCmdVisible.value = false; }

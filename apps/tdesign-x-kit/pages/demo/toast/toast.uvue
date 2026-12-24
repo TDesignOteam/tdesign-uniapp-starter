@@ -1,0 +1,85 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">Toast 轻提示</text>
+    <text class="page__desc">用于轻量级反馈或提示，不会打断用户操作。</text>
+    <text class="page__notice">Toast · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">Toast 轻提示</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础提示：纯文字 / 带图标 / 加载</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="纯文字提示" @click="showBase"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带图标提示" @click="showColumn"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="加载提示" @click="showLoading"></t-button>
+      </view>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">内置主题：成功 / 警告 / 错误</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="成功提示" @click="showSuccess"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="警告提示" @click="showWarning"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="错误提示" @click="showError"></t-button>
+      </view>
+      <text class="page__group">03 显示遮罩</text>
+      <text class="page__sub">弹窗可显示遮罩，禁止滑动和点击</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="显示遮罩" @click="showCover"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="顶部提示" @click="showTop"></t-button>
+      </view>
+      <text class="page__group">04 手动关闭</text>
+      <text class="page__sub">duration = 0 时常驻，调用 hideToast 关闭</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="常驻提示" @click="showSticky"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="手动关闭" @click="hide"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="组件式 API" @click="showComponent"></t-button>
+      </view>
+      <text class="page__status">{{ status }}</text>
+    </view>
+    <t-toast :message="componentMsg" :overlay-props="objCfg"></t-toast>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+const objCfg: UTSJSONObject = { zIndex: 12005, backgroundColor: 'rgba(0,0,0,0.3)' };
+import { ref } from 'vue';
+import { showToast, hideToast } from '../../../uni_modules/tdesign-uniapp-x-lite/components/t-toast/toast-store.uts';
+const status = ref<string>('ready');
+const componentMsg = ref<string>('');
+let seq: number = 0;
+function call(message: string, theme: string, direction: string, placement: string, duration: number, overlay: boolean): void {
+  showToast(message, theme, direction, placement, duration, overlay, false);
+  status.value = 'toast: ' + theme;
+}
+function showBase(): void { call('轻提示文字', '', 'row', 'middle', 2000, false); }
+function showColumn(): void { call('带图标提示', 'success', 'column', 'middle', 2000, false); }
+function showLoading(): void { call('加载中', 'loading', 'column', 'middle', 2000, false); }
+function showSuccess(): void { call('成功文案', 'success', 'column', 'middle', 2000, false); }
+function showWarning(): void { call('警告文案', 'warning', 'column', 'middle', 2000, false); }
+function showError(): void { call('错误文案', 'error', 'column', 'middle', 2000, false); }
+function showCover(): void { call('显示遮罩', 'success', 'column', 'middle', 2000, true); }
+function showTop(): void { call('顶部提示', 'success', 'row', 'top', 2000, false); }
+function showSticky(): void { call('常驻提示', 'success', 'column', 'middle', 0, false); }
+function hide(): void { hideToast(); status.value = 'toast: hidden'; }
+function showComponent(): void { seq++; componentMsg.value = '组件式提示 ' + seq.toString(); status.value = 'component'; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

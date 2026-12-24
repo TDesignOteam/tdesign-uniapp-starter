@@ -1,0 +1,62 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view :class="headerClass" @click="tap">
+      <t-icon v-if="headerLeftIcon.length > 0" class="t-collapse-panel__left-icon" :name="headerLeftIcon" size="40rpx" @click="tap"></t-icon>
+      <text :class="titleClass">{{ header }}</text>
+      <text v-if="headerRightContent.length > 0" class="t-collapse-panel__extra">{{ headerRightContent }}</text>
+      <t-icon v-if="showIcon" class="t-collapse-panel__arrow" :name="isExpanded ? 'chevron-up' : 'chevron-down'" size="40rpx" @click="tap"></t-icon>
+    </view>
+    <view v-if="isExpanded" class="t-collapse-panel__wrapper">
+      <text class="t-collapse-panel__content">{{ content }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign CollapsePanel — 官方 relations 子项；UTS 下独立形态，父组件可派发 expanded prop 并接 change。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  header: { type: String, default: '' },
+  headerLeftIcon: { type: String, default: '' },
+  headerRightContent: { type: String, default: '' },
+  placement: { type: String, default: 'bottom' },
+  value: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  expandIcon: { type: Boolean, default: true },
+  expanded: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'click', 'update:expanded']);
+const open = ref<boolean>(props.expanded);
+watch(() => props.expanded, (v: boolean) => { open.value = v; });
+const isExpanded = computed<boolean>(() => open.value);
+const showIcon = computed<boolean>(() => props.expandIcon && !props.disabled);
+const rootClass = computed<string>(() => 't-collapse-panel t-collapse-panel--' + props.placement + (props.disabled ? ' t-collapse-panel--disabled' : '') + (isExpanded.value ? ' t-collapse-panel--expanded' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const headerClass = computed<string>(() => 't-collapse-panel__header t-collapse-panel__header--' + props.placement);
+const titleClass = computed<string>(() => 't-collapse-panel__title' + (props.disabled ? ' t-collapse-panel__title--disabled' : ''));
+function tap(): void {
+  emit('click', props.value);
+  if (props.disabled) return;
+  open.value = !open.value;
+  emit('update:expanded', open.value);
+  emit('change', props.value);
+}
+</script>
+
+<style>
+.t-collapse-panel { flex-direction: column; background-color: #ffffff; }
+.t-collapse-panel--top { flex-direction: column-reverse; }
+.t-collapse-panel--disabled { background-color: #f3f3f3; }
+.t-collapse-panel__header { flex-direction: row; align-items: center; padding: 24rpx 32rpx; }
+.t-collapse-panel__header--bottom { border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-collapse-panel__header--top { border-top-width: 1rpx; border-top-style: solid; border-top-color: #e7e7e7; }
+.t-collapse-panel__title { flex: 1; font-size: 32rpx; color: #000000e6; }
+.t-collapse-panel__title--disabled { color: #00000042; }
+.t-collapse-panel__extra { font-size: 28rpx; color: #00000066; margin-right: 16rpx; }
+.t-collapse-panel__left-icon { color: #0052d9; margin-right: 16rpx; }
+.t-collapse-panel__arrow { color: #00000066; }
+.t-collapse-panel__wrapper { padding: 32rpx; }
+.t-collapse-panel__content { font-size: 28rpx; color: #000000e6; line-height: 44rpx; }
+</style>

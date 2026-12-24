@@ -1,0 +1,70 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="tap">
+    <text :class="textClass">{{ shown }}</text>
+    <text v-if="copyable" class="t-paragraph__copy">{{ copied ? '已复制' : '复制' }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Paragraph — 官方 paragraph.less 的排版色彩/字号矩阵 + ellipsis/copyable 降级实现。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  ellipsis: { type: Boolean, default: false },
+  rows: { type: Number, default: 1 },
+  theme: { type: String, default: 'primary' },
+  copyable: { type: Boolean, default: false },
+  strong: { type: Boolean, default: false },
+  mark: { type: Boolean, default: false },
+  code: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['copy', 'click', 'change']);
+const expanded = ref<boolean>(false);
+const copied = ref<boolean>(false);
+const shown = computed<string>(() => {
+  if (!props.ellipsis || expanded.value) return props.content;
+  const max: number = Math.max(8, props.rows * 24);
+  return props.content.length > max ? props.content.substring(0, max) + '...' : props.content;
+});
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-paragraph', 't-paragraph--' + props.theme];
+  if (props.mark) l.push('t-paragraph--mark');
+  if (props.code) l.push('t-paragraph--code');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const textClass = computed<string>(() => {
+  const l: string[] = ['t-paragraph__text', 't-paragraph__text--' + props.theme];
+  if (props.strong) l.push('t-paragraph__text--strong');
+  if (props.ellipsis && !expanded.value) l.push('t-paragraph__text--ellipsis');
+  return l.join(' ');
+});
+function tap(): void {
+  if (props.copyable) {
+    copied.value = true;
+    emit('copy', props.content);
+  } else if (props.ellipsis) {
+    expanded.value = !expanded.value;
+    emit('change', expanded.value);
+  }
+  emit('click');
+}
+</script>
+
+<style>
+.t-paragraph { flex-direction: row; align-items: center; margin-top: 16rpx; margin-bottom: 16rpx; }
+.t-paragraph--mark { background-color: #fcdf47; }
+.t-paragraph--code { background-color: #f3f3f3; border-radius: 6rpx; padding-left: 8rpx; padding-right: 8rpx; }
+.t-paragraph__text { font-size: 28rpx; line-height: 44rpx; }
+.t-paragraph__text--primary { color: #000000e6; }
+.t-paragraph__text--secondary { color: #00000099; }
+.t-paragraph__text--disabled { color: #00000042; }
+.t-paragraph__text--success { color: #2ba471; }
+.t-paragraph__text--warning { color: #e37318; }
+.t-paragraph__text--error { color: #d54941; }
+.t-paragraph__text--strong { font-weight: 600; }
+.t-paragraph__text--ellipsis { color: #000000e6; }
+.t-paragraph__copy { font-size: 24rpx; color: #0052d9; margin-left: 16rpx; }
+</style>

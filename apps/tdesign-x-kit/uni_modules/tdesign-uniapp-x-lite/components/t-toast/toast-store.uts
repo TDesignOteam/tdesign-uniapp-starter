@@ -1,0 +1,38 @@
+/**
+ * TDesign Toast 命令式入口：官方 toast/index.js 通过 getInstance(context, selector)
+ * 找到页面里的 <t-toast ref> 再调 instance.show(options)；UTS 里没有实例查找能力，
+ * 改用模块级响应式单例：页面挂一次 <t-toast />，任意处 showToast(...) 即可。
+ */
+import { ref } from 'vue';
+
+export const toastVisible = ref<boolean>(false);
+export const toastMessage = ref<string>('');
+export const toastTheme = ref<string>('');
+export const toastDirection = ref<string>('row');
+export const toastPlacement = ref<string>('middle');
+export const toastDuration = ref<number>(2000);
+export const toastShowOverlay = ref<boolean>(false);
+export const toastPreventScroll = ref<boolean>(false);
+
+let hideTimer: number = 0;
+
+export function showToast(message: string, theme: string, direction: string, placement: string,
+  duration: number, showOverlay: boolean, preventScroll: boolean): void {
+  clearTimeout(hideTimer);
+  toastMessage.value = message;
+  toastTheme.value = theme;
+  toastDirection.value = direction;
+  toastPlacement.value = placement;
+  toastDuration.value = duration;
+  toastShowOverlay.value = showOverlay;
+  toastPreventScroll.value = preventScroll;
+  toastVisible.value = true;
+  if (duration > 0) {
+    hideTimer = setTimeout(() => { toastVisible.value = false; }, duration);
+  }
+}
+
+export function hideToast(): void {
+  clearTimeout(hideTimer);
+  toastVisible.value = false;
+}

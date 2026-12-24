@@ -1,0 +1,59 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view :class="beforeClass"></view>
+    <text v-if="showContent" class="t-divider__content">{{ content }}</text>
+    <view :class="afterClass"></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Divider — 按 packages/uniapp-components/divider/{divider.less,_example/base,_example/theme} 重写。
+ * 官方用 ::before/::after + :not(:empty) + 后代选择器，App CSS 子集不支持；
+ * 这里改成真实的两个 line 视图 + computed 单一 class，视觉等价。
+ */
+import { computed } from 'vue';
+
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  align: { type: String, default: 'center' },
+  layout: { type: String, default: 'horizontal' },
+  customClass: { type: String, default: '' },
+  dashed: { type: Boolean, default: false },
+});
+
+const vertical = computed<boolean>(() => props.layout === 'vertical');
+const showContent = computed<boolean>(() => !vertical.value && props.content.length > 0);
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-divider'];
+  list.push(vertical.value ? 't-divider--vertical' : 't-divider--horizontal');
+  list.push('t-divider--' + props.align);
+  if (props.dashed) list.push('t-divider--dashed');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+function lineClass(short: boolean): string {
+  const list: string[] = ['t-divider__line'];
+  if (vertical.value) list.push('t-divider__line--vertical');
+  if (props.dashed) list.push(vertical.value ? 't-divider__line--vertical-dashed' : 't-divider__line--dashed');
+  if (!vertical.value && short) list.push('t-divider__line--short');
+  return list.join(' ');
+}
+const beforeClass = computed<string>(() => lineClass(!vertical.value && props.align === 'left'));
+const afterClass = computed<string>(() => lineClass(!vertical.value && props.align === 'right'));
+</script>
+
+<style>
+.t-divider { flex-direction: row; align-items: center; justify-content: center; }
+.t-divider--horizontal { margin-top: 20rpx; margin-bottom: 20rpx; }
+.t-divider--vertical { flex-direction: column; height: 28rpx; width: 2rpx; margin-left: 16rpx; margin-right: 16rpx; }
+.t-divider--left { justify-content: flex-start; }
+.t-divider--right { justify-content: flex-end; }
+.t-divider__line { flex: 1; height: 2rpx; background-color: #e8e8e8; }
+.t-divider__line--short { max-width: 60rpx; }
+.t-divider__line--dashed { height: 0; background-color: rgba(0, 0, 0, 0); border-top-width: 2rpx; border-top-style: dashed; border-top-color: #e8e8e8; }
+.t-divider__content { font-size: 24rpx; color: #00000066; margin-left: 24rpx; margin-right: 24rpx; }
+.t-divider__line--vertical { flex: 1; width: 2rpx; height: 0; background-color: #e8e8e8; }
+.t-divider__line--vertical-dashed { background-color: rgba(0, 0, 0, 0); border-left-width: 2rpx; border-left-style: dashed; border-left-color: #e8e8e8; }
+</style>

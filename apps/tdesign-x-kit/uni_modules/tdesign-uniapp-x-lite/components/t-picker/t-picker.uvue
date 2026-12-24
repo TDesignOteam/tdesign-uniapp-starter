@@ -1,0 +1,120 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-popup v-if="usePopup" :visible="visible" placement="bottom" :show-overlay="true" @visible-change="onVisible" :z-index="popupZ">
+      <view class="t-picker__header" v-if="header">
+        <text class="t-picker__cancel" @click="onCancel">{{ cancelText }}</text>
+        <text class="t-picker__title">{{ title }}</text>
+        <text class="t-picker__confirm" @click="onConfirm">{{ confirmText }}</text>
+      </view>
+      <text v-if="labelKey.length > 0" class="t-picker__col-label">{{ labelKey }}</text>
+      <view class="t-picker__body" :style="bodyStyle">
+        <view v-for="(col, ci) in columns" :key="ci" class="t-picker__column">
+          <view v-for="(opt, oi) in col" :key="oi" :class="optionClass(ci, oi)" :style="optionStyle" @click="onSelect(ci, oi)">
+            <text :class="optionTextClass(ci, oi)">{{ opt }}</text>
+          </view>
+        </view>
+      </view>
+    </t-popup>
+    <view v-else-if="visible" class="t-picker__inline">
+
+      <view class="t-picker__header" v-if="header">
+        <text class="t-picker__cancel" @click="onCancel">{{ cancelText }}</text>
+        <text class="t-picker__title">{{ title }}</text>
+        <text class="t-picker__confirm" @click="onConfirm">{{ confirmText }}</text>
+      </view>
+      <text v-if="labelKey.length > 0" class="t-picker__col-label">{{ labelKey }}</text>
+      <view class="t-picker__body" :style="bodyStyle">
+        <view v-for="(col, ci) in columns" :key="ci" class="t-picker__column">
+          <view v-for="(opt, oi) in col" :key="oi" :class="optionClass(ci, oi)" :style="optionStyle" @click="onSelect(ci, oi)">
+            <text :class="optionTextClass(ci, oi)">{{ opt }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Picker — 复用 t-popup(bottom) + 父子联动列选择；多列用分号分隔、列内逗号分隔。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  defaultValue: { type: String, default: '' },
+  visibleItemCount: { type: Number, default: 5 },
+  customStyle: { type: String, default: '' },
+  options: { type: String, default: '' },
+  value: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  title: { type: String, default: '' },
+  header: { type: Boolean, default: true },
+  cancelBtn: { type: String, default: '取消' },
+  confirmBtn: { type: String, default: '确定' },
+  autoClose: { type: Boolean, default: true },
+  usePopup: { type: Boolean, default: true },
+  itemHeight: { type: Number, default: 40 },
+  keys: { type: Object, default: (): UTSJSONObject => ({}) },
+  popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const popupZ = computed<number>(() => {
+  const z = props.popupProps.getNumber('zIndex');
+  return z == null ? 11500 : z;
+});
+const emit = defineEmits(['change', 'confirm', 'cancel', 'pick', 'update:value', 'update:visible', 'close']);
+const selected = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+const labelKey = computed<string>(() => {
+  const k = props.keys.getString('label');
+  return k == null ? '' : k;
+});
+const bodyStyle = computed<string>(() => 'height: ' + (props.visibleItemCount * props.itemHeight).toString() + 'px');
+const optionStyle = computed<string>(() => 'height: ' + props.itemHeight.toString() + 'px');
+watch(() => props.value, (v: string) => { selected.value = v; });
+const columns = computed<Array<Array<string>>>(() => {
+  const l: Array<Array<string>> = [];
+  const groups: string[] = props.options.split(';');
+  for (let i = 0; i < groups.length; i++) l.push(groups[i].split(','));
+  return l;
+});
+const selection = computed<Array<number>>(() => {
+  const l: number[] = [];
+  const parts: string[] = selected.value.length > 0 ? selected.value.split(',') : [];
+  for (let i = 0; i < columns.value.length; i++) l.push(i < parts.length ? parseInt(parts[i]) : 0);
+  return l;
+});
+const cancelText = computed<string>(() => props.cancelBtn.length > 0 ? props.cancelBtn : '取消');
+const confirmText = computed<string>(() => props.confirmBtn.length > 0 ? props.confirmBtn : '确定');
+const rootClass = computed<string>(() => 't-picker' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function optionClass(ci: number, oi: number): string { return 't-picker__option' + (oi === selection.value[ci] ? ' t-picker__option--active' : ''); }
+function optionTextClass(ci: number, oi: number): string { return 't-picker__option-text' + (oi === selection.value[ci] ? ' t-picker__option-text--active' : ''); }
+function onSelect(ci: number, oi: number): void {
+  const parts: string[] = selected.value.length > 0 ? selected.value.split(',') : [];
+  while (parts.length <= ci) parts.push('0');
+  parts[ci] = oi.toString();
+  selected.value = parts.join(',');
+  emit('pick', selected.value);
+  emit('change', selected.value);
+}
+function onConfirm(): void {
+  emit('confirm', selected.value);
+  emit('update:value', selected.value);
+  if (props.autoClose) emit('update:visible', false);
+  emit('close');
+}
+function onCancel(): void { emit('cancel'); emit('close'); if (props.autoClose) emit('update:visible', false); }
+function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('cancel'); }
+</script>
+
+<style>
+.t-picker { flex-direction: column; height: 1px; }
+.t-picker__inline { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; }
+.t-picker__header { flex-direction: row; align-items: center; justify-content: space-between; height: 96rpx; padding-left: 32rpx; padding-right: 32rpx; }
+.t-picker__title { font-size: 32rpx; font-weight: 600; color: rgba(0, 0, 0, 0.9); }
+.t-picker__cancel { font-size: 28rpx; color: rgba(0, 0, 0, 0.6); }
+.t-picker__confirm { font-size: 28rpx; color: #0052d9; }
+.t-picker__body { flex-direction: row; height: 400rpx; }
+.t-picker__column { flex: 1; flex-direction: column; align-items: center; }
+.t-picker__col-label { font-size: 22rpx; color: #00000066; padding-left: 32rpx; }
+.t-picker__option { align-items: center; justify-content: center; height: 80rpx; }
+.t-picker__option-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-picker__option-text--active { color: #0052d9; font-weight: 600; }
+</style>

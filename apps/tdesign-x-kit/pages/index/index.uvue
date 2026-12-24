@@ -1,0 +1,467 @@
+<template>
+  <scroll-view class="entry">
+    <text class="entry__title">TDesign uni-app x Lite</text>
+    <text class="entry__desc">88 个组件 · 每组件独立 demo 页</text>
+    <view class="entry__row" @click="go('pages/demo/icon/icon')">
+      <text class="entry__name">Icon 图标</text>
+      <text class="entry__tag">t-icon</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/segmented/segmented')">
+      <text class="entry__name">Segmented 分段控制器</text>
+      <text class="entry__tag">t-segmented</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/transition/transition')">
+      <text class="entry__name">Transition 过渡</text>
+      <text class="entry__tag">t-transition</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/popup/popup')">
+      <text class="entry__name">Popup 弹出层</text>
+      <text class="entry__tag">t-popup</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/toast/toast')">
+      <text class="entry__name">Toast 轻提示</text>
+      <text class="entry__tag">t-toast</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/stepper/stepper')">
+      <text class="entry__name">Stepper 步进器</text>
+      <text class="entry__tag">t-stepper</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/back-top/back-top')">
+      <text class="entry__name">BackTop 返回顶部</text>
+      <text class="entry__tag">t-back-top</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/fab/fab')">
+      <text class="entry__name">Fab 悬浮按钮</text>
+      <text class="entry__tag">t-fab</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/action-sheet/action-sheet')">
+      <text class="entry__name">ActionSheet 动作面板</text>
+      <text class="entry__tag">t-action-sheet</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/rate/rate')">
+      <text class="entry__name">Rate 评分</text>
+      <text class="entry__tag">t-rate</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/checkbox/checkbox')">
+      <text class="entry__name">Checkbox 多选框</text>
+      <text class="entry__tag">t-checkbox</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/checkbox-group/checkbox-group')">
+      <text class="entry__name">CheckboxGroup 多选框组</text>
+      <text class="entry__tag">t-checkbox-group</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/radio/radio')">
+      <text class="entry__name">Radio 单选框</text>
+      <text class="entry__tag">t-radio</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/radio-group/radio-group')">
+      <text class="entry__name">RadioGroup 单选框组</text>
+      <text class="entry__tag">t-radio-group</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/steps/steps')">
+      <text class="entry__name">Steps 步骤条</text>
+      <text class="entry__tag">t-steps</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/step-item/step-item')">
+      <text class="entry__name">StepItem 步骤项</text>
+      <text class="entry__tag">t-step-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/grid/grid')">
+      <text class="entry__name">Grid 宫格</text>
+      <text class="entry__tag">t-grid</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/grid-item/grid-item')">
+      <text class="entry__name">GridItem 宫格项</text>
+      <text class="entry__tag">t-grid-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/drawer/drawer')">
+      <text class="entry__name">Drawer 抽屉</text>
+      <text class="entry__tag">t-drawer</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/popover/popover')">
+      <text class="entry__name">Popover 气泡</text>
+      <text class="entry__tag">t-popover</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/skeleton/skeleton')">
+      <text class="entry__name">Skeleton 骨架屏</text>
+      <text class="entry__tag">t-skeleton</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/count-down/count-down')">
+      <text class="entry__name">CountDown 倒计时</text>
+      <text class="entry__tag">t-count-down</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/notice-bar/notice-bar')">
+      <text class="entry__name">NoticeBar 公告栏</text>
+      <text class="entry__tag">t-notice-bar</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/avatar/avatar')">
+      <text class="entry__name">Avatar 头像</text>
+      <text class="entry__tag">t-avatar</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/swipe-cell/swipe-cell')">
+      <text class="entry__name">SwipeCell 滑动单元格</text>
+      <text class="entry__tag">t-swipe-cell</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/slider/slider')">
+      <text class="entry__name">Slider 滑块</text>
+      <text class="entry__tag">t-slider</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/pull-down-refresh/pull-down-refresh')">
+      <text class="entry__name">PullDownRefresh 下拉刷新</text>
+      <text class="entry__tag">t-pull-down-refresh</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/swiper/swiper')">
+      <text class="entry__name">Swiper 轮播</text>
+      <text class="entry__tag">t-swiper</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/draggable/draggable')">
+      <text class="entry__name">Draggable 拖拽</text>
+      <text class="entry__tag">t-draggable</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/search/search')">
+      <text class="entry__name">Search 搜索框</text>
+      <text class="entry__tag">t-search</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/input/input')">
+      <text class="entry__name">Input 输入框</text>
+      <text class="entry__tag">t-input</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/textarea/textarea')">
+      <text class="entry__name">Textarea 多行输入框</text>
+      <text class="entry__tag">t-textarea</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/tabs/tabs')">
+      <text class="entry__name">Tabs 选项卡</text>
+      <text class="entry__tag">t-tabs</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/tab-panel/tab-panel')">
+      <text class="entry__name">TabPanel 选项卡面板</text>
+      <text class="entry__tag">t-tab-panel</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/dropdown-menu/dropdown-menu')">
+      <text class="entry__name">DropdownMenu 下拉菜单</text>
+      <text class="entry__tag">t-dropdown-menu</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/dropdown-item/dropdown-item')">
+      <text class="entry__name">DropdownItem 下拉项</text>
+      <text class="entry__tag">t-dropdown-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/side-bar/side-bar')">
+      <text class="entry__name">SideBar 侧边栏</text>
+      <text class="entry__tag">t-side-bar</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/side-bar-item/side-bar-item')">
+      <text class="entry__name">SideBarItem 侧边栏项</text>
+      <text class="entry__tag">t-side-bar-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/calendar/calendar')">
+      <text class="entry__name">Calendar 日历</text>
+      <text class="entry__tag">t-calendar</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/image/image')">
+      <text class="entry__name">Image 图片</text>
+      <text class="entry__tag">t-image</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/message/message')">
+      <text class="entry__name">Message 消息通知</text>
+      <text class="entry__tag">t-message</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/comment/comment')">
+      <text class="entry__name">Comment 评论</text>
+      <text class="entry__tag">t-comment</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/form/form')">
+      <text class="entry__name">Form 表单</text>
+      <text class="entry__tag">t-form</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/form-item/form-item')">
+      <text class="entry__name">FormItem 表单项</text>
+      <text class="entry__tag">t-form-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/picker/picker')">
+      <text class="entry__name">Picker 选择器</text>
+      <text class="entry__tag">t-picker</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/picker-item/picker-item')">
+      <text class="entry__name">PickerItem 选择器列</text>
+      <text class="entry__tag">t-picker-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/date-time-picker/date-time-picker')">
+      <text class="entry__name">DateTimePicker 时间选择器</text>
+      <text class="entry__tag">t-date-time-picker</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/qrcode/qrcode')">
+      <text class="entry__name">QRCode 二维码</text>
+      <text class="entry__tag">t-qrcode</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/watermark/watermark')">
+      <text class="entry__name">Watermark 水印</text>
+      <text class="entry__tag">t-watermark</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/indexes/indexes')">
+      <text class="entry__name">Indexes 索引</text>
+      <text class="entry__tag">t-indexes</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/cascader/cascader')">
+      <text class="entry__name">Cascader 级联选择器</text>
+      <text class="entry__tag">t-cascader</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/tree-select/tree-select')">
+      <text class="entry__name">TreeSelect 树形选择</text>
+      <text class="entry__tag">t-tree-select</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/color-picker/color-picker')">
+      <text class="entry__name">ColorPicker 颜色选择器</text>
+      <text class="entry__tag">t-color-picker</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/image-viewer/image-viewer')">
+      <text class="entry__name">ImageViewer 图片预览</text>
+      <text class="entry__tag">t-image-viewer</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/indexes-anchor/indexes-anchor')">
+      <text class="entry__name">IndexesAnchor 索引锚点</text>
+      <text class="entry__tag">t-indexes-anchor</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row entry__row--all" @click="go('pages/showcase/showcase')">
+      <text class="entry__name">组件总览 / 回归基线</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/button/button')">
+      <text class="entry__name">Button 按钮</text>
+      <text class="entry__tag">t-button</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/tag/tag')">
+      <text class="entry__name">Tag 标签</text>
+      <text class="entry__tag">t-tag</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/badge/badge')">
+      <text class="entry__name">Badge 徽标</text>
+      <text class="entry__tag">t-badge</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/divider/divider')">
+      <text class="entry__name">Divider 分割线</text>
+      <text class="entry__tag">t-divider</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/cell/cell')">
+      <text class="entry__name">Cell 单元格</text>
+      <text class="entry__tag">t-cell</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/switch/switch')">
+      <text class="entry__name">Switch 开关</text>
+      <text class="entry__tag">t-switch</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/title/title')">
+      <text class="entry__name">Title 标题</text>
+      <text class="entry__tag">t-title</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/text/text')">
+      <text class="entry__name">Text 文本</text>
+      <text class="entry__tag">t-text</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/progress/progress')">
+      <text class="entry__name">Progress 进度条</text>
+      <text class="entry__tag">t-progress</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/link/link')">
+      <text class="entry__name">Link 链接</text>
+      <text class="entry__tag">t-link</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/loading/loading')">
+      <text class="entry__name">Loading 加载</text>
+      <text class="entry__tag">t-loading</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/check-tag/check-tag')">
+      <text class="entry__name">CheckTag 可选标签</text>
+      <text class="entry__tag">t-check-tag</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/overlay/overlay')">
+      <text class="entry__name">Overlay 遮罩层</text>
+      <text class="entry__tag">t-overlay</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/row/row')">
+      <text class="entry__name">Row 行布局</text>
+      <text class="entry__tag">t-row</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/col/col')">
+      <text class="entry__name">Col 列布局</text>
+      <text class="entry__tag">t-col</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/cell-group/cell-group')">
+      <text class="entry__name">CellGroup 分组</text>
+      <text class="entry__tag">t-cell-group</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/empty/empty')">
+      <text class="entry__name">Empty 空状态</text>
+      <text class="entry__tag">t-empty</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/footer/footer')">
+      <text class="entry__name">Footer 页脚</text>
+      <text class="entry__tag">t-footer</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/result/result')">
+      <text class="entry__name">Result 结果页</text>
+      <text class="entry__tag">t-result</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/paragraph/paragraph')">
+      <text class="entry__name">Paragraph 排版</text>
+      <text class="entry__tag">t-paragraph</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/config-provider/config-provider')">
+      <text class="entry__name">ConfigProvider 全局配置</text>
+      <text class="entry__tag">t-config-provider</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/sticky/sticky')">
+      <text class="entry__name">Sticky 吸顶容器</text>
+      <text class="entry__tag">t-sticky</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/collapse/collapse')">
+      <text class="entry__name">Collapse 折叠面板</text>
+      <text class="entry__tag">t-collapse</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/tab-bar/tab-bar')">
+      <text class="entry__name">TabBar 标签栏</text>
+      <text class="entry__tag">t-tab-bar</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/navbar/navbar')">
+      <text class="entry__name">NavBar 导航栏</text>
+      <text class="entry__tag">t-navbar</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/table/table')">
+      <text class="entry__name">Table 表格</text>
+      <text class="entry__tag">t-table</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/dialog/dialog')">
+      <text class="entry__name">Dialog 对话框</text>
+      <text class="entry__tag">t-dialog</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/guide/guide')">
+      <text class="entry__name">Guide 引导</text>
+      <text class="entry__tag">t-guide</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/upload/upload')">
+      <text class="entry__name">Upload 上传</text>
+      <text class="entry__tag">t-upload</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/avatar-group/avatar-group')">
+      <text class="entry__name">AvatarGroup 头像组</text>
+      <text class="entry__tag">t-avatar-group</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/collapse-panel/collapse-panel')">
+      <text class="entry__name">CollapsePanel 折叠面板项</text>
+      <text class="entry__tag">t-collapse-panel</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/swiper-nav/swiper-nav')">
+      <text class="entry__name">SwiperNav 轮播导航</text>
+      <text class="entry__tag">t-swiper-nav</text>
+      <text class="entry__arrow">›</text>
+    </view>
+    <view class="entry__row" @click="go('pages/demo/tab-bar-item/tab-bar-item')">
+      <text class="entry__name">TabBarItem 标签栏项</text>
+      <text class="entry__tag">t-tab-bar-item</text>
+      <text class="entry__arrow">›</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+function go(url: string): void {
+  uni.navigateTo({ url: '/' + url });
+}
+</script>
+
+<style>
+.entry { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 24rpx; padding-right: 24rpx; }
+.entry__title { font-size: 40rpx; font-weight: 600; color: #000000e6; margin-top: 32rpx; }
+.entry__desc { font-size: 24rpx; color: #00000066; margin-top: 8rpx; margin-bottom: 24rpx; }
+.entry__row { flex-direction: row; align-items: center; background-color: #ffffff; border-radius: 12rpx; padding-top: 24rpx; padding-bottom: 24rpx; padding-left: 24rpx; padding-right: 24rpx; margin-bottom: 12rpx; }
+.entry__row--all { background-color: #f2f3ff; }
+.entry__name { flex: 1; font-size: 28rpx; color: #000000e6; }
+.entry__tag { font-size: 22rpx; color: #0052d9; margin-right: 16rpx; }
+.entry__arrow { font-size: 32rpx; color: #00000066; }
+</style>

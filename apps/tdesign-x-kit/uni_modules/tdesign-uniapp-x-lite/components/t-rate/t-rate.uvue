@@ -1,0 +1,115 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view class="t-rate__wrapper">
+      <view v-for="(n, i) in starList" :key="i" :class="iconClass(i)" :style="iconStyle" @click="select(i)">
+        <t-icon :prefix="iconPrefix" :name="iconName(i)" :size="size" :color="iconColor(i)" @click="select(i)"></t-icon>
+        <view v-if="isHalf(i)" class="t-rate__half" :style="halfStyle">
+          <t-icon :name="filledName()" :size="size" :color="props.color" @click="select(i)"></t-icon>
+        </view>
+      </view>
+    </view>
+    <text v-if="showText" :class="textClass">{{ textValue }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Rate — 按 rate.vue / rate.less 重写基础评分形态。
+ * allowHalf 用「裁剪容器 + 双层图标」实现，绕开官方 background-clip:text 的 App CSS 子集限制；
+ * count/value/size/color/gap/showText/texts/disabled/change 与官方一致。
+ */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  defaultValue: { type: Number, default: 0 },
+  icon: { type: String, default: '' },
+  iconPrefix: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  value: { type: Number, default: 0 },
+  count: { type: Number, default: 5 },
+  size: { type: String, default: '24px' },
+  color: { type: String, default: '#ED7B2F' },
+  gap: { type: Number, default: 8 },
+  disabled: { type: Boolean, default: false },
+  allowHalf: { type: Boolean, default: false },
+  showText: { type: Boolean, default: false },
+  texts: { type: Array, default: (): string[] => [] },
+  placement: { type: String, default: 'top' },
+  variant: { type: String, default: 'outline' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change']);
+const current = ref<number>(props.value > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: number) => { current.value = v; });
+const starList = computed<Array<number>>(() => {
+  const l: number[] = [];
+  for (let i = 0; i < props.count; i++) l.push(i);
+  return l;
+});
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-rate'];
+  if (props.disabled) l.push('t-rate--disabled');
+  if (props.variant === 'filled') l.push('t-rate--filled');
+  if (props.placement === 'bottom') l.push('t-rate--bottom');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const iconStyle = computed<string>(() => 'margin-right: ' + props.gap.toString() + 'px');
+const halfStyle = computed<string>(() => {
+  const n: number = parseInt(props.size) / 2;
+  return 'width: ' + n.toString() + 'px';
+});
+const textClass = computed<string>(() => 't-rate__text' + (current.value > 0 ? ' t-rate__text--active' : ''));
+const textValue = computed<string>(() => {
+  if (current.value <= 0) return '';
+  const i: number = Math.floor(current.value) - 1;
+  if (props.texts.length > 0) {
+    if (i < props.texts.length) return props.texts[i] as string;
+    return '';
+  }
+  const def: string[] = ['极差', '失望', '一般', '满意', '惊喜'];
+  if (i < def.length) return def[i];
+  return '';
+});
+function iconName(i: number): string {
+  const full: boolean = i < Math.floor(current.value);
+  if (props.icon.length > 0) {
+    const pair: string[] = props.icon.split(',');
+    if (full) return pair.length > 0 ? pair[0] : 'star-filled';
+    return pair.length > 1 ? pair[1] : 'star';
+  }
+  return full ? 'star-filled' : 'star';
+}
+function filledName(): string {
+  if (props.icon.length > 0) return props.icon.split(',')[0];
+  return 'star-filled';
+}
+function iconColor(i: number): string { return i < Math.floor(current.value) ? props.color : '#dddddd'; }
+function iconClass(i: number): string {
+  return 't-rate__icon t-rate__icon--' + (i < Math.floor(current.value) ? 'selected' : 'unselected') + (i === Math.floor(current.value) - 1 ? ' t-rate__icon--current' : '') + (props.variant === 'filled' ? ' t-rate__icon--filled' : '');
+}
+function isHalf(i: number): boolean {
+  return props.allowHalf && i === Math.floor(current.value) && current.value != Math.floor(current.value);
+}
+function select(i: number): void {
+  if (props.disabled) return;
+  current.value = props.allowHalf ? (current.value === i + 0.5 ? i + 1 : i + 0.5) : i + 1;
+  emit('change', current.value);
+}
+</script>
+
+<style>
+.t-rate__icon--filled { opacity: 1; }
+.t-rate--bottom { flex-direction: column-reverse; }
+.t-rate { position: relative; flex-direction: row; align-items: center; justify-content: flex-start; }
+.t-rate__wrapper { flex-direction: row; align-items: center; }
+.t-rate__icon { position: relative; align-items: center; justify-content: center; }
+.t-rate__half { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; }
+.t-rate__icon--selected { color: #ed7b2f; }
+.t-rate__icon--unselected { color: #dddddd; }
+.t-rate__text { font-size: 28rpx; color: rgba(0, 0, 0, 0.26); margin-left: 32rpx; }
+.t-rate__text--active { color: rgba(0, 0, 0, 0.9); font-weight: 600; }
+/* #ifdef WEB */
+.t-rate__icon--current { transform: scale(1.33); }
+.t-rate__icon { transition: transform 0.3s ease; }
+/* #endif */
+</style>

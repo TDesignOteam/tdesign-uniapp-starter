@@ -1,0 +1,94 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="toggle">
+    <t-icon :class="iconClass" :name="iconName" size="48rpx" :color="iconColor" @click="toggle"></t-icon>
+    <view class="t-checkbox__content" @click.stop="onContentTap">
+      <text v-if="label.length > 0" :class="titleClass" :style="labelStyle">{{ label }}</text>
+      <text v-if="content.length > 0" :class="contentClass" :style="contentRowStyle">{{ content }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Checkbox 单体 — 按 checkbox.less 令牌与图标体系重写。
+ * 官方由 CheckboxGroup 通过 relations 注入 disabled/placement/borderless；UTS 严格类型下
+ * 改为"父组件把状态作为 props 派发、子组件只做形态 + emit('change')"的联动范式。
+ */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  icon: { type: String, default: '' },
+  relationKey: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultChecked: { type: Boolean, default: false },
+  checkAll: { type: Boolean, default: false },
+  contentDisabled: { type: Boolean, default: false },
+  maxContentRow: { type: Number, default: 5 },
+  maxLabelRow: { type: Number, default: 3 },
+  name: { type: String, default: '' },
+  readonly: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  checked: { type: Boolean, default: false },
+  label: { type: String, default: '' },
+  content: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  indeterminate: { type: Boolean, default: false },
+  placement: { type: String, default: 'left' },
+  block: { type: Boolean, default: true },
+  borderless: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change']);
+const inner = ref<boolean>(props.checked || props.defaultChecked);
+watch(() => props.checked, (v: boolean) => { inner.value = v; });
+const isChecked = computed<boolean>(() => inner.value);
+const iconName = computed<string>(() => {
+  if (props.icon.length > 0) {
+    const pair: string[] = props.icon.split(',');
+    if (isChecked.value) return pair.length > 0 ? pair[0] : 'check-circle-filled';
+    return pair.length > 1 ? pair[1] : 'circle';
+  }
+  if (props.indeterminate) return 'minus-circle-filled';
+  return isChecked.value ? 'check-circle-filled' : 'circle';
+});
+const iconColor = computed<string>(() => {
+  if (props.disabled) return '#b5c7ff';
+  return isChecked.value || props.indeterminate ? '#0052d9' : '#dddddd';
+});
+const iconClass = computed<string>(() => 't-checkbox__icon t-checkbox__icon--' + (props.placement === 'right' ? 'right' : 'left'));
+const labelStyle = computed<string>(() => 'max-height: ' + (props.maxLabelRow * 24).toString() + 'px; overflow: hidden');
+const contentRowStyle = computed<string>(() => 'max-height: ' + (props.maxContentRow * 20).toString() + 'px; overflow: hidden');
+function onContentTap(): void { if (!props.contentDisabled) toggle(); }
+const titleClass = computed<string>(() => 't-checkbox__title' + (props.disabled ? ' t-checkbox__title--disabled' : ''));
+const contentClass = computed<string>(() => 't-checkbox__description' + (props.disabled ? ' t-checkbox__description--disabled' : ''));
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-checkbox'];
+  if (props.placement === 'right') l.push('t-checkbox--right');
+  if (props.block) l.push('t-checkbox--block');
+  if (props.disabled) l.push('t-checkbox--disabled');
+  if (props.readonly) l.push('t-checkbox--readonly');
+  if (isChecked.value) l.push('t-checkbox--checked');
+  if (!props.borderless) l.push('t-checkbox--bordered');
+  if (props.checkAll) l.push('t-checkbox--check-all');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function toggle(): void {
+  if (props.disabled || props.readonly) return;
+  inner.value = !inner.value;
+  emit('change', inner.value);
+}
+</script>
+
+<style>
+.t-checkbox { flex-direction: row; align-items: center; background-color: #ffffff; }
+.t-checkbox--block { padding-top: 32rpx; padding-bottom: 32rpx; }
+.t-checkbox--right { flex-direction: row-reverse; justify-content: space-between; }
+.t-checkbox--bordered { border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-checkbox__icon { width: 48rpx; height: 48rpx; }
+.t-checkbox__icon--left { margin-right: 20rpx; }
+.t-checkbox__icon--right { margin-left: 20rpx; }
+.t-checkbox__content { flex: 1; flex-direction: column; }
+.t-checkbox__title { font-size: 32rpx; line-height: 48rpx; color: rgba(0, 0, 0, 0.9); }
+.t-checkbox__description { font-size: 28rpx; color: rgba(0, 0, 0, 0.6); }
+.t-checkbox__title--disabled, .t-checkbox__description--disabled { color: rgba(0, 0, 0, 0.26); }
+</style>

@@ -1,0 +1,96 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view :class="wrapperClass" :style="wrapperStyle">
+      <view v-for="(item, i) in options" :key="i" :class="itemClass(i)" @click="onTap(i)">
+        <t-icon v-if="iconOf(i).length > 0" class="t-tabs__icon" :name="iconOf(i)" size="36rpx" @click="onTap(i)"></t-icon>
+        <text :class="itemTextClass(i)">{{ item }}</text>
+        <view v-if="showBottomLine && i === activeIndex" :class="trackClass"></view>
+      </view>
+    </view>
+    <view class="t-tabs__content"><slot></slot></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Tabs — 复用父子联动范式：父按 value 计算 activeIndex 并派发激活态，子项只做形态 + emit。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  options: { type: Array, default: (): string[] => [] },
+  values: { type: String, default: '' },
+  icons: { type: String, default: '' },
+  disabledIndexes: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  theme: { type: String, default: 'line' },
+  showBottomLine: { type: Boolean, default: true },
+  spaceEvenly: { type: Boolean, default: true },
+  swipeable: { type: Boolean, default: true },
+  split: { type: Boolean, default: true },
+  sticky: { type: Boolean, default: false },
+  bottomLineMode: { type: String, default: 'fixed' },
+  animation: { type: Object, default: (): UTSJSONObject => ({}) },
+  stickyProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const wrapperStyle = computed<string>(() => {
+  const d = props.animation.getNumber('duration');
+  let s: string = 'transition-duration: ' + (d == null ? 0.3 : d).toString() + 's;';
+  const top = props.stickyProps.getNumber('offsetTop');
+  if (top != null && top > 0) s += 'top: ' + top.toString() + 'px;';
+  return s;
+});
+const emit = defineEmits(['change', 'click', 'scroll', 'update:value']);
+const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { if (v.length > 0) inner.value = v; });
+const valueList = computed<Array<string>>(() => props.values.length > 0 ? props.values.split(',') : []);
+const iconList = computed<Array<string>>(() => props.icons.length > 0 ? props.icons.split(',') : []);
+const disabledList = computed<Array<string>>(() => props.disabledIndexes.length > 0 ? props.disabledIndexes.split(',') : []);
+const activeIndex = computed<number>(() => {
+  const k: number = valueList.value.indexOf(inner.value);
+  if (k >= 0) return k;
+  return 0;
+});
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-tabs', 't-tabs--' + props.theme];
+  if (props.swipeable) l.push('t-tabs--swipeable');
+  if (props.sticky) l.push('t-tabs--sticky');
+  if (props.split) l.push('t-tabs--split');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const trackClass = computed<string>(() => 't-tabs__track t-tabs__track--' + props.bottomLineMode);
+const wrapperClass = computed<string>(() => 't-tabs__wrapper' + (props.split ? ' t-tabs__wrapper--split' : '') + (props.theme === 'card' ? ' t-tabs__wrapper--card' : ''));
+function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : ''; }
+function isDisabled(i: number): boolean { return disabledList.value.indexOf(i.toString()) >= 0; }
+function itemClass(i: number): string {
+  return 't-tabs__item' + (props.spaceEvenly ? ' t-tabs__item--evenly' : '') + (i === activeIndex.value ? ' t-tabs__item--active' : '') + (isDisabled(i) ? ' t-tabs__item--disabled' : '') + (props.theme === 'tag' ? ' t-tabs__item--tag' : '');
+}
+function itemTextClass(i: number): string {
+  return 't-tabs__item-text' + (i === activeIndex.value ? ' t-tabs__item-text--active' : '') + (isDisabled(i) ? ' t-tabs__item-text--disabled' : '');
+}
+function onTap(i: number): void {
+  if (isDisabled(i)) return;
+  const v: string = i < valueList.value.length ? valueList.value[i] : i.toString();
+  inner.value = v;
+  emit('update:value', v);
+  emit('change', v);
+  emit('click', v);
+}
+</script>
+
+<style>
+.t-tabs { flex-direction: column; background-color: #ffffff; }
+.t-tabs__wrapper--split { border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-tabs__wrapper { flex-direction: row; align-items: center; height: 96rpx; }
+.t-tabs__item--evenly { flex: 1; }
+.t-tabs__wrapper--card { background-color: #f3f3f3; }
+.t-tabs__item { position: relative; align-items: center; justify-content: center; height: 96rpx; padding-left: 24rpx; padding-right: 24rpx; }
+.t-tabs__item--tag { height: 64rpx; background-color: #f3f3f3; border-radius: 32rpx; margin-left: 8rpx; margin-right: 8rpx; }
+.t-tabs__item-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-tabs__item-text--active { color: #0052d9; }
+.t-tabs__item-text--disabled { color: rgba(0, 0, 0, 0.26); }
+.t-tabs__track { position: absolute; bottom: 0; width: 32rpx; height: 6rpx; border-radius: 8rpx; background-color: #0052d9; }
+.t-tabs__content { flex-direction: column; padding: 24rpx; }
+.t-tabs__icon { margin-right: 8rpx; }
+</style>

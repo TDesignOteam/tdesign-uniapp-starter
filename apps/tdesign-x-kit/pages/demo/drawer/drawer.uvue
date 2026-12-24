@@ -1,0 +1,60 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">Drawer 抽屉</text>
+    <text class="page__desc">用于从屏幕边缘滑出的面板。</text>
+    <text class="page__notice">Drawer · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">Drawer 抽屉</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">右侧抽屉 / 左侧抽屉</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="右侧抽屉" @click="openRight"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="左侧抽屉" @click="openLeft"></t-button>
+      </view>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">带标题 / 列表项点击</text>
+      <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带标题抽屉" @click="openTitle"></t-button>
+      <text class="page__status">{{ status }}</text>
+    </view>
+    <t-drawer :visible="visible" :placement="placement" :title="title" :items="items" @update:visible="onVisible" @item-click="onItem" @overlay-click="onOverlayClick" :overlay-props="objCfg" :destroy-on-close="true"></t-drawer>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+const objCfg: UTSJSONObject = { zIndex: 12004 };
+import { ref } from 'vue';
+const items: string[] = ['选项一', '选项二', '选项三'];
+const visible = ref<boolean>(false);
+const placement = ref<string>('right');
+const title = ref<string>('');
+const status = ref<string>('ready');
+function open(v: string): void { visible.value = true; placement.value = v; title.value = ''; status.value = 'open: ' + v; }
+function openRight(): void { open('right'); }
+function openLeft(): void { open('left'); }
+function openTitle(): void { open('right'); title.value = '抽屉标题'; }
+function onVisible(v: boolean): void { visible.value = v; }
+function onItem(i: number): void { status.value = 'item: ' + i.toString(); }
+function onOverlayClick(): void { status.value = 'overlay-click'; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

@@ -1,0 +1,44 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-radio v-for="(item, i) in optionList" :key="i" :label="item" :checked="current === item"
+      :disabled="disabled" :placement="placement" :icon="icon" :borderless="borderless"
+      @change="onItem(item)"></t-radio>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign RadioGroup — 复用 checkbox-group 的联动范式，单选直接替换 value。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  icon: { type: String, default: '' },
+  relationKey: { type: String, default: '' },
+  keys: { type: Object, default: (): UTSJSONObject => ({}) },
+  defaultValue: { type: String, default: '' },
+  name: { type: String, default: '' },
+  readonly: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  options: { type: Array, default: (): string[] => [] },
+  value: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  allowUncheck: { type: Boolean, default: false },
+  borderless: { type: Boolean, default: false },
+  placement: { type: String, default: 'left' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value']);
+const current = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { if (v.length > 0) current.value = v; });
+const rootClass = computed<string>(() => 't-radio-group' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const optionList = computed<string[]>(() => props.options as string[]);
+function onItem(item: string): void {
+  if (props.disabled) return;
+  const v: string = (props.allowUncheck && current.value === item) ? '' : item;
+  current.value = v;
+  emit('update:value', v);
+  emit('change', v);
+}
+</script>
+
+<style>
+.t-radio-group { flex-direction: column; background-color: #ffffff; }
+</style>

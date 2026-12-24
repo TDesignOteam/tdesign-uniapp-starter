@@ -1,0 +1,65 @@
+<template>
+  <text :class="rootClass" :style="customStyle" @click="handleTap">{{ content }}</text>
+</template>
+
+<script setup lang="uts">
+import { computed } from 'vue';
+const props = defineProps({
+  copyable: { type: Boolean, default: false },
+  delete: { type: Boolean, default: false },
+  ellipsis: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  theme: { type: String, default: '' },
+  strong: { type: Boolean, default: false },
+  italic: { type: Boolean, default: false },
+  underline: { type: Boolean, default: false },
+  strike: { type: Boolean, default: false },
+  mark: { type: Boolean, default: false },
+  code: { type: Boolean, default: false },
+  keyboard: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-text'];
+  if (props.theme.length > 0) list.push('t-text--' + props.theme);
+  if (props.strong) list.push('t-text--strong');
+  if (props.italic) list.push('t-text--italic');
+  if (props.underline) list.push('t-text--underline');
+  if (props.strike) list.push('t-text--strike');
+  if (props.underline) list.push('t-text--underline');
+  if (props.mark) list.push('t-text--mark');
+  if (props.code) list.push('t-text--code');
+  if (props.keyboard) list.push('t-text--keyboard');
+  if (props.disabled) list.push('t-text--disabled');
+  if (props.ellipsis) list.push('t-text--ellipsis');
+  if (props.delete) list.push('t-text--delete');
+  if (props.copyable) list.push('t-text--copyable');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+function handleTap(): void { if (!props.disabled) emit('click'); }
+</script>
+
+<style>
+.t-text--ellipsis { overflow: hidden; text-overflow: ellipsis; }
+.t-text--delete { text-decoration-line: line-through; }
+.t-text--copyable { color: #0052d9; }
+
+.t-text { font-size: 28rpx; color: #000000e6; }
+.t-text--primary { color: #0052d9; }
+.t-text--secondary { color: #00000099; }
+.t-text--success { color: #2ba471; }
+.t-text--warning { color: #e37318; }
+.t-text--error { color: #d54941; }
+.t-text--strong { font-weight: bold; }
+.t-text--italic { font-style: italic; }
+.t-text--underline { text-decoration-line: underline; }
+.t-text--strike { text-decoration-line: line-through; }
+.t-text--mark { background-color: #fcdf47; }
+.t-text--code { font-family: monospace; background-color: #f3f3f3; }
+.t-text--keyboard { font-family: monospace; background-color: #f3f3f3; }
+.t-text--disabled { opacity: 0.4; }
+</style>

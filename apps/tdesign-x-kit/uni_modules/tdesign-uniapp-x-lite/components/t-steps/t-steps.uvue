@@ -1,0 +1,49 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-step-item v-for="(item, i) in options" :key="i" :title="item" :status="statusOf(i)"
+      :content="contentOf(i)" :layout="layout" :theme="theme" :index="i" :count="options.length" @change="onItem(i)"></t-step-item>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Steps — 复用联动范式：父组件按 current 计算每项 status 并派发，子项只做形态 + emit。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  defaultCurrent: { type: Number, default: 0 },
+  customStyle: { type: String, default: '' },
+  options: { type: Array, default: (): string[] => [] },
+  contents: { type: String, default: '' },
+  current: { type: Number, default: 0 },
+  currentStatus: { type: String, default: 'process' },
+  layout: { type: String, default: 'horizontal' },
+  theme: { type: String, default: 'default' },
+  sequence: { type: String, default: 'positive' },
+  readonly: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change']);
+const desc = computed<Array<string>>(() => props.contents.length === 0 ? [] : props.contents.split(','));
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-steps', 't-steps--' + props.layout];
+  if (props.theme === 'dot') l.push('t-steps--dot');
+  if (props.sequence === 'reverse') l.push('t-steps--reverse');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const idx = ref<number>(props.current > 0 ? props.current : props.defaultCurrent);
+watch(() => props.current, (v: number) => { if (v > 0) idx.value = v; });
+const activeIndex = computed<number>(() => idx.value);
+function statusOf(i: number): string {
+  if (i < activeIndex.value) return 'finish';
+  if (i === activeIndex.value) return props.currentStatus;
+  return 'default';
+}
+function contentOf(i: number): string { return i < desc.value.length ? desc.value[i] : ''; }
+function onItem(i: number): void { if (props.readonly) return; idx.value = i; emit('change', i); }
+</script>
+
+<style>
+.t-steps { flex-direction: row; align-items: flex-start; }
+.t-steps--vertical { flex-direction: column; }
+.t-steps--dot { align-items: flex-start; }
+</style>

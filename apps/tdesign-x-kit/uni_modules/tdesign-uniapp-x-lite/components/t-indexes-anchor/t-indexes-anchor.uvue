@@ -1,0 +1,22 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text class="t-indexes-anchor__label">{{ index }}</text>
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign IndexesAnchor — 索引锚点单体，配合 t-indexes 使用。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  index: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const rootClass = computed<string>(() => 't-indexes-anchor' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+</script>
+
+<style>
+.t-indexes-anchor { flex-direction: column; background-color: #f3f3f3; padding: 16rpx 32rpx; }
+.t-indexes-anchor__label { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+</style>

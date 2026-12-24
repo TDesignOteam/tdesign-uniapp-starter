@@ -1,0 +1,134 @@
+<template>
+  <view :class="rootClass" :style="rootStyle">
+    <view v-if="showHeader" class="t-table__header">
+      <text v-for="(col, i) in columnList" :key="i" :class="headerCellClass(i)">{{ col }}</text>
+    </view>
+    <view v-for="(row, r) in rowList" :key="rowKeyOf(r)" :class="rowClass(r)">
+      <text v-for="(cell, c) in row" :key="c" :class="cellClass(r, c)" :style="cellStyle(r, c)">{{ cellText(r, c) }}</text>
+    </view>
+    <text v-if="summaryText.length > 0" class="t-table__footer">{{ summaryText }}</text>
+    <text v-if="rowList.length === 0" class="t-table__empty">{{ emptyText }}</text>
+    <text v-if="loading" class="t-table__loading">{{ loadingText }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Table — 官方 columns/data 为对象数组 + 虚拟滚动；UTS 下用逗号/分号串承载并逐格渲染。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  columns: { type: String, default: '' },
+  data: { type: String, default: '' },
+  empty: { type: String, default: '暂无数据' },
+  bordered: { type: Boolean, default: false },
+  stripe: { type: Boolean, default: false },
+  showHeader: { type: Boolean, default: true },
+  loading: { type: Boolean, default: false },
+  verticalAlign: { type: String, default: 'middle' },
+  tableLayout: { type: String, default: 'fixed' },
+  tableContentWidth: { type: String, default: '' },
+  rowspanAndColspan: { type: String, default: '' },
+  cellEmptyContent: { type: String, default: '' },
+  rowKey: { type: String, default: 'id' },
+  fixedRows: { type: String, default: '' },
+  height: { type: String, default: '' },
+  maxHeight: { type: String, default: '' },
+  footerSummary: { type: String, default: '' },
+  loadingProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const columnList = computed<Array<string>>(() => props.columns.length === 0 ? [] : props.columns.split(','));
+const rowList = computed<Array<Array<string>>>(() => {
+  const out: Array<Array<string>> = [];
+  if (props.data.length === 0) return out;
+  const rows: string[] = props.data.split(';');
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].length === 0) continue;
+    out.push(rows[i].split(','));
+  }
+  return out;
+});
+const emptyText = computed<string>(() => props.empty.length > 0 ? props.empty : '暂无数据');
+const loadingText = computed<string>(() => {
+  const t = props.loadingProps.getString('text');
+  return t == null || t.length === 0 ? '加载中' : t;
+});
+function rowKeyOf(r: number): string { return props.rowKey + '-' + r.toString(); }
+function isFixedRow(r: number): boolean {
+  if (props.fixedRows.length === 0) return false;
+  const l: string[] = props.fixedRows.split(',');
+  const head: number = l.length > 0 ? parseInt(l[0]) : 0;
+  const tail: number = l.length > 1 ? parseInt(l[1]) : 0;
+  return r < head || r >= rowList.value.length - tail;
+}
+const summaryText = computed<string>(() => props.footerSummary);
+const mergeList = computed<Array<string>>(() => props.rowspanAndColspan.length === 0 ? [] : props.rowspanAndColspan.split(';'));
+function mergeNums(i: number): Array<number> {
+  const p: string[] = mergeList.value[i].split(',');
+  const out: number[] = [];
+  for (let k = 0; k < 4; k++) out.push(k < p.length ? parseInt(p[k]) : (k < 2 ? 0 : 1));
+  return out;
+}
+function spanStart(r: number, c: number): number {
+  for (let i = 0; i < mergeList.value.length; i++) {
+    const n = mergeNums(i);
+    if (n[0] === r && n[1] === c && n[3] > 1) return n[3];
+  }
+  return 0;
+}
+function isCovered(r: number, c: number): boolean {
+  for (let i = 0; i < mergeList.value.length; i++) {
+    const n = mergeNums(i);
+    if (r >= n[0] && r < n[0] + n[2] && c >= n[1] && c < n[1] + n[3] && !(r === n[0] && c === n[1])) return true;
+  }
+  return false;
+}
+function cellText(r: number, c: number): string {
+  if (isCovered(r, c)) return '';
+  const v: string = c < rowList.value[r].length ? rowList.value[r][c] : '';
+  return v.length === 0 && props.cellEmptyContent.length > 0 ? props.cellEmptyContent : v;
+}
+function cellStyle(r: number, c: number): string {
+  const cs = spanStart(r, c);
+  if (cs > 1) return 'flex: ' + cs.toString() + ';';
+  if (isCovered(r, c)) return 'flex: 0; width: 0; padding-left: 0; padding-right: 0;';
+  return '';
+}
+const rootStyle = computed<string>(() => {
+  let s: string = props.tableContentWidth.length > 0 ? 'width: ' + props.tableContentWidth + ';' : '';
+  if (props.height.length > 0) s += 'height: ' + props.height + ';';
+  if (props.maxHeight.length > 0) s += 'max-height: ' + props.maxHeight + ';';
+  return s + props.customStyle;
+});
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-table'];
+  if (props.bordered) l.push('t-table--bordered');
+  if (props.stripe) l.push('t-table--stripe');
+  if (props.tableLayout === 'auto') l.push('t-table--layout-auto');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function headerCellClass(i: number): string { return 't-table__th' + (props.bordered ? ' t-table__th--bordered' : ''); }
+function rowClass(r: number): string { return 't-table__row' + (isFixedRow(r) ? ' t-table__row--fixed' : '') + (props.stripe && r % 2 === 1 ? ' t-table__row--stripe' : '') + (props.bordered ? ' t-table__row--bordered' : ''); }
+function cellClass(r: number, c: number): string { return 't-table__td' + (props.tableLayout === 'auto' ? ' t-table__td--auto' : '') + (props.bordered ? ' t-table__td--bordered' : '') + (props.verticalAlign === 'top' ? ' t-table__td--top' : '') + (props.verticalAlign === 'bottom' ? ' t-table__td--bottom' : '') + (spanStart(r, c) > 1 ? ' t-table__td--merged' : ''); }
+</script>
+
+<style>
+.t-table { flex-direction: column; background-color: #ffffff; }
+.t-table--bordered { border-top-width: 1rpx; border-top-style: solid; border-top-color: #e7e7e7; border-left-width: 1rpx; border-left-style: solid; border-left-color: #e7e7e7; }
+.t-table__header { flex-direction: row; background-color: #ffffff; }
+.t-table__row { flex-direction: row; }
+.t-table__row--stripe { background-color: #f3f3f3; }
+.t-table__row--fixed { background-color: #f2f3ff; }
+.t-table__td--auto { flex: 0; width: auto; }
+.t-table__row--bordered { border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-table__th { flex: 1; font-size: 28rpx; color: #00000066; padding: 16rpx 24rpx; }
+.t-table__td { flex: 1; font-size: 28rpx; color: #000000e6; padding: 16rpx 24rpx; }
+.t-table__td--top { align-items: flex-start; }
+.t-table__td--bottom { align-items: flex-end; }
+.t-table__th--bordered, .t-table__td--bordered { border-right-width: 1rpx; border-right-style: solid; border-right-color: #e7e7e7; }
+.t-table__td--merged { font-weight: 600; }
+.t-table__footer { font-size: 28rpx; color: #000000e6; padding: 16rpx 24rpx; background-color: #f3f3f3; }
+.t-table__empty { font-size: 28rpx; color: #00000066; padding: 32rpx; }
+.t-table__loading { font-size: 28rpx; color: #0052d9; padding: 16rpx; }
+</style>

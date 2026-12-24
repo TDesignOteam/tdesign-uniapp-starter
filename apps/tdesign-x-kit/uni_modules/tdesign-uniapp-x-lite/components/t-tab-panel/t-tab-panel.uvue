@@ -1,0 +1,34 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-icon v-if="icon.length > 0" class="t-tab-panel__icon" :name="icon" size="36rpx"></t-icon>
+    <text :class="labelClass">{{ label }}</text>
+    <text v-if="panel.length > 0" class="t-tab-panel__content">{{ panel }}</text>
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign TabPanel — 单个选项卡面板形态，配合 t-tabs 的父子范式使用。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  label: { type: String, default: '' },
+  value: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  panel: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  lazy: { type: Boolean, default: false },
+  badgeProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const labelClass = computed<string>(() => 't-tab-panel__label' + (props.disabled ? ' t-tab-panel__label--disabled' : ''));
+const rootClass = computed<string>(() => 't-tab-panel' + (props.disabled ? ' t-tab-panel--disabled' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+</script>
+
+<style>
+.t-tab-panel { flex-direction: column; padding: 24rpx; }
+.t-tab-panel__label { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-tab-panel__label--disabled { color: rgba(0, 0, 0, 0.26); }
+.t-tab-panel__content { font-size: 24rpx; color: rgba(0, 0, 0, 0.6); margin-top: 8rpx; }
+.t-tab-panel__icon { margin-bottom: 8rpx; }
+</style>

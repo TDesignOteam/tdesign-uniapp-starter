@@ -1,0 +1,74 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">Textarea 多行输入框</text>
+    <text class="page__desc">用于多行文本输入。</text>
+    <text class="page__notice">Textarea · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">Textarea 多行输入框</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础多行输入 / 带标签与计数器</text>
+      <t-textarea custom-style="margin-right: 16px" @change="onChange"></t-textarea>
+      <t-textarea custom-style="margin-right: 16px" label="描述" :indicator="true" :maxlength="100" @change="onChange"></t-textarea>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">边框 / 禁用</text>
+      <t-textarea custom-style="margin-right: 16px" :bordered="true" placeholder="带边框"></t-textarea>
+      <t-textarea custom-style="margin-right: 16px" :disabled="true" placeholder="禁用态"></t-textarea>
+      <text class="page__sub">基础多行文本框</text>
+      <view class="page__row">
+        <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" label="标题"></t-textarea>
+      </view>
+      <text class="page__sub">带标题多行文本框</text>
+      <view class="page__row">
+        <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" :autosize="true"></t-textarea>
+      </view>
+      <text class="page__sub">自动增高多行文本框</text>
+      <view class="page__row">
+        <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" :maxcharacter="50" :indicator="true"></t-textarea>
+      </view>
+      <text class="page__sub">设置字符数限制</text>
+      <view class="page__row">
+        <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" :readonly="true"></t-textarea>
+      </view>
+      <text class="page__sub">禁用状态</text>
+      <view class="page__row">
+        <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" placeholder="请输入描述" :allow-input-over-max="true" :maxcharacter="6"></t-textarea>
+      </view>
+      <text class="page__group">03 组件样式</text>
+      <text class="page__sub">卡片样式</text>
+      <view class="page__row">
+        <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" confirm-type="done"></t-textarea>
+      </view>
+      <text class="page__group">04 特殊样式</text>
+      <text class="page__sub">标签外置输入框（原生输入框能力受限）</text>
+      <text class="page__status">{{ status }}</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+const status = ref<string>('ready');
+function onChange(v: string): void { status.value = 'change: ' + v; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>

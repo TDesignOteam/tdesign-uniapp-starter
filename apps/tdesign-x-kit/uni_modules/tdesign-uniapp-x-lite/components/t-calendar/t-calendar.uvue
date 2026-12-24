@@ -1,0 +1,147 @@
+<template>
+  <view v-if="shown" :class="rootClass" :style="customStyle">
+    <view class="t-calendar__title">
+      <text class="t-calendar__title-text">{{ titleText }}</text>
+      <text v-if="usePopup" class="t-calendar__close" @click="onClose">{{ closeText }}</text>
+      <view class="t-calendar__switch" @click="prev"><t-icon name="chevron-left" size="40rpx" @click="prev"></t-icon></view>
+      <view class="t-calendar__switch" @click="next"><t-icon name="chevron-right" size="40rpx" @click="next"></t-icon></view>
+    </view>
+    <view class="t-calendar__days">
+      <text v-for="(d, i) in weekDays" :key="i" class="t-calendar__day-label">{{ d }}</text>
+    </view>
+    <view class="t-calendar__grid">
+      <view v-for="(d, i) in cells" :key="i" :class="cellClass(d, i)" @click="onCell(d)">
+        <text v-if="d > 0" :class="cellTextClass(d)">{{ d.toString() }}</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Calendar — 月历网格用精确公历算术生成（闰年/月首星期），不依赖 UTS Date 类型差异。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  defaultValue: { type: String, default: '' },
+  title: { type: String, default: '' },
+  visible: { type: Boolean, default: true },
+  usePopup: { type: Boolean, default: false },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  year: { type: Number, default: 2026 },
+  month: { type: Number, default: 12 },
+  value: { type: String, default: '' },
+  type: { type: String, default: 'single' },
+  minDate: { type: Number, default: 0 },
+  maxDate: { type: Number, default: 0 },
+  firstDayOfWeek: { type: Number, default: 0 },
+  switchMode: { type: String, default: 'none' },
+  readonly: { type: Boolean, default: false },
+  allowSameDay: { type: Boolean, default: false },
+  autoClose: { type: Boolean, default: true },
+  confirmBtn: { type: String, default: '' },
+  popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  format: { type: String, default: '' },
+  localeText: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'confirm', 'close', 'update:value', 'panel-change', 'scroll', 'select']);
+const curYear = ref<number>(props.year);
+const curMonth = ref<number>(props.month);
+const selected = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+const shown = ref<boolean>(props.visible);
+const weekDays = computed<Array<string>>(() => {
+  const w = props.localeText.getString('weekdays');
+  return w != null && w.length > 0 ? w.split(',') : ['日', '一', '二', '三', '四', '五', '六'];
+});
+const titleText = computed<string>(() => {
+  const pt = props.popupProps.getString('title');
+  const lt = props.localeText.getString('title');
+  if (pt != null && pt.length > 0) return pt;
+  if (props.title.length > 0) return props.title;
+  if (lt != null && lt.length > 0) return lt;
+  return curYear.value.toString() + '年' + curMonth.value.toString() + '月';
+});
+const monthStep = computed<number>(() => props.switchMode === 'year-month' ? 12 : 1);
+function shiftMonth(d: number): void {
+  let m: number = curMonth.value + d;
+  let y: number = curYear.value;
+  while (m > 12) { m = m - 12; y = y + 1; }
+  while (m < 1) { m = m + 12; y = y - 1; }
+  curMonth.value = m;
+  curYear.value = y;
+}
+const daysInMonth = computed<number>(() => {
+  const m: number = curMonth.value;
+  if (m === 2) {
+    const y: number = curYear.value;
+    const leap: boolean = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    return leap ? 29 : 28;
+  }
+  if (m === 4 || m === 6 || m === 9 || m === 11) return 30;
+  return 31;
+});
+const firstWeekday = computed<number>(() => {
+  // 精确公历算术：累计到本年本月之前的天数，0001-01-01 为周一
+  const y: number = curYear.value;
+  const m: number = curMonth.value;
+  const py: number = y - 1;
+  let days: number = 365 * py + Math.floor(py / 4) - Math.floor(py / 100) + Math.floor(py / 400);
+  const lens: number[] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const leap: boolean = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  for (let k = 0; k < m - 1; k++) days += lens[k] + (k === 1 && leap ? 1 : 0);
+  // 0001-01-01 = 周一(1)，周日=0
+  const w: number = (days + 1) % 7;
+  return ((w - props.firstDayOfWeek) % 7 + 7) % 7;
+});
+const cells = computed<Array<number>>(() => {
+  const l: number[] = [];
+  for (let i = 0; i < firstWeekday.value; i++) l.push(0);
+  for (let d = 1; d <= daysInMonth.value; d++) l.push(d);
+  while (l.length % 7 !== 0) l.push(0);
+  return l;
+});
+const rootClass = computed<string>(() => 't-calendar' + (props.allowSameDay ? ' t-calendar--allow-same-day' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function dayNum(d: number): number { return curYear.value * 10000 + curMonth.value * 100 + d; }
+function outOfRange(d: number): boolean {
+  const n: number = dayNum(d);
+  return (props.minDate > 0 && n < props.minDate) || (props.maxDate > 0 && n > props.maxDate);
+}
+function dateKey(d: number): string { return curYear.value.toString() + '-' + curMonth.value.toString() + '-' + d.toString(); }
+function cellClass(d: number, i: number): string {
+  return 't-calendar__cell' + (d > 0 && dateKey(d) === selected.value ? ' t-calendar__cell--selected' : '') + (d === 0 ? ' t-calendar__cell--empty' : '') + (d > 0 && outOfRange(d) ? ' t-calendar__cell--disabled' : '');
+}
+function cellTextClass(d: number): string { return 't-calendar__cell-text' + (dateKey(d) === selected.value ? ' t-calendar__cell-text--selected' : ''); }
+function onCell(d: number): void {
+  if (d <= 0 || props.readonly || outOfRange(d)) return;
+  selected.value = dateKey(d);
+  emit('update:value', selected.value);
+  emit('change', selected.value);
+  emit('confirm', selected.value);
+  emit('select', d);
+}
+const closeText = computed<string>(() => props.confirmBtn.length > 0 ? props.confirmBtn : '关闭');
+function onClose(): void { emit('close', 'close-btn'); if (props.autoClose) shown.value = false; }
+function prev(): void {
+  emit('panel-change', -1);
+  shiftMonth(-monthStep.value);
+}
+function next(): void {
+  emit('panel-change', 1);
+  shiftMonth(monthStep.value);
+}
+</script>
+
+<style>
+.t-calendar { flex-direction: column; background-color: #ffffff; border-radius: 24rpx; padding: 24rpx; }
+.t-calendar__title { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 24rpx; }
+.t-calendar__title-text { font-size: 36rpx; font-weight: 600; color: rgba(0, 0, 0, 0.9); margin-right: 24rpx; }
+.t-calendar__switch { padding: 8rpx; }
+.t-calendar__close { font-size: 26rpx; color: #0052d9; margin-left: 16rpx; }
+.t-calendar__cell--disabled { opacity: 0.4; }
+.t-calendar__days, .t-calendar__grid { flex-direction: row; flex-wrap: wrap; }
+.t-calendar__day-label { width: 14.28%; text-align: center; font-size: 24rpx; color: rgba(0, 0, 0, 0.6); margin-bottom: 16rpx; }
+.t-calendar__cell { width: 14.28%; height: 80rpx; align-items: center; justify-content: center; }
+.t-calendar__cell-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-calendar__cell--selected { background-color: #0052d9; border-radius: 12rpx; }
+.t-calendar__cell-text--selected { color: #ffffff; }
+</style>

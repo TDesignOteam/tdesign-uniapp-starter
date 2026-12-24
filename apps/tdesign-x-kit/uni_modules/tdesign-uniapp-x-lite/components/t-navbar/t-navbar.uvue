@@ -1,0 +1,60 @@
+<template>
+  <view v-if="visible && !isHiddenInSpecialScene" :class="rootClass" :style="rootStyle">
+    <view class="t-navbar__left" @click="back">
+      <t-icon v-if="leftArrow" class="t-navbar__arrow" name="chevron-left" size="48rpx" @click="back"></t-icon>
+      <text v-if="leftText.length > 0" class="t-navbar__left-text">{{ leftText }}</text>
+    </view>
+    <text class="t-navbar__title">{{ titleText }}</text>
+    <view class="t-navbar__right" @click="rightClick">
+      <t-icon v-if="rightIcon.length > 0" class="t-navbar__right-icon" :name="rightIcon" size="44rpx" @click="rightClick"></t-icon>
+    </view>
+    <view v-if="placeholder" class="t-navbar__placeholder" :style="placeholderStyle"></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign NavBar — 官方系统导航栏依赖小程序胶囊与页面栈；UTS 下为纯视图等价形态。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  title: { type: String, default: '' },
+  titleMaxLength: { type: Number, default: 10 },
+  leftArrow: { type: Boolean, default: true },
+  leftText: { type: String, default: '' },
+  rightIcon: { type: String, default: '' },
+  fixed: { type: Boolean, default: false },
+  placeholder: { type: Boolean, default: false },
+  safeAreaInsetTop: { type: Boolean, default: true },
+  visible: { type: Boolean, default: true },
+  animation: { type: Boolean, default: true },
+  delta: { type: Number, default: 1 },
+  zIndex: { type: Number, default: 1 },
+  isHiddenInSpecialScene: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['goback', 'rightclick', 'complete', 'fail', 'success']);
+const titleText = computed<string>(() => props.titleMaxLength > 0 && props.title.length > props.titleMaxLength ? props.title.substring(0, props.titleMaxLength) + '...' : props.title);
+const rootStyle = computed<string>(() => (props.fixed ? 'position: fixed; top: 0; left: 0; right: 0;' : '') + 'z-index: ' + props.zIndex.toString() + ';' + props.customStyle);
+const placeholderStyle = computed<string>(() => 'height: ' + (props.fixed ? '88rpx' : '0px'));
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-navbar'];
+  if (props.safeAreaInsetTop) l.push('t-navbar--safe');
+  if (props.animation) l.push('t-navbar--animation');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function back(): void { emit('goback', props.delta); emit('complete'); }
+function rightClick(): void { emit('rightclick'); emit('success'); }
+</script>
+
+<style>
+.t-navbar { flex-direction: row; align-items: center; justify-content: space-between; height: 96rpx; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; }
+.t-navbar--safe { padding-top: 24rpx; }
+.t-navbar__placeholder { width: 100%; }
+.t-navbar__left { flex-direction: row; align-items: center; width: 160rpx; }
+.t-navbar__arrow { color: #000000e6; }
+.t-navbar__left-text { font-size: 28rpx; color: #000000e6; margin-left: 8rpx; }
+.t-navbar__title { font-size: 36rpx; font-weight: 600; color: #000000e6; }
+.t-navbar__right { flex-direction: row; align-items: center; justify-content: flex-end; width: 160rpx; }
+.t-navbar__right-icon { color: #000000e6; }
+</style>

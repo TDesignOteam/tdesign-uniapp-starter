@@ -1,0 +1,131 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-popup :visible="visible" placement="bottom" @visible-change="onVisible" :z-index="popupZ">
+      <view class="t-cascader__header">
+        <text class="t-cascader__title">{{ title }}</text>
+        <t-icon v-if="closeBtn" name="close" size="44rpx" @click="onClose"></t-icon>
+      </view>
+      <view :class="tabsClass">
+        <text v-for="(t, i) in tabs" :key="i" :class="tabClass(i)" @click="setLevel(i)">{{ t }}</text>
+      </view>
+      <text v-if="customLabel.length > 0" class="t-cascader__col-label">{{ customLabel }}</text>
+      <text v-if="subTitleOf(active).length > 0" class="t-cascader__subtitle">{{ subTitleOf(active) }}</text>
+      <input v-if="filterable" class="t-cascader__search" :placeholder="searchPlaceholder" :value="filterText" @input="onSearch" />
+      <view class="t-cascader__options">
+        <view v-for="(opt, i) in levelOptions" :key="i" :class="optionClass(i)" @click="onOption(i)">
+          <text :class="optionTextClass(i)">{{ opt }}</text>
+          <t-icon v-if="i === selectedOf(active)" name="check" size="36rpx" color="#0052d9" @click="onOption(i)"></t-icon>
+        </view>
+      </view>
+    </t-popup>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Cascader — 复用 t-popup + 父子联动列选择；分级用分号、项用逗号承载官方树形 options。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  defaultValue: { type: String, default: '' },
+  theme: { type: String, default: 'step' },
+  customStyle: { type: String, default: '' },
+  options: { type: String, default: '' },
+  value: { type: String, default: '' },
+  visible: { type: Boolean, default: false },
+  title: { type: String, default: '请选择' },
+  closeBtn: { type: Boolean, default: true },
+  checkStrictly: { type: Boolean, default: false },
+  filterable: { type: Boolean, default: false },
+  filterPlaceholder: { type: String, default: '' },
+  placeholder: { type: String, default: '选择选项' },
+  subTitles: { type: String, default: '' },
+  keys: { type: Object, default: (): UTSJSONObject => ({}) },
+  popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  filter: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const popupZ = computed<number>(() => {
+  const z = props.popupProps.getNumber('zIndex');
+  return z == null ? 11500 : z;
+});
+const emit = defineEmits(['change', 'close', 'update:value', 'update:visible', 'pick']);
+const active = ref<number>(0);
+const filterText = ref<string>('');
+function initialSelections(): string {
+  if (props.value.length > 0) return props.value;
+  if (props.defaultValue.length > 0) {
+    const groups: string[] = props.options.length > 0 ? props.options.split(';') : [];
+    if (groups.length > 0) {
+      const first: string[] = groups[0].split(',');
+      const k: number = first.indexOf(props.defaultValue);
+      if (k >= 0) return k.toString() + ',0,0';
+    }
+  }
+  return '';
+}
+const selections = ref<string>(initialSelections());
+const searchPlaceholder = computed<string>(() => props.filterPlaceholder.length > 0 ? props.filterPlaceholder : props.placeholder);
+function onSearch(e: InputEvent): void { filterText.value = e.detail.value; }
+const levels = computed<Array<Array<string>>>(() => {
+  const l: Array<Array<string>> = [];
+  const groups: string[] = props.options.length > 0 ? props.options.split(';') : [];
+  for (let i = 0; i < groups.length; i++) l.push(groups[i].split(','));
+  return l;
+});
+const levelOptions = computed<Array<string>>(() => {
+  const base: Array<string> = active.value < levels.value.length ? levels.value[active.value] : [];
+  if (!props.filterable || filterText.value.length === 0) return base;
+  const out: Array<string> = [];
+  for (let i = 0; i < base.length; i++) if (base[i].indexOf(filterText.value) >= 0) out.push(base[i]);
+  return out;
+});
+const tabs = computed<Array<string>>(() => {
+  const l: string[] = [];
+  for (let i = 0; i < levels.value.length; i++) l.push('第' + (i + 1).toString() + '级');
+  return l;
+});
+const customLabel = computed<string>(() => { const k = props.keys.getString('label'); return k == null ? '' : k; });
+const rootClass = computed<string>(() => 't-cascader' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function selectedOf(level: number): number {
+  const parts: string[] = selections.value.length > 0 ? selections.value.split(',') : [];
+  return level < parts.length ? parseInt(parts[level]) : -1;
+}
+const tabsClass = computed<string>(() => 't-cascader__tabs t-cascader__tabs--' + props.theme);
+const subTitles = computed<Array<string>>(() => props.subTitles.length > 0 ? props.subTitles.split(',') : []);
+function subTitleOf(i: number): string { return i < subTitles.value.length ? subTitles.value[i] : ''; }
+function tabClass(i: number): string { return 't-cascader__tab' + (i === active.value ? ' t-cascader__tab--active' : ''); }
+function optionClass(i: number): string { return 't-cascader__option' + (i === selectedOf(active.value) ? ' t-cascader__option--active' : ''); }
+function optionTextClass(i: number): string { return 't-cascader__option-text' + (i === selectedOf(active.value) ? ' t-cascader__option-text--active' : ''); }
+function setLevel(i: number): void { active.value = i; }
+function onOption(i: number): void {
+  const real: number = props.filterable && filterText.value.length > 0 && active.value < levels.value.length
+    ? levels.value[active.value].indexOf(levelOptions.value[i]) : i;
+  const parts: string[] = selections.value.length > 0 ? selections.value.split(',') : [];
+  while (parts.length <= active.value) parts.push('0');
+  parts[active.value] = real.toString();
+  selections.value = parts.join(',');
+  emit('update:value', selections.value);
+  emit('change', selections.value);
+  emit('pick', i);
+  if (!props.checkStrictly && active.value < levels.value.length - 1) active.value = active.value + 1;
+}
+function onClose(): void { emit('close'); emit('update:visible', false); }
+function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('close'); }
+</script>
+
+<style>
+.t-cascader { flex-direction: column; height: 1px; }
+.t-cascader__header { flex-direction: row; align-items: center; justify-content: space-between; height: 96rpx; padding-left: 32rpx; padding-right: 32rpx; }
+.t-cascader__title { font-size: 32rpx; font-weight: 600; color: rgba(0, 0, 0, 0.9); }
+.t-cascader__tabs--step { background-color: #f3f3f3; }
+.t-cascader__tabs--tab { background-color: #ffffff; }
+.t-cascader__tabs { flex-direction: row; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-cascader__col-label { font-size: 22rpx; color: #00000066; padding-left: 32rpx; }
+.t-cascader__subtitle { font-size: 24rpx; color: #00000099; padding-left: 32rpx; padding-top: 16rpx; }
+.t-cascader__search { height: 72rpx; margin: 16rpx 32rpx 0 32rpx; padding-left: 16rpx; font-size: 28rpx; background-color: #f3f3f3; border-radius: 8rpx; }
+.t-cascader__tab { flex: 1; text-align: center; font-size: 28rpx; color: rgba(0, 0, 0, 0.6); padding: 24rpx; }
+.t-cascader__tab--active { color: #0052d9; }
+.t-cascader__options { flex-direction: column; height: 400rpx; }
+.t-cascader__option { flex-direction: row; align-items: center; justify-content: space-between; height: 96rpx; padding-left: 32rpx; padding-right: 32rpx; }
+.t-cascader__option-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-cascader__option-text--active { color: #0052d9; }
+</style>

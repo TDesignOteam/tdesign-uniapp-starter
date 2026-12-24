@@ -1,0 +1,34 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <t-icon v-if="icon.length > 0" class="t-side-bar-item__icon" :name="icon" size="40rpx"></t-icon>
+    <text :class="labelClass">{{ label }}</text>
+    <view v-if="active" class="t-side-bar-item__line"></view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign SideBarItem — 单个侧边栏选项形态。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  label: { type: String, default: '' },
+  value: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  active: { type: Boolean, default: false },
+  badgeProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const rootClass = computed<string>(() => 't-side-bar-item' + (props.active ? ' t-side-bar-item--active' : '') + (props.disabled ? ' t-side-bar-item--disabled' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const labelClass = computed<string>(() => 't-side-bar-item__label' + (props.active ? ' t-side-bar-item__label--active' : '') + (props.disabled ? ' t-side-bar-item__label--disabled' : ''));
+</script>
+
+<style>
+.t-side-bar-item { position: relative; align-items: center; justify-content: center; height: 108rpx; }
+.t-side-bar-item__label { font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+.t-side-bar-item__label--active { color: #0052d9; }
+.t-side-bar-item__label--disabled { color: rgba(0, 0, 0, 0.26); }
+.t-side-bar-item--active { background-color: #ffffff; border-radius: 18rpx; }
+.t-side-bar-item__line { position: absolute; left: 0; top: 34rpx; width: 6rpx; height: 40rpx; background-color: #0052d9; }
+.t-side-bar-item__icon { margin-bottom: 8rpx; }
+</style>

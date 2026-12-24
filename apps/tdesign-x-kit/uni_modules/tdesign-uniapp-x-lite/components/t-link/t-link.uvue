@@ -1,0 +1,81 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="handleTap">
+    <t-icon v-if="prefixIcon.length > 0" class="t-link__prefix-icon" :name="prefixIcon" :size="iconSize" @click="handleTap"></t-icon>
+    <text :class="contentClass">{{ content }}</text>
+    <t-icon v-if="suffixIcon.length > 0" class="t-link__suffix-icon" :name="suffixIcon" :size="iconSize" @click="handleTap"></t-icon>
+    <slot name="suffix"></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Link — 按 link.less 主题矩阵与 _example 7 类示例重写（icon 为字符图形） */
+import { computed } from 'vue';
+const props = defineProps({
+  navigatorProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  theme: { type: String, default: 'default' },
+  size: { type: String, default: 'medium' },
+  prefixIcon: { type: String, default: '' },
+  suffixIcon: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  underline: { type: Boolean, default: false },
+  hover: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-link', 't-link--' + props.size, 't-link--' + props.theme];
+  list.push('t-link--state-' + props.theme + (props.disabled ? '-disabled' : ''));
+  if (props.underline) list.push('t-link--underline');
+  if (props.hover) list.push('t-link--hover');
+  if (props.disabled) list.push('t-link--disabled');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const contentClass = computed<string>(() => {
+  const list: string[] = ['t-link__content', 't-link__text', 't-link__content--' + props.size];
+  list.push('t-link__content--' + props.theme + (props.disabled ? '-disabled' : ''));
+  list.push('t-link__text--' + props.theme);
+  if (props.disabled) list.push('t-link__text--disabled');
+  return list.join(' ');
+});
+const iconSize = computed<string>(() => {
+  if (props.size === 'small') return '28rpx';
+  if (props.size === 'large') return '36rpx';
+  return '32rpx';
+});
+function handleTap(): void { if (!props.disabled) emit('click'); }
+</script>
+
+<style>
+.t-link { flex-direction: row; align-items: center; }
+.t-link__content { font-size: 28rpx; }
+.t-link__content--small { font-size: 24rpx; }
+.t-link__content--large { font-size: 32rpx; }
+.t-link__icon { font-size: 32rpx; margin-left: 8rpx; margin-right: 8rpx; }
+.t-link__prefix-icon, .t-link__suffix-icon { margin-left: 8rpx; margin-right: 8rpx; }
+.t-link--underline { text-decoration-line: underline; }
+.t-link--hover { opacity: 0.8; }
+.t-link--disabled { opacity: 1; }
+.t-link--state-default { color: #000000e6; }
+.t-link__content--default { color: #000000e6; }
+.t-link--state-default-disabled { color: #00000042; }
+.t-link__content--default-disabled { color: #00000042; }
+.t-link--state-primary { color: #0052d9; }
+.t-link__content--primary { color: #0052d9; }
+.t-link--state-primary-disabled { color: #b5c7ff; }
+.t-link__content--primary-disabled { color: #b5c7ff; }
+.t-link--state-success { color: #2ba471; }
+.t-link__content--success { color: #2ba471; }
+.t-link--state-success-disabled { color: #92dab2; }
+.t-link__content--success-disabled { color: #92dab2; }
+.t-link--state-warning { color: #e37318; }
+.t-link__content--warning { color: #e37318; }
+.t-link--state-warning-disabled { color: #ffb98c; }
+.t-link__content--warning-disabled { color: #ffb98c; }
+.t-link--state-danger { color: #d54941; }
+.t-link__content--danger { color: #d54941; }
+.t-link--state-danger-disabled { color: #ffb9b0; }
+.t-link__content--danger-disabled { color: #ffb9b0; }
+</style>

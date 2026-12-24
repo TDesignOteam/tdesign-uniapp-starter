@@ -1,0 +1,81 @@
+<template>
+  <view v-if="renderSlot" :class="rootClass" :style="rootStyle + '; ' + customStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Transition — 按 transition.less 的 enter/enter-to/leave/leave-to 四态与 _example 4 类示例重写。
+ * Web 用官方 CSS opacity 过渡；App 蒸汽模式用 UTS 定时器驱动 8 帧透明度（条件编译剥离 CSS 动画）。
+ */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  visible: { type: Boolean, default: false },
+  name: { type: String, default: '' },
+  appear: { type: Boolean, default: false },
+  destroyOnHide: { type: Boolean, default: false },
+  duration: { type: Number, default: 1000 },
+  customClass: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+});
+const phase = ref<string>(props.visible ? 'enter-to' : 'leave-to');
+const frame = ref<number>(props.visible ? 8 : 0);
+const renderSlot = computed<boolean>(() => !props.destroyOnHide || props.visible || frame.value > 0);
+const prefix = computed<string>(() => props.name.length > 0 ? 't-transition-' + props.name : 't-transition');
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-transition', prefix.value + '-' + phase.value];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  list.push('t-transition--frame-' + frame.value.toString());
+  // #endif
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => {
+  let s: string = 'transition-duration: ' + props.duration.toString() + 'ms';
+  if (props.customStyle.length > 0) s += '; ' + props.customStyle;
+  return s;
+});
+function runEnter(): void {
+  phase.value = 'enter'; frame.value = 0;
+  setTimeout(() => { phase.value = 'enter-to'; }, 30);
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  let n = 0;
+  const timer = setInterval(() => { n++; frame.value = n; if (n >= 8) clearInterval(timer); }, props.duration / 8);
+  // #endif
+}
+function runLeave(): void {
+  phase.value = 'leave';
+  setTimeout(() => { phase.value = 'leave-to'; }, 30);
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  let n = 8;
+  const timer = setInterval(() => { n--; frame.value = n; if (n <= 0) clearInterval(timer); }, props.duration / 8);
+  // #endif
+}
+watch(() => props.visible, (v: boolean) => { if (v) runEnter(); else runLeave(); });
+if (props.appear && props.visible) runEnter();
+</script>
+
+<style>
+.t-transition { transition-property: opacity; }
+/* 官方 transition.less 四态 */
+.t-transition-enter { opacity: 0; }
+.t-transition-enter-to { opacity: 1; transition: opacity 1s; }
+.t-transition-leave { opacity: 1; }
+.t-transition-leave-to { opacity: 0; transition: opacity 1s; }
+.t-transition-translate-enter { opacity: 0; transform: translateX(-40rpx); }
+.t-transition-translate-enter-to { opacity: 1; transition: opacity 1s, transform 1s; }
+.t-transition-translate-leave { opacity: 1; }
+.t-transition-translate-leave-to { opacity: 0; transform: translateX(-40rpx); transition: opacity 1s, transform 1s; }
+/* #ifdef APP-ANDROID || APP-IOS || APP-HARMONY */
+.t-transition--frame-0 { opacity: 0; }
+.t-transition--frame-1 { opacity: 0.125; }
+.t-transition--frame-2 { opacity: 0.25; }
+.t-transition--frame-3 { opacity: 0.375; }
+.t-transition--frame-4 { opacity: 0.5; }
+.t-transition--frame-5 { opacity: 0.625; }
+.t-transition--frame-6 { opacity: 0.75; }
+.t-transition--frame-7 { opacity: 0.875; }
+.t-transition--frame-8 { opacity: 1; }
+/* #endif */
+</style>

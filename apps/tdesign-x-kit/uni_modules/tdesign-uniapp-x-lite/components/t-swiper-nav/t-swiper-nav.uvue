@@ -1,0 +1,60 @@
+<template>
+  <view v-if="total >= minShowNum" :class="rootClass" :style="customStyle">
+    <view v-if="showControls" class="t-swiper-nav__control" @click="onPrev">
+      <t-icon class="t-swiper-nav__control-icon" name="chevron-left" size="32rpx" @click="onPrev"></t-icon>
+    </view>
+    <view v-if="type === 'fraction'" class="t-swiper-nav__fraction">
+      <text class="t-swiper-nav__fraction-text">{{ fractionText }}</text>
+    </view>
+    <view v-else :class="dotsClass">
+      <view v-for="(n, i) in dotList" :key="i" :class="dotClass(i)"></view>
+    </view>
+    <view v-if="showControls" class="t-swiper-nav__control" @click="onNext">
+      <t-icon class="t-swiper-nav__control-icon" name="chevron-right" size="32rpx" @click="onNext"></t-icon>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign SwiperNav — 官方 8 种 paginationPosition + dots/dots-bar/fraction + showControls；UTS 下用 computed 单类。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  current: { type: Number, default: 0 },
+  total: { type: Number, default: 0 },
+  minShowNum: { type: Number, default: 2 },
+  direction: { type: String, default: 'horizontal' },
+  paginationPosition: { type: String, default: 'bottom' },
+  showControls: { type: Boolean, default: false },
+  type: { type: String, default: 'dots' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['prev', 'next', 'change']);
+const dotList = computed<Array<number>>(() => {
+  const l: number[] = [];
+  for (let i = 0; i < props.total; i++) l.push(i);
+  return l;
+});
+const fractionText = computed<string>(() => (props.current + 1).toString() + '/' + props.total.toString());
+const rootClass = computed<string>(() => 't-swiper-nav t-swiper-nav--' + props.paginationPosition + ' t-swiper-nav--' + props.direction + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const dotsClass = computed<string>(() => 't-swiper-nav__dots' + (props.type === 'dots-bar' ? ' t-swiper-nav__dots--bar' : '') + (props.direction === 'vertical' ? ' t-swiper-nav__dots--vertical' : ''));
+function dotClass(i: number): string {
+  return 't-swiper-nav__dot' + (i === props.current ? ' t-swiper-nav__dot--active' : '') + (props.type === 'dots-bar' && i === props.current ? ' t-swiper-nav__dot--bar-active' : '');
+}
+function onPrev(): void { emit('prev'); emit('change', props.current > 0 ? props.current - 1 : props.total - 1); }
+function onNext(): void { emit('next'); emit('change', (props.current + 1) % props.total); }
+</script>
+
+<style>
+.t-swiper-nav { flex-direction: row; align-items: center; justify-content: center; }
+.t-swiper-nav--vertical { flex-direction: column; }
+.t-swiper-nav__dots { flex-direction: row; align-items: center; }
+.t-swiper-nav__dots--vertical { flex-direction: column; }
+.t-swiper-nav__dot { width: 12rpx; height: 12rpx; border-radius: 50%; background-color: rgba(255, 255, 255, 0.6); margin-left: 10rpx; margin-right: 10rpx; }
+.t-swiper-nav__dot--active { background-color: #ffffff; }
+.t-swiper-nav__dot--bar-active { width: 40rpx; border-radius: 6rpx; }
+.t-swiper-nav__fraction { background-color: #00000066; border-radius: 24rpx; padding-left: 16rpx; padding-right: 16rpx; padding-top: 8rpx; padding-bottom: 8rpx; }
+.t-swiper-nav__fraction-text { font-size: 24rpx; color: #ffffff; }
+.t-swiper-nav__control { width: 48rpx; height: 48rpx; border-radius: 50%; background-color: #00000066; align-items: center; justify-content: center; margin-left: 16rpx; margin-right: 16rpx; }
+.t-swiper-nav__control-icon { color: #ffffff; }
+</style>

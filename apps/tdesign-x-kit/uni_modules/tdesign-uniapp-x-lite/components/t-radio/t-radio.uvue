@@ -1,0 +1,85 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="select">
+    <t-icon :class="iconClass" :name="iconName" size="48rpx" :color="iconColor" @click="select"></t-icon>
+    <view class="t-radio__content" @click.stop="onContentTap">
+      <text v-if="label.length > 0" :class="titleClass" :style="labelStyle">{{ label }}</text>
+      <text v-if="content.length > 0" :class="contentClass" :style="contentRowStyle">{{ content }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Radio 单体 — 复用 checkbox 建立的"父派发 props + 子 emit"联动范式。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  icon: { type: String, default: '' },
+  relationKey: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultChecked: { type: Boolean, default: false },
+  allowUncheck: { type: Boolean, default: false },
+  contentDisabled: { type: Boolean, default: false },
+  maxContentRow: { type: Number, default: 5 },
+  maxLabelRow: { type: Number, default: 3 },
+  name: { type: String, default: '' },
+  readonly: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  checked: { type: Boolean, default: false },
+  label: { type: String, default: '' },
+  content: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  placement: { type: String, default: 'left' },
+  block: { type: Boolean, default: true },
+  borderless: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change']);
+const inner = ref<boolean>(props.checked || props.defaultChecked);
+watch(() => props.checked, (v: boolean) => { inner.value = v; });
+const isChecked = computed<boolean>(() => inner.value);
+const iconName = computed<string>(() => {
+  if (props.icon.length > 0) {
+    const pair: string[] = props.icon.split(',');
+    if (isChecked.value) return pair.length > 0 ? pair[0] : 'check-circle-filled';
+    return pair.length > 1 ? pair[1] : 'circle';
+  }
+  return isChecked.value ? 'check-circle-filled' : 'circle';
+});
+const iconColor = computed<string>(() => props.disabled ? '#b5c7ff' : (isChecked.value ? '#0052d9' : '#dddddd'));
+const iconClass = computed<string>(() => 't-radio__icon t-radio__icon--' + (props.placement === 'right' ? 'right' : 'left'));
+const labelStyle = computed<string>(() => 'max-height: ' + (props.maxLabelRow * 24).toString() + 'px; overflow: hidden');
+const contentRowStyle = computed<string>(() => 'max-height: ' + (props.maxContentRow * 20).toString() + 'px; overflow: hidden');
+function onContentTap(): void { if (!props.contentDisabled) select(); }
+const titleClass = computed<string>(() => 't-radio__title' + (props.disabled ? ' t-radio__title--disabled' : ''));
+const contentClass = computed<string>(() => 't-radio__content-text' + (props.disabled ? ' t-radio__content-text--disabled' : ''));
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-radio'];
+  if (props.placement === 'right') l.push('t-radio--right');
+  if (props.block) l.push('t-radio--block');
+  if (props.disabled) l.push('t-radio--disabled');
+  if (props.readonly) l.push('t-radio--readonly');
+  if (isChecked.value) l.push('t-radio--checked');
+  if (!props.borderless) l.push('t-radio--bordered');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function select(): void {
+  if (props.disabled || props.readonly) return;
+  if (props.allowUncheck && isChecked.value) { inner.value = false; emit('change', false); return; }
+  inner.value = true;
+  emit('change', true);
+}
+</script>
+
+<style>
+.t-radio { flex-direction: row; align-items: center; background-color: #ffffff; }
+.t-radio--block { padding-top: 32rpx; padding-bottom: 32rpx; }
+.t-radio--right { flex-direction: row-reverse; justify-content: space-between; }
+.t-radio--bordered { border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-radio__icon { width: 48rpx; height: 48rpx; }
+.t-radio__icon--left { margin-right: 20rpx; }
+.t-radio__icon--right { margin-left: 20rpx; }
+.t-radio__content { flex: 1; flex-direction: column; }
+.t-radio__title { font-size: 32rpx; line-height: 48rpx; color: rgba(0, 0, 0, 0.9); }
+.t-radio__content-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.6); }
+.t-radio__title--disabled, .t-radio__content-text--disabled { color: rgba(0, 0, 0, 0.26); }
+</style>

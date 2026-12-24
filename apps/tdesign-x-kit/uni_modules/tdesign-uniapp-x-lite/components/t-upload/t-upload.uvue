@@ -1,0 +1,111 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view v-for="(f, i) in fileList" :key="i" :class="itemClass" :style="itemStyle" @click="onItem(i)">
+      <image v-if="preview" class="t-upload__image" :src="f" :mode="imageMode"></image>
+      <text v-else class="t-upload__name">{{ f }}</text>
+      <text v-if="removeBtn && !disabled" class="t-upload__remove" @click="onRemove(i)">×</text>
+      <text v-if="statusOf(i).length > 0" class="t-upload__status">{{ statusOf(i) }}</text>
+    </view>
+    <view v-if="addBtn && canAdd" :class="addClass" :style="itemStyle" @click="onAdd">
+      <t-icon class="t-upload__add-icon" name="add" size="56rpx" @click="onAdd"></t-icon>
+      <text v-if="addContent.length > 0" class="t-upload__add-text">{{ addContent }}</text>
+      <text v-if="sizeLimit > 0" class="t-upload__limit">≤ {{ sizeLimit.toString() }}MB</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Upload — 官方 chooseMedia/requestMethod 依赖小程序文件 API；UTS 下用文件串 + emit 驱动等价交互。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  files: { type: String, default: '' },
+  defaultFiles: { type: String, default: '' },
+  statuses: { type: String, default: '' },
+  max: { type: Number, default: 0 },
+  theme: { type: String, default: 'grid' },
+  addBtn: { type: Boolean, default: true },
+  addContent: { type: String, default: '' },
+  removeBtn: { type: Boolean, default: true },
+  preview: { type: Boolean, default: true },
+  disabled: { type: Boolean, default: false },
+  allowUploadDuplicateFile: { type: Boolean, default: false },
+  draggable: { type: Boolean, default: false },
+  gutter: { type: Number, default: 16 },
+  mediaType: { type: String, default: 'image,video' },
+  source: { type: String, default: 'media' },
+  sizeLimit: { type: Number, default: 0 },
+  imageProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  gridConfig: { type: Object, default: (): UTSJSONObject => ({}) },
+  config: { type: String, default: '' },
+  transition: { type: String, default: '' },
+  requestMethod: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const imageMode = computed<string>(() => {
+  const m = props.imageProps.getString('mode');
+  return m == null || m.length === 0 ? 'aspectFill' : m;
+});
+const emit = defineEmits(['add', 'remove', 'click', 'change', 'complete', 'request', 'update:files', 'drop', 'fail', 'select-change', 'success']);
+const current = ref<string>(props.files.length > 0 ? props.files : props.defaultFiles);
+watch(() => props.files, (v: string) => { current.value = v; });
+const fileList = computed<Array<string>>(() => {
+  if (current.value.length === 0) return [];
+  const l: string[] = current.value.split(',');
+  if (props.allowUploadDuplicateFile) return l;
+  const out: Array<string> = [];
+  for (let i = 0; i < l.length; i++) if (out.indexOf(l[i]) < 0) out.push(l[i]);
+  return out;
+});
+const itemStyle = computed<string>(() => {
+  let s: string = 'margin-right: ' + props.gutter.toString() + 'px; margin-bottom: ' + props.gutter.toString() + 'px;';
+  const w = props.gridConfig.getNumber('width');
+  const h = props.gridConfig.getNumber('height');
+  if (w != null && w > 0) s += 'width: ' + w.toString() + 'px;';
+  if (h != null && h > 0) s += 'height: ' + h.toString() + 'px;';
+  return s;
+});
+const statusList = computed<Array<string>>(() => props.statuses.length === 0 ? [] : props.statuses.split(','));
+const canAdd = computed<boolean>(() => !props.disabled && (props.max <= 0 || fileList.value.length < props.max));
+function statusOf(i: number): string { return i < statusList.value.length ? statusList.value[i] : ''; }
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-upload', 't-upload--' + props.theme];
+  if (props.disabled) l.push('t-upload--disabled');
+  if (props.mediaType.indexOf('image') >= 0) l.push('t-upload--media-image');
+  if (props.transition.length > 0) l.push('t-upload--transition');
+  const col = props.gridConfig.getNumber('column');
+  if (col != null && col > 0) l.push('t-upload--col-' + col.toString());
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const itemClass = computed<string>(() => 't-upload__item' + (props.theme === 'list' ? ' t-upload__item--list' : ''));
+const addClass = computed<string>(() => 't-upload__add' + (props.theme === 'list' ? ' t-upload__add--list' : '') + (props.disabled ? ' t-upload__add--disabled' : ''));
+function onAdd(): void { if (!canAdd.value) return; if (props.requestMethod.length > 0) emit('request', props.requestMethod); emit('add'); }
+function onRemove(i: number): void {
+  if (props.disabled) return;
+  const l: string[] = [];
+  for (let k = 0; k < fileList.value.length; k++) if (k !== i) l.push(fileList.value[k]);
+  current.value = l.join(',');
+  emit('remove', i);
+  emit('update:files', current.value);
+  emit('change', current.value);
+}
+function onItem(i: number): void { emit('click', i); emit('complete'); }
+</script>
+
+<style>
+.t-upload { flex-direction: row; flex-wrap: wrap; }
+.t-upload--list { flex-direction: column; }
+.t-upload__item { width: 160rpx; height: 160rpx; border-radius: 12rpx; background-color: #f3f3f3; margin-right: 16rpx; margin-bottom: 16rpx; align-items: center; justify-content: center; }
+.t-upload__item--list { width: 100%; height: 96rpx; }
+.t-upload__image { width: 160rpx; height: 160rpx; border-radius: 12rpx; }
+.t-upload__name { font-size: 24rpx; color: #000000e6; }
+.t-upload__remove { position: absolute; top: 0; right: 8rpx; font-size: 32rpx; color: #ffffff; }
+.t-upload__status { font-size: 20rpx; color: #d54941; margin-top: 8rpx; }
+.t-upload__add { width: 160rpx; height: 160rpx; border-radius: 12rpx; background-color: #f3f3f3; align-items: center; justify-content: center; }
+.t-upload__add--list { width: 100%; height: 96rpx; }
+.t-upload__add--disabled { background-color: #e7e7e7; }
+.t-upload__add-icon { color: #00000066; }
+.t-upload__add-text { font-size: 22rpx; color: #00000066; }
+.t-upload__limit { font-size: 20rpx; color: #00000066; margin-top: 8rpx; }
+</style>

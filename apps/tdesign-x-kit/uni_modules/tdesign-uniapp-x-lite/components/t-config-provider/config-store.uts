@@ -1,0 +1,16 @@
+/**
+ * TDesign ConfigProvider 全局配置：官方用 reactive-state.js + use-config.js 在全页面注入
+ * globalConfig / themeVars；UTS 下无 provide/inject 式的跨组件响应式注入能力，
+ * 改为模块级响应式单例，组件写入、任意页面读取。
+ */
+import { ref } from 'vue';
+
+export const globalTheme = ref<string>('default');
+export const globalBrandColor = ref<string>('#0052d9');
+export const globalConfigText = ref<string>('');
+
+export function applyGlobalConfig(theme: string, brandColor: string, configText: string): void {
+  globalTheme.value = theme;
+  globalBrandColor.value = brandColor;
+  globalConfigText.value = configText;
+}

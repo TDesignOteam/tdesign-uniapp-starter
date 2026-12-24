@@ -1,0 +1,110 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view class="t-badge__content">
+      <slot></slot>
+      <text v-if="content.length > 0" class="t-badge__content-text">{{ content }}</text>
+    </view>
+    <view v-if="visible" :class="badgeClass" :style="badgeStyle">
+      <view class="t-badge__count"><text v-if="!dot" :class="textClass">{{ displayText }}</text></view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Badge — 按 badge.less 的 basic/dot/count/circle/square/bubble/large 形态重写；offset 数组用 customStyle 承载 */
+import { computed } from 'vue';
+const props = defineProps({
+  offset: { type: Array, default: (): number[] => [] },
+  content: { type: String, default: '' },
+  color: { type: String, default: '' },
+  count: { type: String, default: '' },
+  shape: { type: String, default: 'circle' },
+  size: { type: String, default: 'medium' },
+  maxCount: { type: Number, default: 99 },
+  offsetX: { type: Number, default: 0 },
+  offsetY: { type: Number, default: 0 },
+  dot: { type: Boolean, default: false },
+  showZero: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+});
+const displayText = computed<string>(() => {
+  const n = parseInt(props.count);
+  if (!isNaN(n) && n > props.maxCount && props.maxCount > 0) return props.maxCount.toString() + '+';
+  return props.count;
+});
+const visible = computed<boolean>(() => {
+  if (props.dot) return true;
+  if (props.count.length > 0) return props.count !== '0' || props.showZero;
+  return false;
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-badge'];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const badgeClass = computed<string>(() => {
+  const list: string[] = ['t-badge__inner', 't-badge__inner--basic'];
+  if (props.dot) list.push('t-badge__inner--dot');
+  else list.push('t-badge__inner--count');
+  list.push('t-badge__inner--shape-' + props.shape);
+  list.push('t-badge__inner--size-' + props.size);
+  list.push('t-badge--' + props.shape);
+  list.push('t-badge--' + props.size);
+  list.push('t-badge__' + props.shape + '-outer');
+  list.push('t-has-count');
+  return list.join(' ');
+});
+const textClass = computed<string>(() => 't-badge__text t-badge__text--size-' + props.size);
+const badgeStyle = computed<string>(() => {
+  const list: string[] = [];
+  if (props.color.length > 0) list.push('background-color: ' + props.color);
+  // 官方 offset 用 left: calc(100% + Xpx) / top: Ypx；App CSS 子集不保证 calc/百分号 translate，
+  // 用 px 版 translate 微调（与 right/top 定位叠加，不越出 root 太多）
+  let ox: number = props.offsetX;
+  let oy: number = props.offsetY;
+  if (props.offset.length >= 2) {
+    ox = props.offset[0] as number;
+    oy = props.offset[1] as number;
+  } else if (props.offset.length === 1) {
+    ox = props.offset[0] as number;
+  }
+  if (ox !== 0 || oy !== 0) {
+    list.push('transform: translate(' + ox.toString() + 'px, ' + oy.toString() + 'px)');
+  }
+  return list.join('; ');
+});
+</script>
+
+<style>
+/* 官方 left:100% + transform:translate(-50%,-50%) 让徽标中心落在内容右上角；
+   App 蒸汽模式 view 默认 overflow:hidden 会裁掉越界的 3/4，真机上只剩一角。
+   改为 root 预留半个徽标的 padding、徽标 absolute right/top 定位：中心位置等价、完全在 root 盒子内。 */
+.t-badge { position: relative; flex-direction: row; align-items: center; padding-top: 16rpx; padding-right: 16rpx; }
+.t-badge__content { flex-direction: row; align-items: center; }
+.t-badge__content-text { font-size: 32rpx; color: #000000e6; }
+.t-badge__inner { position: absolute; right: 0; top: 0; align-items: center; justify-content: center; }
+.t-badge__inner--basic { padding-left: 8rpx; padding-right: 8rpx; color: #ffffff; background-color: #d54941; text-align: center; height: 32rpx; min-width: 32rpx; border-radius: 4rpx; }
+.t-badge__inner--count { white-space: nowrap; }
+.t-badge__inner--shape-circle { border-radius: 16rpx; }
+.t-badge__inner--shape-square { border-radius: 4rpx; }
+.t-badge__inner--shape-bubble { border-radius: 20rpx 20rpx 20rpx 2rpx; }
+.t-badge__inner--dot { height: 16rpx; min-width: 16rpx; border-radius: 8rpx; padding-left: 0; padding-right: 0; }
+.t-badge__inner--size-large { height: 40rpx; min-width: 40rpx; padding-left: 10rpx; padding-right: 10rpx; border-radius: 20rpx; }
+.t-badge__count { align-items: center; justify-content: center; }
+.t-badge__text { font-size: 20rpx; font-weight: 600; color: #ffffff; }
+.t-badge__text--size-large { font-size: 24rpx; }
+
+/* 官方 badge.less 形态类（并列，便于旧版外部样式覆盖） */
+.t-badge--circle { border-radius: 16rpx; }
+.t-badge--square { border-radius: 4rpx; }
+.t-badge--bubble { border-radius: 20rpx 20rpx 20rpx 2rpx; }
+.t-badge--large { height: 40rpx; min-width: 40rpx; padding-left: 10rpx; padding-right: 10rpx; }
+.t-badge--ribbon, .t-badge--ribbon-right, .t-badge--ribbon-left, .t-badge--triangle-left, .t-badge--triangle-right { width: 64rpx; height: 64rpx; border-radius: 0; padding-left: 0; padding-right: 0; position: absolute; top: 0; overflow: hidden; }
+.t-badge--ribbon, .t-badge--ribbon-right, .t-badge--triangle-right { right: 0; }
+.t-badge--ribbon-left, .t-badge--triangle-left { left: 0; }
+.t-badge--ribbon, .t-badge--ribbon-right { background-color: #d54941; }
+.t-badge--ribbon-left { background-color: #d54941; }
+.t-badge--triangle-right, .t-badge--triangle-left { background-color: rgba(213, 73, 65, 0.6); }
+.t-badge__ribbon-outer, .t-badge__ribbon-right-outer, .t-badge__triangle-right-outer, .t-badge__ribbon-left-outer, .t-badge__triangle-left-outer { position: absolute; top: 0; }
+</style>

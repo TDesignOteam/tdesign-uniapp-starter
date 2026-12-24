@@ -1,0 +1,40 @@
+<template>
+  <view :class="rootClass" :style="rootStyle">
+    <t-grid-item v-for="(item, i) in options" :key="i" :text="item" :icon="iconOf(i)"
+      :column="column" :align="align" :theme="theme" :hover="hover" @click="onItem(i)"></t-grid-item>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Grid — 复用联动范式：父组件按 column 计算每项宽度与对齐，子项只做形态 + emit。 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  options: { type: Array, default: (): string[] => [] },
+  icons: { type: String, default: '' },
+  column: { type: Number, default: 4 },
+  align: { type: String, default: 'center' },
+  theme: { type: String, default: 'default' },
+  gutter: { type: Number, default: 0 },
+  border: { type: Boolean, default: false },
+  hover: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['click']);
+const iconList = computed<Array<string>>(() => props.icons.length === 0 ? [] : props.icons.split(','));
+const rootStyle = computed<string>(() => (props.gutter > 0 ? 'padding: ' + props.gutter.toString() + 'px; ' : '') + props.customStyle);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-grid', 't-grid--' + props.theme];
+  if (props.border) l.push('t-grid--bordered');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : ''; }
+function onItem(i: number): void { emit('click', i); }
+</script>
+
+<style>
+.t-grid { flex-direction: row; flex-wrap: wrap; background-color: #ffffff; }
+.t-grid--card { border-radius: 18rpx; }
+.t-grid--bordered { border-top-width: 1rpx; border-top-style: solid; border-top-color: #e7e7e7; }
+</style>

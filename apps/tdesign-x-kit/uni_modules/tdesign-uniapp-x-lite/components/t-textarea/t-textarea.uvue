@@ -1,0 +1,66 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <text v-if="label.length > 0" class="t-textarea__label">{{ label }}</text>
+    <textarea :class="areaClass" :value="inner" :placeholder="placeholder" :disabled="disabled || readonly"
+      :maxlength="allowInputOverMax ? -1 : maxlength" :focus="focus" :auto-height="autosize" :confirm-type="confirmType" @input="onInput" @focus="onFocus" @blur="onBlur" @confirm="emit('enter')" @linechange="emit('line-change')"></textarea>
+    <text v-if="indicator" class="t-textarea__indicator">{{ countText }}</text>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Textarea — 按 textarea.vue/textarea.less 重写，复用 UTS 原生 <textarea> 的 InputEvent 范式。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  label: { type: String, default: '' },
+  placeholder: { type: String, default: '请输入' },
+  disabled: { type: Boolean, default: false },
+  readonly: { type: Boolean, default: false },
+  bordered: { type: Boolean, default: false },
+  autosize: { type: Boolean, default: false },
+  indicator: { type: Boolean, default: false },
+  maxlength: { type: Number, default: -1 },
+  maxcharacter: { type: Number, default: -1 },
+  allowInputOverMax: { type: Boolean, default: false },
+  focus: { type: Boolean, default: false },
+  confirmType: { type: String, default: 'return' },
+  cursorColor: { type: String, default: '#0052d9' },
+  fixed: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value', 'focus', 'blur', 'enter', 'line-change']);
+const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { inner.value = v; });
+const countText = computed<string>(() => inner.value.length.toString() + '/' + props.maxlength.toString());
+const rootClass = computed<string>(() => 't-textarea' + (props.disabled ? ' t-textarea--disabled' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const areaClass = computed<string>(() => 't-textarea__control' + (props.bordered ? ' t-textarea__control--bordered' : ''));
+function trimByCharacter(v: string): string {
+  if (props.maxcharacter <= 0 || props.allowInputOverMax) return v;
+  let used: number = 0; let out: string = '';
+  for (let i = 0; i < v.length; i++) {
+    const c: string = v.charAt(i);
+    const w: number = c.charCodeAt(0) > 127 ? 2 : 1;
+    if (used + w > props.maxcharacter) break;
+    used = used + w; out = out + c;
+  }
+  return out;
+}
+function onInput(e: InputEvent): void {
+  inner.value = trimByCharacter(e.detail.value);
+  if (!props.allowInputOverMax && props.maxlength > 0 && inner.value.length > props.maxlength) inner.value = inner.value.substring(0, props.maxlength);
+  emit('update:value', inner.value);
+  emit('change', inner.value);
+}
+function onFocus(): void { emit('focus'); }
+function onBlur(): void { emit('blur'); }
+</script>
+
+<style>
+.t-textarea { flex-direction: column; padding: 32rpx; background-color: #ffffff; }
+.t-textarea__label { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); margin-bottom: 16rpx; }
+.t-textarea__control { width: 100%; height: 200rpx; font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+.t-textarea__control--bordered { border-width: 2rpx; border-style: solid; border-color: #dddddd; border-radius: 12rpx; padding: 16rpx; }
+.t-textarea__indicator { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); text-align: right; margin-top: 16rpx; }
+</style>

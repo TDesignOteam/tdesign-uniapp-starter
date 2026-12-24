@@ -1,0 +1,37 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <image v-if="image.length > 0" class="t-empty__image" :src="image" mode="aspectFit"></image>
+    <t-icon v-else class="t-empty__icon" :name="iconName" size="192rpx" color="#00000066"></t-icon>
+    <text v-if="description.length > 0" class="t-empty__description">{{ description }}</text>
+    <view class="t-empty__action">
+      <slot name="action"></slot>
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Empty — 按 empty.less 与 _example/base|imageEmpty|buttonEmpty 重写（icon 映射字符图形，image 用本地静态资源） */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  description: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  image: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-empty'];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const iconName = computed<string>(() => props.icon.length > 0 ? props.icon : 'info-circle-filled');
+</script>
+
+<style>
+.t-empty { flex-direction: column; align-items: center; justify-content: center; padding-top: 48rpx; padding-bottom: 48rpx; }
+.t-empty__image { width: 192rpx; height: 192rpx; }
+.t-empty__icon { font-size: 192rpx; color: #00000066; }
+.t-empty__description { font-size: 28rpx; color: #00000066; margin-top: 32rpx; }
+.t-empty__action { flex-direction: row; align-items: center; margin-top: 64rpx; }
+</style>

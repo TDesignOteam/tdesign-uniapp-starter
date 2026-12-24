@@ -1,0 +1,151 @@
+<template>
+  <view :class="rootClass" :style="rootStyle" @click="handleTap">
+    <t-icon v-if="icon.length > 0" :class="iconClass" :name="icon" @click="handleTap"></t-icon>
+    <view :class="contentClass">
+      <slot></slot>
+      <text v-if="content.length > 0" :class="textClass">{{ content }}</text>
+    </view>
+    <view v-if="closable && !disabled" class="t-tag__close">
+      <t-icon class="t-tag__close-icon" name="close" size="24rpx" color="#00000066"></t-icon>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Tag — 按 tag.less 的 variant×theme×size×shape 矩阵与 _example 5 类示例重写 */
+import { computed } from 'vue';
+const props = defineProps({
+  maxWidth: { type: String, default: '' },
+  theme: { type: String, default: 'default' },
+  variant: { type: String, default: 'dark' },
+  shape: { type: String, default: 'square' },
+  size: { type: String, default: 'medium' },
+  content: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  closable: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+});
+const emit = defineEmits(['click', 'close']);
+const rootStyle = computed<string>(() => props.customStyle + (props.maxWidth.length > 0 ? '; max-width: ' + props.maxWidth : ''));
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-tag'];
+  list.push('t-tag--' + props.variant);
+  list.push('t-tag--' + props.theme);
+  list.push('t-tag--' + props.shape);
+  list.push('t-tag--' + props.size);
+  list.push('t-tag--size-' + props.size);
+  list.push('t-tag--state-' + props.variant + '-' + props.theme + (props.disabled ? '-disabled' : ''));
+  if (props.disabled) list.push('t-tag--disabled');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const textClass = computed<string>(() => {
+  const list: string[] = ['t-tag__text', 't-tag__text--' + props.size];
+  list.push('t-tag__text--' + props.variant);
+  list.push('t-tag__text--state-' + props.variant + '-' + props.theme + (props.disabled ? '-disabled' : ''));
+  return list.join(' ');
+});
+const contentClass = computed<string>(() => 't-tag__content');
+const iconClass = computed<string>(() => 't-tag__icon t-tag__icon--' + props.size);
+function handleTap(): void { if (!props.disabled) emit('click'); }
+function handleClose(): void { if (!props.disabled) emit('close'); }
+</script>
+
+<style>
+
+/* 官方 tag.less 变体/形状类（等价于 state 矩阵，便于旧版样式覆盖） */
+.t-tag--dark { background-color: #e8e8e8; }
+.t-tag--light { background-color: #f2f3ff; }
+.t-tag--outline { border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-tag--light-outline { background-color: #f2f3ff; border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+.t-tag--square { border-radius: 6rpx; }
+
+.t-tag { flex-direction: row; align-items: center; justify-content: center; border-radius: 6rpx; }
+.t-tag__content { flex-direction: row; align-items: center; justify-content: center; }
+.t-tag__text { color: #000000e6; }
+.t-tag__text--small { font-size: 20rpx; }
+.t-tag__text--medium { font-size: 24rpx; }
+.t-tag__text--large { font-size: 28rpx; }
+.t-tag__text--extra-large { font-size: 28rpx; }
+.t-tag__icon { margin-right: 4rpx; }
+.t-tag__icon--small { font-size: 24rpx; }
+.t-tag__icon--medium { font-size: 28rpx; }
+.t-tag__icon--large { font-size: 32rpx; }
+.t-tag__icon--extra-large { font-size: 32rpx; }
+.t-tag--small { padding-left: 10rpx; padding-right: 10rpx; padding-top: 2rpx; padding-bottom: 2rpx; }
+.t-tag--medium { padding-left: 14rpx; padding-right: 14rpx; padding-top: 2rpx; padding-bottom: 2rpx; }
+.t-tag--large { padding-left: 14rpx; padding-right: 14rpx; padding-top: 4rpx; padding-bottom: 4rpx; }
+.t-tag--extra-large { padding-left: 30rpx; padding-right: 30rpx; padding-top: 16rpx; padding-bottom: 16rpx; }
+.t-tag--round { border-radius: 999px; }
+.t-tag--mark { border-radius: 999px 6rpx 6rpx 999px; }
+.t-tag__close { margin-left: 8rpx; width: 28rpx; height: 28rpx; align-items: center; justify-content: center; }
+.t-tag__close-icon { font-size: 24rpx; color: #00000066; }
+.t-tag--state-dark-default { background-color: #e8e8e8; }
+.t-tag--state-light-default { background-color: #f3f3f3; }
+.t-tag--state-outline-default { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #e8e8e8; }
+.t-tag--state-light-outline-default { background-color: #f3f3f3; border-width: 2rpx; border-style: solid; border-color: #e8e8e8; }
+/* 官方 tag.less：--default 在四种 variant 下都用 @tag-default-font-color = @text-color-primary */
+.t-tag__text--state-dark-default { color: #000000e6; }
+.t-tag__text--state-light-default { color: #000000e6; }
+.t-tag__text--state-outline-default { color: #000000e6; }
+.t-tag__text--state-light-outline-default { color: #000000e6; }
+.t-tag--state-dark-default-disabled { background-color: #eeeeee; }
+.t-tag--state-light-default-disabled { background-color: #eeeeee; }
+.t-tag--state-outline-default-disabled { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-tag--state-light-outline-default-disabled { background-color: #eeeeee; }
+.t-tag__text--state-dark-default-disabled, .t-tag__text--state-light-default-disabled, .t-tag__text--state-outline-default-disabled, .t-tag__text--state-light-outline-default-disabled { color: #00000042; }
+.t-tag--state-dark-primary { background-color: #0052d9; }
+.t-tag--state-light-primary { background-color: #f2f3ff; }
+.t-tag--state-outline-primary { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+.t-tag--state-light-outline-primary { background-color: #f2f3ff; border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+.t-tag__text--state-dark-primary { color: #ffffff; }
+.t-tag__text--state-light-primary { color: #0052d9; }
+.t-tag__text--state-outline-primary { color: #0052d9; }
+.t-tag__text--state-light-outline-primary { color: #0052d9; }
+.t-tag--state-dark-primary-disabled { background-color: #eeeeee; }
+.t-tag--state-light-primary-disabled { background-color: #eeeeee; }
+.t-tag--state-outline-primary-disabled { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-tag--state-light-outline-primary-disabled { background-color: #eeeeee; }
+.t-tag__text--state-dark-primary-disabled, .t-tag__text--state-light-primary-disabled, .t-tag__text--state-outline-primary-disabled, .t-tag__text--state-light-outline-primary-disabled { color: #00000042; }
+.t-tag--state-dark-success { background-color: #2ba471; }
+.t-tag--state-light-success { background-color: #e3f9e9; }
+.t-tag--state-outline-success { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #2ba471; }
+.t-tag--state-light-outline-success { background-color: #e3f9e9; border-width: 2rpx; border-style: solid; border-color: #2ba471; }
+.t-tag__text--state-dark-success { color: #ffffff; }
+.t-tag__text--state-light-success { color: #2ba471; }
+.t-tag__text--state-outline-success { color: #2ba471; }
+.t-tag__text--state-light-outline-success { color: #2ba471; }
+.t-tag--state-dark-success-disabled { background-color: #eeeeee; }
+.t-tag--state-light-success-disabled { background-color: #eeeeee; }
+.t-tag--state-outline-success-disabled { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-tag--state-light-outline-success-disabled { background-color: #eeeeee; }
+.t-tag__text--state-dark-success-disabled, .t-tag__text--state-light-success-disabled, .t-tag__text--state-outline-success-disabled, .t-tag__text--state-light-outline-success-disabled { color: #00000042; }
+.t-tag--state-dark-warning { background-color: #e37318; }
+.t-tag--state-light-warning { background-color: #fff1e9; }
+.t-tag--state-outline-warning { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #e37318; }
+.t-tag--state-light-outline-warning { background-color: #fff1e9; border-width: 2rpx; border-style: solid; border-color: #e37318; }
+.t-tag__text--state-dark-warning { color: #ffffff; }
+.t-tag__text--state-light-warning { color: #e37318; }
+.t-tag__text--state-outline-warning { color: #e37318; }
+.t-tag__text--state-light-outline-warning { color: #e37318; }
+.t-tag--state-dark-warning-disabled { background-color: #eeeeee; }
+.t-tag--state-light-warning-disabled { background-color: #eeeeee; }
+.t-tag--state-outline-warning-disabled { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-tag--state-light-outline-warning-disabled { background-color: #eeeeee; }
+.t-tag__text--state-dark-warning-disabled, .t-tag__text--state-light-warning-disabled, .t-tag__text--state-outline-warning-disabled, .t-tag__text--state-light-outline-warning-disabled { color: #00000042; }
+.t-tag--state-dark-danger { background-color: #d54941; }
+.t-tag--state-light-danger { background-color: #fff0ed; }
+.t-tag--state-outline-danger { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #d54941; }
+.t-tag--state-light-outline-danger { background-color: #fff0ed; border-width: 2rpx; border-style: solid; border-color: #d54941; }
+.t-tag__text--state-dark-danger { color: #ffffff; }
+.t-tag__text--state-light-danger { color: #d54941; }
+.t-tag__text--state-outline-danger { color: #d54941; }
+.t-tag__text--state-light-outline-danger { color: #d54941; }
+.t-tag--state-dark-danger-disabled { background-color: #eeeeee; }
+.t-tag--state-light-danger-disabled { background-color: #eeeeee; }
+.t-tag--state-outline-danger-disabled { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-tag--state-light-outline-danger-disabled { background-color: #eeeeee; }
+.t-tag__text--state-dark-danger-disabled, .t-tag__text--state-light-danger-disabled, .t-tag__text--state-outline-danger-disabled, .t-tag__text--state-light-outline-danger-disabled { color: #00000042; }
+</style>

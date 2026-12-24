@@ -1,0 +1,32 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view v-for="(opt, i) in optionList" :key="i" :class="optionClass(i)" @click="onSelect(i)">
+      <text :class="optionTextClass(i)">{{ opt }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign PickerItem — 单列选项形态（options/format），配合 t-picker 使用。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  options: { type: String, default: '' },
+  format: { type: String, default: '' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change']);
+const current = ref<number>(0);
+const optionList = computed<Array<string>>(() => props.options.length > 0 ? props.options.split(',') : []);
+const rootClass = computed<string>(() => 't-picker-item' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function optionClass(i: number): string { return 't-picker-item__option' + (i === current.value ? ' t-picker-item__option--active' : ''); }
+function optionTextClass(i: number): string { return 't-picker-item__option-text' + (i === current.value ? ' t-picker-item__option-text--active' : ''); }
+function onSelect(i: number): void { current.value = i; emit('change', i.toString()); }
+</script>
+
+<style>
+.t-picker-item { flex-direction: column; align-items: center; }
+.t-picker-item__option { align-items: center; justify-content: center; height: 80rpx; }
+.t-picker-item__option-text { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
+.t-picker-item__option-text--active { color: #0052d9; font-weight: 600; }
+</style>

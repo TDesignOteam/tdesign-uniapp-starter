@@ -1,0 +1,33 @@
+<template>
+  <view :class="rootClass" :style="rootStyle + '; ' + customStyle"><slot></slot></view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Col — 按 _example/base|offset 的 24 栅格 / offset / gutter 语义重写 */
+import { computed } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  span: { type: Number, default: 24 },
+  offset: { type: Number, default: 0 },
+  gutter: { type: Number, default: 0 },
+  customClass: { type: String, default: '' },
+});
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-col'];
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const rootStyle = computed<string>(() => {
+  let v: number = props.span;
+  if (v < 0) v = 0;
+  if (v > 24) v = 24;
+  let s: string = 'width: ' + Math.round(v / 24 * 100).toString() + '%';
+  if (props.offset > 0) s += '; margin-left: ' + Math.round(props.offset / 24 * 100).toString() + '%';
+  if (props.gutter > 0) s += '; padding-left: ' + props.gutter.toString() + 'rpx; padding-right: ' + props.gutter.toString() + 'rpx';
+  return s;
+});
+</script>
+
+<style>
+.t-col { flex-direction: column; }
+</style>

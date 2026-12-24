@@ -1,0 +1,72 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <swiper class="t-swiper-host" :autoplay="autoplay" :current="current" :interval="interval"
+      :duration="duration" :circular="loop" :vertical="direction === 'vertical'"
+      :display-multiple-items="displayMultipleItems" :next-margin="nextMargin" :previous-margin="previousMargin"
+      :easing-function="easingFunction" :style="hostStyle" @change="onChange">
+      <swiper-item v-for="(item, i) in items" :key="i" class="t-swiper__item">
+        <image class="t-swiper__image" :src="item" :mode="imageMode" @click="onTap(i)" @load="emit('image-load')"></image>
+      </swiper-item>
+    </swiper>
+    <view v-if="showNav" :class="navClass">
+      <view v-for="(item, i) in items" :key="i" :class="dotClass(i)"></view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Swiper — 按 swiper.vue / swiper.less 重写；原生 <swiper>/<swiper-item> + 分页点导航。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  list: { type: String, default: '' },
+  current: { type: Number, default: 0 },
+  autoplay: { type: Boolean, default: true },
+  interval: { type: Number, default: 5000 },
+  duration: { type: Number, default: 300 },
+  loop: { type: Boolean, default: true },
+  direction: { type: String, default: 'horizontal' },
+  height: { type: Number, default: 192 },
+  navigation: { type: Boolean, default: true },
+  paginationPosition: { type: String, default: 'bottom' },
+  displayMultipleItems: { type: Number, default: 1 },
+  nextMargin: { type: String, default: '' },
+  previousMargin: { type: String, default: '' },
+  easingFunction: { type: String, default: 'default' },
+  snapToEdge: { type: Boolean, default: false },
+  imageProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'animationfinish', 'click', 'image-load']);
+const navCurrent = ref<number>(props.current);
+watch(() => props.current, (v: number) => { navCurrent.value = v; });
+const items = computed<Array<string>>(() => props.list.length > 0 ? props.list.split(',') : []);
+const showNav = computed<boolean>(() => props.navigation);
+const hostStyle = computed<string>(() => 'height: ' + props.height.toString() + 'px');
+const imageMode = computed<string>(() => {
+  const m = props.imageProps.getString('mode');
+  return m == null || m.length === 0 ? 'aspectFill' : m;
+});
+const rootClass = computed<string>(() => 't-swiper' + (props.snapToEdge ? ' t-swiper--snap-to-edge' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+const navClass = computed<string>(() => 't-swiper__nav t-swiper__nav--' + props.paginationPosition);
+function dotClass(i: number): string { return 't-swiper__dot' + (i === navCurrent.value ? ' t-swiper__dot--active' : ''); }
+function onChange(): void {
+  const n: number = items.value.length;
+  navCurrent.value = n > 0 ? (navCurrent.value + 1) % n : 0;
+  emit('change', navCurrent.value);
+  emit('animationfinish', navCurrent.value);
+}
+function onTap(i: number): void { emit('click', i); }
+</script>
+
+<style>
+.t-swiper { position: relative; border-radius: 18rpx; overflow: hidden; }
+.t-swiper-host { width: 100%; }
+.t-swiper__item { align-items: center; justify-content: center; }
+.t-swiper__image { width: 100%; height: 100%; border-radius: 18rpx; }
+.t-swiper__nav { position: absolute; flex-direction: row; align-items: center; justify-content: center; left: 0; right: 0; }
+.t-swiper__nav--bottom, .t-swiper__nav--bottom-left, .t-swiper__nav--bottom-right { bottom: 16rpx; }
+.t-swiper__nav--top, .t-swiper__nav--top-left, .t-swiper__nav--top-right { top: 16rpx; }
+.t-swiper__dot { width: 12rpx; height: 12rpx; border-radius: 50%; background-color: #ffffff; margin-left: 6rpx; margin-right: 6rpx; }
+.t-swiper__dot--active { background-color: #0052d9; }
+</style>

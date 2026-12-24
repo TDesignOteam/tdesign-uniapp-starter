@@ -1,0 +1,86 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="handleTap">
+    <t-icon v-if="icon.length > 0" class="t-check-tag__icon" :name="icon" size="28rpx" @click="handleTap"></t-icon>
+    <text :class="textClass">{{ content }}</text>
+    <view v-if="closable" class="t-check-tag__close" @click.stop="handleClose">
+      <t-icon class="t-check-tag__close-icon" name="close" size="24rpx" color="#00000099" @click="handleTap"></t-icon>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  defaultChecked: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  content: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  checked: { type: Boolean, default: false },
+  variant: { type: String, default: 'dark' },
+  shape: { type: String, default: 'square' },
+  theme: { type: String, default: '' },
+  size: { type: String, default: 'medium' },
+  closable: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'click', 'close']);
+const inner = ref<boolean>(props.checked || props.defaultChecked);
+watch(() => props.checked, (v: boolean) => { inner.value = v; });
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-check-tag'];
+  list.push('t-check-tag--' + props.variant);
+  list.push('t-check-tag--' + props.size);
+  list.push('t-check-tag--' + props.shape);
+  list.push('t-check-tag--' + props.shape);
+  list.push('t-check-tag--size-' + props.size);
+  if (props.theme.length > 0) list.push('t-check-tag--theme-' + props.theme);
+  if (inner.value) list.push('t-check-tag--checked');
+  if (props.disabled) list.push('t-check-tag--disabled');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+const textClass = computed<string>(() => {
+  const list: string[] = ['t-check-tag__text'];
+  if (inner.value) list.push('t-check-tag__text--checked');
+  return list.join(' ');
+});
+function handleTap(): void {
+  if (props.disabled) return;
+  inner.value = !inner.value;
+  emit('change', inner.value);
+  emit('click');
+}
+function handleClose(): void { if (!props.disabled) emit('close'); }
+</script>
+
+<style>
+.t-check-tag { flex-direction: row; align-items: center; justify-content: center; height: 56rpx; padding-left: 14rpx; padding-right: 14rpx; border-radius: 6rpx; background-color: #e8e8e8; }
+.t-check-tag--size-small { height: 44rpx; }
+.t-check-tag--size-large { height: 68rpx; }
+.t-check-tag--outline { background-color: transparent; border-width: 2rpx; border-style: solid; border-color: #dcdcdc; }
+.t-check-tag__icon { font-size: 32rpx; margin-right: 4rpx; }
+.t-check-tag__icon--large, .t-check-tag__icon--extra-large { font-size: 32rpx; }
+.t-check-tag--dark { background-color: #e8e8e8; }
+.t-check-tag--light { background-color: #f2f3ff; }
+.t-check-tag--outline { background-color: #ffffff; border-width: 2rpx; border-style: solid; border-color: #dddddd; }
+.t-check-tag--light-outline { background-color: #f2f3ff; border-width: 2rpx; border-style: solid; border-color: #0052d9; }
+
+.t-check-tag--small { height: 44rpx; padding-left: 10rpx; padding-right: 10rpx; }
+.t-check-tag--medium { height: 56rpx; padding-left: 14rpx; padding-right: 14rpx; }
+.t-check-tag--large { height: 64rpx; padding-left: 14rpx; padding-right: 14rpx; }
+.t-check-tag--extra-large { height: 80rpx; padding-left: 30rpx; padding-right: 30rpx; }
+.t-check-tag--mark { border-radius: 999px 6rpx 6rpx 999px; }
+
+.t-check-tag--round { border-radius: 999px; }
+.t-check-tag--square { border-radius: 6rpx; }
+.t-check-tag--checked { background-color: #d9e7ff; border-color: #0052d9; }
+.t-check-tag--theme-success { background-color: #e3f9e9; }
+.t-check-tag--theme-warning { background-color: #fff1e9; }
+.t-check-tag--theme-error { background-color: #fff0ed; }
+.t-check-tag--disabled { opacity: 0.4; }
+.t-check-tag__text { font-size: 24rpx; color: #000000e6; }
+.t-check-tag__text--checked { color: #0052d9; }
+.t-check-tag__close { margin-left: 8rpx; width: 28rpx; height: 28rpx; align-items: center; justify-content: center; }
+.t-check-tag__close-icon { font-size: 24rpx; color: #00000099; }
+</style>

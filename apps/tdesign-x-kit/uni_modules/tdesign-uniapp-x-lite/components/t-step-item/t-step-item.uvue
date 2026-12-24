@@ -1,0 +1,74 @@
+<template>
+  <view :class="rootClass" :style="customStyle" @click="tap">
+    <view :class="circleClass" :style="circleStyle">
+      <text v-if="theme === 'default'" :class="circleTextClass">{{ (index + 1).toString() }}</text>
+    </view>
+    <view v-if="index < count - 1" :class="lineClass"></view>
+    <view :class="contentClass">
+      <text :class="titleClass">{{ title }}</text>
+      <text v-if="content.length > 0" class="t-steps-item__description">{{ content }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign StepItem — 4 种 status 的色彩矩阵 + default/dot 主题 + horizontal/vertical 布局。 */
+import { computed } from 'vue';
+const props = defineProps({
+  extra: { type: String, default: '' },
+  customStyle: { type: String, default: '' },
+  title: { type: String, default: '' },
+  content: { type: String, default: '' },
+  status: { type: String, default: 'default' },
+  icon: { type: String, default: '' },
+  theme: { type: String, default: 'default' },
+  layout: { type: String, default: 'horizontal' },
+  index: { type: Number, default: 0 },
+  count: { type: Number, default: 1 },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change']);
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-steps-item', 't-steps-item--' + props.status, 't-steps-item--' + props.layout];
+  if (props.theme === 'dot') l.push('t-steps-item--dot');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const contentClass = computed<string>(() => 't-steps-item__content' + (props.layout === 'vertical' ? ' t-steps-item__content--vertical' : ''));
+const circleClass = computed<string>(() => props.theme === 'dot' ? 't-steps-item__dot t-steps-item__dot--' + props.status : 't-steps-item__circle t-steps-item__circle--' + props.status);
+const circleTextClass = computed<string>(() => 't-steps-item__circle-text t-steps-item__circle-text--' + props.status);
+const lineClass = computed<string>(() => 't-steps-item__line t-steps-item__line--' + (props.status === 'finish' ? 'finish' : 'default') + ' t-steps-item__line--' + props.layout);
+const titleClass = computed<string>(() => 't-steps-item__title t-steps-item__title--' + props.status);
+const circleStyle = computed<string>(() => '');
+function tap(): void { emit('change'); }
+</script>
+
+<style>
+.t-steps-item { position: relative; flex: 1; flex-direction: column; align-items: center; }
+.t-steps-item--horizontal { padding-bottom: 8rpx; }
+.t-steps-item--vertical { flex-direction: column; align-items: flex-start; width: 100%; }
+.t-steps-item__circle { width: 44rpx; height: 44rpx; border-radius: 50%; align-items: center; justify-content: center; }
+.t-steps-item__circle-text { font-size: 28rpx; }
+.t-steps-item__dot { width: 16rpx; height: 16rpx; border-radius: 50%; border-width: 2rpx; border-style: solid; margin-top: 14rpx; }
+.t-steps-item__circle--default { background-color: #f3f3f3; }
+.t-steps-item__circle-text--default, .t-steps-item__title--default { color: rgba(0, 0, 0, 0.4); }
+.t-steps-item__dot--default { border-color: #dddddd; background-color: #ffffff; }
+.t-steps-item__circle--process { background-color: #0052d9; }
+.t-steps-item__circle-text--process { color: #ffffff; }
+.t-steps-item__title--process { color: #0052d9; }
+.t-steps-item__dot--process, .t-steps-item__dot--finish { border-color: #0052d9; background-color: #0052d9; }
+.t-steps-item__circle--finish { background-color: #f2f3ff; }
+.t-steps-item__circle-text--finish { color: #0052d9; }
+.t-steps-item__title--finish { color: rgba(0, 0, 0, 0.9); }
+.t-steps-item__circle--error { background-color: #fff0ed; }
+.t-steps-item__circle-text--error, .t-steps-item__title--error { color: #d54941; }
+.t-steps-item__dot--error { border-color: #d54941; background-color: #d54941; }
+.t-steps-item__line { background-color: #dddddd; }
+.t-steps-item__line--finish { background-color: #0052d9; }
+.t-steps-item__line--horizontal { position: absolute; top: 21rpx; left: 62%; right: -38%; height: 2rpx; }
+.t-steps-item__line--vertical { position: absolute; top: 48rpx; left: 21rpx; width: 2rpx; height: 48rpx; }
+.t-steps-item__content { flex-direction: column; align-items: center; margin-top: 8rpx; }
+.t-steps-item__content--vertical { align-items: flex-start; margin-left: 56rpx; margin-top: -44rpx; margin-bottom: 24rpx; }
+.t-steps-item__title { font-size: 28rpx; line-height: 44rpx; }
+.t-steps-item__description { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); }
+</style>

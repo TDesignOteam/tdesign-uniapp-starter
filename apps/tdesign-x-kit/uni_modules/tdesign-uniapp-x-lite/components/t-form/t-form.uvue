@@ -1,0 +1,55 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <slot></slot>
+    <text class="t-form__hint">{{ resetHint }}</text>
+    <text v-if="rules.length > 0" class="t-form__rules">规则：{{ rules }}</text>
+    <text v-if="showErrorMessage && validated" class="t-form__error">{{ errorText }}</text>
+    <view :class="actionsClass">
+      <t-button size="small" theme="primary" variant="outline" content="提交" @click="onSubmit"></t-button>
+      <t-button size="small" variant="outline" content="重置" @click="onReset"></t-button>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Form — 表单容器，复用父子范式；data 用逗号串承载，submit/reset/validate 事件链。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  rules: { type: String, default: '' },
+  submitWithWarningMessage: { type: Boolean, default: false },
+  customStyle: { type: String, default: '' },
+  data: { type: String, default: '' },
+  colon: { type: Boolean, default: false },
+  contentAlign: { type: String, default: 'left' },
+  labelAlign: { type: String, default: 'right' },
+  labelWidth: { type: String, default: '81px' },
+  requiredMark: { type: Boolean, default: true },
+  requiredMarkPosition: { type: String, default: 'left' },
+  resetType: { type: String, default: 'empty' },
+  scrollToFirstError: { type: String, default: '' },
+  showErrorMessage: { type: Boolean, default: true },
+  errorMessage: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['submit', 'reset', 'validate']);
+const actionsClass = computed<string>(() => 't-form__actions' + (props.labelAlign === 'right' ? ' t-form__actions--right' : ''));
+const resetHint = computed<string>(() => '重置方式：' + props.resetType);
+const errorText = computed<string>(() => {
+  const m = props.errorMessage.getString('max');
+  return m == null || m.length === 0 ? '校验已执行' : m;
+});
+const validated = ref<boolean>(false);
+const rootClass = computed<string>(() => 't-form' + (props.submitWithWarningMessage ? ' t-form--warning-submit' : '') + ' t-form--' + props.labelAlign + (props.contentAlign === 'center' ? ' t-form--center' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function onSubmit(): void { validated.value = true; emit('validate', props.data); emit('submit', props.data); }
+function onReset(): void { validated.value = false; emit('reset'); }
+</script>
+
+<style>
+.t-form--center { align-items: center; }
+.t-form { flex-direction: column; background-color: #ffffff; }
+.t-form__rules { font-size: 22rpx; color: #00000066; padding-left: 32rpx; }
+.t-form__hint { font-size: 22rpx; color: #00000066; padding-left: 32rpx; padding-top: 8rpx; }
+.t-form__error { font-size: 22rpx; color: #0052d9; padding-left: 32rpx; padding-top: 8rpx; }
+.t-form__actions { flex-direction: row; padding: 24rpx; }
+.t-form__actions--right { justify-content: flex-end; }
+</style>

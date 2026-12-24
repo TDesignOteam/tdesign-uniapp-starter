@@ -1,0 +1,150 @@
+<template>
+  <view>
+    <view v-if="visible" :class="wrapClass" :style="wrapStyle">
+      <view :class="rootClass" :style="rootStyle">
+        <view :class="contentClass">
+          <t-loading v-if="isLoading" theme="circular" size="64rpx" layout="vertical" color="#ffffff"></t-loading>
+          <t-icon v-else-if="iconName.length > 0" :class="iconClass" :name="iconName" :size="iconSize" color="#ffffff"></t-icon>
+          <text v-if="message.length > 0" :class="textClass">{{ message }}</text>
+        </view>
+      </view>
+    </view>
+    <t-overlay v-if="overlayVisible" :visible="visible" :z-index="overlayZ" :background-color="overlayBgEff"
+      custom-style="position: fixed;" @click="handleOverlayTap"></t-overlay>
+  </view>
+</template>
+
+<script setup lang="uts">
+/**
+ * TDesign Toast — 按 toast.vue / toast.less / index.js 重写。
+ * 官方由 Toast({context, selector}) 找组件实例调 show(options)；UTS 用 toast-store.uts
+ * 的模块级响应式单例承载 showToast/hideToast，页面挂一次 <t-toast /> 即可。
+ * 几何：官方 left:50% + transform:translate(-50%,-50%) 在蒸汽模式不支持百分比 translate，
+ * 改为全屏 fixed flex 容器居中（placement 用 justify-content 切换），两端一致。
+ */
+import { computed, ref, watch, onUnmounted } from 'vue';
+import {
+  toastVisible, toastMessage, toastTheme, toastDirection, toastPlacement,
+  toastShowOverlay, toastPreventScroll, hideToast, showToast,
+} from './toast-store.uts';
+
+const props = defineProps({
+  overlayProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customStyle: { type: String, default: '' },
+  // 官方组件式 API（toast/props.ts）；命令式 showToast 仍可用，两者写入同一 store
+  direction: { type: String, default: 'row' },
+  duration: { type: Number, default: 2000 },
+  icon: { type: String, default: '' },
+  message: { type: String, default: '' },
+  placement: { type: String, default: 'middle' },
+  preventScrollThrough: { type: Boolean, default: false },
+  showOverlay: { type: Boolean, default: false },
+  theme: { type: String, default: '' },
+  usingCustomNavbar: { type: Boolean, default: false },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['close', 'destroy']);
+const visible = computed<boolean>(() => toastVisible.value);
+const message = computed<string>(() => toastMessage.value);
+const theme = computed<string>(() => toastTheme.value);
+const direction = computed<string>(() => toastDirection.value);
+const placement = computed<string>(() => toastPlacement.value);
+const isLoading = computed<boolean>(() => theme.value === 'loading');
+const overlayVisible = computed<boolean>(() => toastShowOverlay.value || toastPreventScroll.value);
+const overlayBg = computed<string>(() => toastShowOverlay.value ? 'rgba(0, 0, 0, 0.6)' : 'rgba(0, 0, 0, 0)');
+const overlayZ = computed<number>(() => {
+  const z = props.overlayProps.getNumber('zIndex');
+  return z == null ? 11000 : z;
+});
+const overlayBgEff = computed<string>(() => {
+  const c = props.overlayProps.getString('backgroundColor');
+  return c == null || c.length === 0 ? overlayBg.value : c;
+});
+const iconName = computed<string>(() => {
+  if (theme.value === 'success') return 'check-circle';
+  if (theme.value === 'warning') return 'error-circle';
+  if (theme.value === 'error') return 'close-circle';
+  return props.icon;
+});
+const iconSize = computed<string>(() => direction.value === 'column' ? '64rpx' : '48rpx');
+const iconClass = computed<string>(() => 't-toast__icon t-toast__icon--' + direction.value);
+const wrapClass = computed<string>(() => 't-toast__wrap t-toast__wrap--' + placement.value);
+const wrapStyle = computed<string>(() => {
+  let s: string = '';
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  let t: number = 380;
+  if (placement.value === 'top') t = 170;
+  if (placement.value === 'bottom') t = 620;
+  s = 'top: ' + t.toString() + 'px';
+  // #endif
+  return s;
+});
+const contentClass = computed<string>(() => 't-toast__content t-toast__content--' + direction.value);
+const textClass = computed<string>(() => 't-toast__text t-toast__text--' + direction.value);
+const rootClass = computed<string>(() => {
+  const list: string[] = ['t-toast', 't-toast--' + direction.value];
+  if (theme.value.length > 0) list.push('t-toast--' + theme.value);
+  if (message.value.length > 0) list.push('t-toast--with-text');
+  if (props.customClass.length > 0) list.push(props.customClass);
+  return list.join(' ');
+});
+// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+const frame = ref<number>(toastVisible.value ? 8 : 0);
+let frameTimer: number = 0;
+// #endif
+const rootStyle = computed<string>(() => {
+  let s: string = '';
+  if (props.customStyle.length > 0) s += props.customStyle;
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  s += '; opacity: ' + (frame.value / 8).toString();
+  // #endif
+  return s;
+});
+function handleOverlayTap(): void {
+  if (toastPreventScroll.value) hideToast();
+}
+watch(() => props.message, (v: string) => {
+  if (v.length > 0) {
+    showToast(v, props.theme, props.direction, props.placement, props.duration, props.showOverlay, props.preventScrollThrough);
+  }
+}, { immediate: true });
+watch(() => toastVisible.value, (v: boolean) => {
+  if (!v) emit('close');
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  clearInterval(frameTimer);
+  let n = v ? 0 : 8;
+  frameTimer = setInterval(() => {
+    n = v ? n + 1 : n - 1;
+    frame.value = n;
+    if ((v && n >= 8) || (!v && n <= 0)) clearInterval(frameTimer);
+  }, 37);
+  // #endif
+});
+onUnmounted(() => {
+  emit('destroy');
+  // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+  clearInterval(frameTimer);
+  // #endif
+});
+</script>
+
+<style>
+.t-toast__wrap { position: fixed; left: 0; right: 0; align-items: center; justify-content: center; }
+.t-toast { background-color: rgba(0, 0, 0, 0.6); border-radius: 12rpx; max-width: 370rpx; color: #ffffff; flex-direction: column; align-items: stretch; }
+.t-toast--column { padding: 48rpx; min-width: 160rpx; min-height: 160rpx; border-radius: 16rpx; align-items: center; justify-content: center; }
+.t-toast--loading.t-toast--with-text { min-width: 204rpx; min-height: 204rpx; }
+.t-toast__content { align-items: center; }
+.t-toast__content--row { flex-direction: row; padding-top: 28rpx; padding-bottom: 28rpx; padding-left: 44rpx; padding-right: 44rpx; }
+.t-toast__content--column { flex-direction: column; align-items: center; justify-content: center; }
+.t-toast__icon--row { font-size: 48rpx; }
+.t-toast__icon--column { font-size: 64rpx; }
+.t-toast__text { font-size: 28rpx; color: #ffffff; }
+.t-toast__text--row { margin-left: 16rpx; }
+.t-toast__text--column { margin-top: 16rpx; }
+/* #ifdef WEB */
+.t-toast { transition: opacity 300ms ease; }
+.t-toast__wrap--top { top: 25%; }
+.t-toast__wrap--middle { top: 45%; }
+.t-toast__wrap--bottom { top: 75%; }
+/* #endif */
+</style>

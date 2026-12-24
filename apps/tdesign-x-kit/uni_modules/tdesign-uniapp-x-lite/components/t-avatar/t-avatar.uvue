@@ -1,0 +1,71 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <image v-if="image.length > 0 && showImage" :class="imageClass" :src="image" :mode="imageMode" @error="onError"></image>
+    <t-icon v-else-if="icon.length > 0" :class="iconClass" :name="icon" :size="iconSize"></t-icon>
+    <text v-else :class="textClass">{{ alt }}</text>
+    <t-badge v-if="badgeCount.length > 0" :count="badgeCount" :dot="badgeDot"></t-badge>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Avatar — 按 avatar.less 的 3 尺寸 / 2 形状徽标矩阵重写。 */
+import { computed, ref } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  image: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  alt: { type: String, default: '' },
+  size: { type: String, default: 'medium' },
+  shape: { type: String, default: 'circle' },
+  bordered: { type: Boolean, default: false },
+  hideOnLoadFailed: { type: Boolean, default: false },
+  badgeProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  imageProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const imageMode = computed<string>(() => {
+  const m = props.imageProps.getString('mode');
+  return m == null || m.length === 0 ? 'aspectFill' : m;
+});
+const emit = defineEmits(['error']);
+const failed = ref<boolean>(false);
+const showImage = computed<boolean>(() => !(props.hideOnLoadFailed && failed.value));
+function onError(): void { failed.value = true; emit('error'); }
+const badgeCount = computed<string>(() => {
+  const c = props.badgeProps.getString('count');
+  return c == null ? '' : c;
+});
+const badgeDot = computed<boolean>(() => props.badgeProps.getBoolean('dot') == true);
+const iconSize = computed<string>(() => {
+  if (props.size === 'small') return '40rpx';
+  if (props.size === 'large') return '64rpx';
+  return '48rpx';
+});
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-avatar', 't-avatar--' + props.size, 't-avatar--' + props.shape];
+  if (props.bordered) l.push('t-avatar--bordered');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const imageClass = computed<string>(() => 't-avatar__image t-avatar__image--' + props.size + ' t-avatar__image--' + props.shape);
+const iconClass = computed<string>(() => 't-avatar__icon t-avatar__icon--' + props.size);
+const textClass = computed<string>(() => 't-avatar__text t-avatar__text--' + props.size);
+</script>
+
+<style>
+.t-avatar { align-items: center; justify-content: center; background-color: #d9e1ff; overflow: hidden; position: relative; }
+.t-avatar--small { width: 80rpx; height: 80rpx; }
+.t-avatar--medium { width: 96rpx; height: 96rpx; }
+.t-avatar--large { width: 128rpx; height: 128rpx; }
+.t-avatar--circle, .t-avatar__image--circle { border-radius: 50%; }
+.t-avatar--round, .t-avatar__image--round { border-radius: 12rpx; }
+.t-avatar--bordered { border-width: 4rpx; border-style: solid; border-color: #ffffff; }
+.t-avatar__image--small { width: 80rpx; height: 80rpx; }
+.t-avatar__image--medium { width: 96rpx; height: 96rpx; }
+.t-avatar__image--large { width: 128rpx; height: 128rpx; }
+.t-avatar__icon { color: #0052d9; }
+.t-avatar__text { color: #0052d9; }
+.t-avatar__text--small { font-size: 28rpx; }
+.t-avatar__text--medium { font-size: 32rpx; }
+.t-avatar__text--large { font-size: 40rpx; }
+</style>

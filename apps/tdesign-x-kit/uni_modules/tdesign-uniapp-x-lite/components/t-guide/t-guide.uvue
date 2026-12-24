@@ -1,0 +1,83 @@
+<template>
+  <view v-if="isVisible" class="t-guide" :style="rootStyle">
+    <view v-if="showOverlay" class="t-guide__mask" @click="onSkip"></view>
+    <view :class="cardClass" :style="cardStyle">
+      <text v-if="!hideCounter" class="t-guide__counter">{{ counterLabel }}</text>
+      <text class="t-guide__title">{{ stepTitle }}</text>
+      <text class="t-guide__body">{{ stepBody }}</text>
+      <view class="t-guide__actions">
+        <text v-if="!hideBack" class="t-guide__btn" @click="onBack">{{ backText }}</text>
+        <text v-if="!hideSkip" class="t-guide__btn" @click="onSkip">{{ skipText }}</text>
+        <text class="t-guide__btn t-guide__btn--primary" @click="onNext">{{ nextText }}</text>
+      </view>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Guide — 官方依赖 createSelectorQuery 定位高亮区域；UTS 下降级为遮罩 + 步骤气泡流程。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  current: { type: Number, default: -1 },
+  defaultCurrent: { type: Number, default: 0 },
+  steps: { type: String, default: '' },
+  contents: { type: String, default: '' },
+  mode: { type: String, default: 'popover' },
+  hideBack: { type: Boolean, default: false },
+  hideCounter: { type: Boolean, default: false },
+  hideSkip: { type: Boolean, default: false },
+  highlightPadding: { type: Number, default: 16 },
+  showOverlay: { type: Boolean, default: true },
+  usingCustomNavbar: { type: Boolean, default: false },
+  zIndex: { type: Number, default: 999999 },
+  counter: { type: String, default: '' },
+  backButtonProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  nextButtonProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  finishButtonProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  skipButtonProps: { type: Object, default: (): UTSJSONObject => ({}) },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'back', 'skip', 'finish', 'nextStepClick', 'update:current']);
+const stepList = computed<Array<string>>(() => props.steps.length === 0 ? [] : props.steps.split(','));
+const bodyList = computed<Array<string>>(() => props.contents.length === 0 ? [] : props.contents.split(','));
+const index = ref<number>(props.current >= 0 ? props.current : props.defaultCurrent);
+watch(() => props.current, (v: number) => { if (v >= 0) index.value = v; });
+const total = computed<number>(() => stepList.value.length);
+const isVisible = computed<boolean>(() => total.value > 0 && index.value < total.value);
+const stepTitle = computed<string>(() => index.value < total.value ? stepList.value[index.value] : '');
+const stepBody = computed<string>(() => index.value < bodyList.value.length ? bodyList.value[index.value] : '');
+const counterText = computed<string>(() => (index.value + 1).toString() + '/' + total.value.toString());
+const counterLabel = computed<string>(() => props.counter.length === 0 ? counterText.value : props.counter.replace('${current}', (index.value + 1).toString()).replace('${total}', total.value.toString()));
+const backText = computed<string>(() => { const v = props.backButtonProps.getString('content'); return v == null || v.length === 0 ? '上一步' : v; });
+const skipText = computed<string>(() => { const v = props.skipButtonProps.getString('content'); return v == null || v.length === 0 ? '跳过' : v; });
+const nextText = computed<string>(() => {
+  const last: boolean = index.value >= total.value - 1;
+  const v = last ? props.finishButtonProps.getString('content') : props.nextButtonProps.getString('content');
+  return v == null || v.length === 0 ? (last ? '完成' : '下一步') : v;
+});
+const cardStyle = computed<string>(() => 'padding: ' + (32 + props.highlightPadding / 2).toString() + 'rpx;');
+const rootStyle = computed<string>(() => 'position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: ' + props.zIndex.toString() + '; align-items: center; justify-content: center;' + props.customStyle);
+const cardClass = computed<string>(() => 't-guide__card t-guide__card--' + props.mode + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
+function onNext(): void {
+  emit('nextStepClick', index.value);
+  if (index.value >= total.value - 1) { emit('finish'); return; }
+  index.value = index.value + 1;
+  emit('update:current', index.value);
+  emit('change', index.value);
+}
+function onBack(): void { if (index.value > 0) { index.value = index.value - 1; emit('back', index.value); emit('change', index.value); } }
+function onSkip(): void { emit('skip'); index.value = total.value; }
+</script>
+
+<style>
+.t-guide__mask { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.6); }
+.t-guide__card { width: 540rpx; background-color: #ffffff; border-radius: 24rpx; padding: 32rpx; align-items: center; }
+.t-guide__card--dialog { width: 622rpx; }
+.t-guide__counter { font-size: 24rpx; color: #00000066; margin-bottom: 16rpx; }
+.t-guide__title { font-size: 32rpx; font-weight: 600; color: #000000e6; margin-bottom: 16rpx; }
+.t-guide__body { font-size: 28rpx; color: #00000099; margin-bottom: 32rpx; }
+.t-guide__actions { flex-direction: row; align-items: center; }
+.t-guide__btn { font-size: 28rpx; color: #00000099; padding: 16rpx; }
+.t-guide__btn--primary { color: #0052d9; }
+</style>

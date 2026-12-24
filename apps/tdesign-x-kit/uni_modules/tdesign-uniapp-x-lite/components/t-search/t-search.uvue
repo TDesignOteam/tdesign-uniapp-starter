@@ -1,0 +1,101 @@
+<template>
+  <view :class="rootClass" :style="customStyle">
+    <view :class="boxClass">
+      <t-icon v-if="leftIcon.length > 0" class="t-search__icon" :name="leftIcon" size="48rpx" color="#00000066"></t-icon>
+      <input class="t-search__input" :value="inner" :placeholder="placeholder" :disabled="disabled || readonly" :type="type"
+        :focus="focus" :maxlength="maxlength" :confirm-type="confirmType" :cursor-color="cursorColor"
+        @input="onInput" @confirm="onConfirm" @focus="onFocus" @blur="onBlur"></input>
+      <t-icon v-if="clearable && inner.length > 0" class="t-search__clear" name="close-circle-filled" size="48rpx" color="#00000066" @click="onClear"></t-icon>
+    </view>
+    <text v-if="action.length > 0" class="t-search__action" @click="onAction">{{ action }}</text>
+    <view v-if="results.length > 0" class="t-search__results">
+      <text v-for="(item, i) in results" :key="i" class="t-search__result">{{ item }}</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+/** TDesign Search — 按 search.vue/search.less 重写；实证 UTS 原生 <input> 的 @input(InputEvent.detail.value)。 */
+import { computed, ref, watch } from 'vue';
+const props = defineProps({
+  customStyle: { type: String, default: '' },
+  value: { type: String, default: '' },
+  defaultValue: { type: String, default: '' },
+  placeholder: { type: String, default: '请输入' },
+  action: { type: String, default: '' },
+  clearable: { type: Boolean, default: true },
+  clearTrigger: { type: String, default: 'always' },
+  disabled: { type: Boolean, default: false },
+  focus: { type: Boolean, default: false },
+  center: { type: Boolean, default: false },
+  shape: { type: String, default: 'square' },
+  leftIcon: { type: String, default: 'search' },
+  maxlength: { type: Number, default: -1 },
+  confirmType: { type: String, default: 'search' },
+  confirmHold: { type: Boolean, default: false },
+  cursor: { type: Number, default: -1 },
+  cursorColor: { type: String, default: '#0052d9' },
+  cursorSpacing: { type: Number, default: 0 },
+  adjustPosition: { type: Boolean, default: true },
+  alwaysEmbed: { type: Boolean, default: false },
+  holdKeyboard: { type: Boolean, default: false },
+  maxcharacter: { type: Number, default: -1 },
+  readonly: { type: Boolean, default: false },
+  resultList: { type: String, default: '' },
+  type: { type: String, default: 'text' },
+  customClass: { type: String, default: '' },
+});
+const emit = defineEmits(['change', 'update:value', 'submit', 'clear', 'action-click', 'focus', 'blur']);
+const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
+watch(() => props.value, (v: string) => { inner.value = v; });
+const rootClass = computed<string>(() => {
+  const l: string[] = ['t-search'];
+  if (props.center) l.push('t-search--center');
+  if (props.disabled) l.push('t-search--disabled');
+  if (props.readonly) l.push('t-search--readonly');
+  if (props.customClass.length > 0) l.push(props.customClass);
+  return l.join(' ');
+});
+const boxClass = computed<string>(() => 't-search__input-box t-search__input-box--' + props.shape);
+const results = computed<Array<string>>(() => props.resultList.length === 0 ? [] : props.resultList.split(','));
+function trimByCharacter(v: string): string {
+  if (props.maxcharacter <= 0) return v;
+  let used: number = 0; let out: string = '';
+  for (let i = 0; i < v.length; i++) {
+    const c: string = v.charAt(i);
+    const w: number = c.charCodeAt(0) > 127 ? 2 : 1;
+    if (used + w > props.maxcharacter) break;
+    used = used + w; out = out + c;
+  }
+  return out;
+}
+function onInput(e: InputEvent): void {
+  inner.value = trimByCharacter(e.detail.value);
+  emit('update:value', inner.value);
+  emit('change', inner.value);
+}
+function onConfirm(): void { emit('submit', inner.value); }
+function onFocus(): void { emit('focus'); }
+function onBlur(): void { emit('blur'); }
+function onClear(): void {
+  inner.value = '';
+  emit('update:value', '');
+  emit('change', '');
+  emit('clear');
+}
+function onAction(): void { emit('action-click', inner.value); }
+</script>
+
+<style>
+.t-search { flex-direction: row; align-items: center; padding-top: 16rpx; padding-bottom: 16rpx; padding-left: 24rpx; padding-right: 24rpx; }
+.t-search__input-box { flex: 1; flex-direction: row; align-items: center; height: 80rpx; background-color: #f3f3f3; padding-left: 24rpx; padding-right: 24rpx; }
+.t-search__input-box--square { border-radius: 12rpx; }
+.t-search__input-box--round { border-radius: 40rpx; }
+.t-search__input { flex: 1; font-size: 32rpx; color: rgba(0, 0, 0, 0.9); height: 80rpx; }
+.t-search__icon { margin-right: 16rpx; }
+.t-search__clear { margin-left: 16rpx; }
+.t-search__results { flex-direction: column; background-color: #ffffff; margin-top: 8rpx; }
+.t-search__result { font-size: 28rpx; color: #000000e6; padding: 16rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
+.t-search--readonly { background-color: #f3f3f3; }
+.t-search__action { font-size: 32rpx; color: #0052d9; margin-left: 24rpx; }
+</style>

@@ -1,0 +1,72 @@
+<template>
+  <scroll-view class="page">
+    <text class="page__title">Calendar 日历</text>
+    <text class="page__desc">用于选择日期或日期区间。</text>
+    <text class="page__notice">Calendar · 渲染框架支持情况：Skyline、WebView</text>
+    <view class="page__section">
+      <text class="page__label">Calendar 日历</text>
+      <text class="page__group">01 组件类型</text>
+      <text class="page__sub">基础月历（点击选中日期）</text>
+      <t-calendar custom-style="margin-right: 16px" :year="2026" :month="12" @change="onChange"></t-calendar>
+      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">指定选中值 / 只读</text>
+      <t-calendar custom-style="margin-right: 16px" :year="2026" :month="1" value="2026-1-5" :readonly="true"></t-calendar>
+      <text class="page__sub">基础日历</text>
+      <view class="page__row">
+        <t-calendar custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :year="2026" :month="12" @change="onChange" :first-day-of-week="1"></t-calendar>
+      </view>
+      <text class="page__sub">带单行描述的日历</text>
+      <view class="page__row">
+        <t-calendar custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :year="2026" :month="12" @change="onChange" switch-mode="year-month"></t-calendar>
+      </view>
+      <text class="page__sub">带翻页功能的日历</text>
+      <view class="page__row">
+        <t-calendar custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :year="2026" :month="12" @change="onChange" title="选择日期"></t-calendar>
+      </view>
+      <text class="page__sub">可选择区间日期的日历</text>
+      <view class="page__row">
+        <t-calendar custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :year="2026" :month="12" @change="onChange" :use-popup="true" @close="onClose" default-value="2026-12-25"></t-calendar>
+      </view>
+      <text class="page__sub">国际化</text>
+      <view class="page__row">
+        <t-calendar custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :year="2026" :month="12" @change="onChange" :readonly="true" :visible="false"></t-calendar>
+      </view>
+      <text class="page__sub">含不可选的日历</text>
+      <view class="page__row">
+        <t-calendar custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :year="2026" :month="12" @change="onChange" confirm-btn="确定" :min-date="20261210" :max-date="20261220" :allow-same-day="true" :auto-close="false" :popup-props="popupCfg" :locale-text="localeCfg"></t-calendar>
+      </view>
+      <text class="page__status">{{ status }}</text>
+    </view>
+  </scroll-view>
+</template>
+
+<script setup lang="uts">
+import { ref } from 'vue';
+const status = ref<string>('ready');
+const popupCfg: UTSJSONObject = { title: '弹层标题' };
+const localeCfg: UTSJSONObject = { weekdays: '周日,周一,周二,周三,周四,周五,周六', title: '本地化标题' };
+function onChange(v: string): void { status.value = 'change: ' + v; }
+function onClose(v: string): void { status.value = 'close: ' + v; }
+</script>
+
+<style>
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
+.page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
+.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
+.page__label { font-size: 28rpx; color: #00000099; margin-bottom: 24rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__slot { font-size: 22rpx; color: #0052d9; }
+.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
+.page__dark { background-color: #4b4b4b; border-radius: 12rpx; padding: 16rpx; margin-bottom: 8rpx; }
+.page__col-dark { height: 64rpx; background-color: #d9e1ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-light { height: 64rpx; background-color: #f2f3ff; border-radius: 8rpx; align-items: center; justify-content: center; font-size: 24rpx; color: #0052d9; }
+.page__col-box { height: 64rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-left: 8rpx; margin-right: 8rpx; }
+.page__box { width: 120rpx; height: 72rpx; background-color: #f3f3f3; border-radius: 8rpx; align-items: center; justify-content: center; margin-right: 32rpx; }
+.page__box-text { font-size: 24rpx; color: #00000099; }
+.page__value { font-size: 24rpx; color: #00000099; margin-left: 24rpx; }
+.page__vtext { font-size: 24rpx; color: #00000099; }
+.page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
+</style>
