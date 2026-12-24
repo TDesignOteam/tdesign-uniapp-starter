@@ -1,5 +1,4 @@
-## 1.1.0（2026-12-23）
-
+## 1.1.0 (2026-12-24)
 ### Features
 
 - `Comment`: 新增 `Comment` 评论组件 @boomLL ([#4703](https://github.com/Tencent/tdesign-miniprogram/pull/4703))
@@ -39,7 +38,6 @@
 ### Others
 
 - `Style`: 统一组件分割线变量，将 `@border-level-1-color` 替换为 `@component-stroke` @anlyyao ([#4743](https://github.com/Tencent/tdesign-miniprogram/pull/4743))
-
 ## 1.0.0（2026-10-16）
 ### Features
 

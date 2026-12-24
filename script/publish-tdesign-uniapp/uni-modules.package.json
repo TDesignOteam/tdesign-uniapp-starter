@@ -2,7 +2,7 @@
   "name": "tdesign-uniapp",
   "id": "tdesign-uniapp",
   "displayName": "TDesign Uniapp",
-  "version": "0.9.1",
+  "version": "1.1.0",
   "author": "novlan1",
   "title": "tdesign-uniapp",
   "description": "TDesign Component for uniapp",
@@ -44,7 +44,8 @@
     "npmurl": "https://www.npmjs.com/package/@tdesign/uniapp",
     "darkmode": "√",
     "i18n": "√",
-    "widescreen": "√"
+    "widescreen": "√",
+    "vapor": "x"
   },
   "uni_modules": {
     "dependencies": [],
@@ -58,31 +59,82 @@
       "client": {
         "uni-app": {
           "vue": {
-            "vue2": "√",
-            "vue3": "√"
+            "vue2": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "vue3": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            }
           },
           "web": {
-            "safari": "√",
-            "chrome": "√"
+            "safari": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "chrome": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            }
           },
           "app": {
-            "vue": "√",
+            "vue": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
             "nvue": "-",
-            "android": "√",
-            "ios": "√",
-            "harmony": "√"
+            "android": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "ios": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "harmony": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            }
           },
           "mp": {
-            "weixin": "√",
-            "alipay": "√",
-            "toutiao": "√",
-            "baidu": "√",
-            "kuaishou": "√",
-            "jd": "√",
+            "weixin": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "alipay": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "toutiao": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "baidu": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "kuaishou": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "jd": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
             "harmony": "-",
-            "qq": "√",
-            "lark": "√",
-            "xhs": "√"
+            "qq": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "lark": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            },
+            "xhs": {
+              "extVersion": "1.1.0",
+              "minVersion": ""
+            }
           },
           "quickapp": {
             "huawei": "-",
@@ -100,7 +152,8 @@
             "harmony": "-"
           },
           "mp": {
-            "weixin": "-"
+            "weixin": "-",
+            "alipay": "-"
           }
         }
       }
