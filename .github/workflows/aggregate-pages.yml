@@ -2,10 +2,11 @@ name: Deploy aggregated Pages
 
 on:
   push:
-    branches:
-      - develop
-      # preview:publish 把 H5 产物提交到 dist/* 分支，push 即触发站点更新
-      - 'dist/*'
+    branches: [develop]
+  # dist/* 是 orphan 产物分支，不含 workflow 文件，push 不会触发；
+  # preview:publish 提交后发 repository_dispatch 触发站点更新
+  repository_dispatch:
+    types: [preview-updated]
   workflow_dispatch:
 
 permissions:

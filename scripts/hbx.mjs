@@ -102,7 +102,38 @@ function assertRelativeAssets(dist) {
   }
 }
 
-function publishPreview(app, dryRun) {
+function githubToken() {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  const result = run('git', ['credential', 'fill'], {
+    input: 'protocol=https\nhost=github.com\n\n',
+    cwd: ROOT,
+  });
+  const match = result.output.match(/^password=(.+)$/m);
+  return match ? match[1].trim() : '';
+}
+
+async function dispatchPreviewUpdate() {
+  const token = githubToken();
+  if (!token) {
+    console.warn('[warn] 未找到 GitHub token，站点需手动触发 Deploy aggregated Pages');
+    return;
+  }
+  const response = await fetch('https://api.github.com/repos/TDesignOteam/tdesign-uniapp-starter/dispatches', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+    body: JSON.stringify({ event_type: 'preview-updated' }),
+  });
+  console.log(response.status === 204
+    ? '[dispatch] 聚合 Pages 已触发'
+    : `[warn] dispatch HTTP ${response.status}`);
+}
+
+async function publishPreview(app, dryRun) {
   const project = projectOf(app);
   const built = cli(['publish', 'web', '--project', project]);
   if (!built.ok || !/导出Web成功|编译成功/.test(built.output)) {
@@ -134,6 +165,7 @@ function publishPreview(app, dryRun) {
   git(['--git-dir', GIT_DIR, 'update-ref', `refs/heads/${branch}`, commit.output.trim()]);
   git(['push', '-f', 'origin', branch]);
   console.log(`[push] ${branch} 已更新`);
+  await dispatchPreviewUpdate();
 }
 
 const [command, ...rest] = process.argv.slice(2);
@@ -146,7 +178,7 @@ try {
   else if (command === 'publish-preview') {
     const app = value('--app');
     if (!app || !HX_APPS.includes(app)) throw new Error(`用法: node scripts/hbx.mjs publish-preview --app <${HX_APPS.join('|')}> [--dry-run]`);
-    publishPreview(app, flag('--dry-run'));
+    await publishPreview(app, flag('--dry-run'));
   } else {
     console.log('用法: node scripts/hbx.mjs <check-compile|check-plugin [--dry-publish]|publish-preview --app <name> [--dry-run]>');
     console.log('可通过 HBUILDERX_CLI 覆盖 cli 路径；publish-preview 会先 cli publish web 再提交 dist/* 分支');

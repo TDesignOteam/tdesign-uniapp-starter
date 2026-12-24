@@ -51,7 +51,7 @@ pnpm run preview:publish -- --app starter-vue3-hx   # cli publish web 生成 H5 
 
 `check:compile` 默认只跑插件版本与示例一致的 `starter-vue3-hx`；加 `-- --all` 会带上 `starter-vue2-hx`（该工程插件仍是 0.7.1，缺 1.1.0 的 comment 组件，编译会如实报错），`-- --with-lint` 才执行耗时较长的 `lsp lint`。`check:plugin` 加 `-- --dry-publish` 改用 `--publish --dryRun --json`。
 
-`preview:publish` 会先 `cli publish web`，校验产物资源为相对路径，再用临时 git 索引构造 orphan 提交并 push 到 `dist/<app>`（不切换当前工作区）；加 `--dry-run` 只生成不提交。`dist/*` 分支的 push 会自动触发聚合 Pages 部署（也可用 `workflow_dispatch` 手动触发）。CLI 需要 HBuilderX 已启动且项目可访问；Linux CLI 版本可用于自托管 CI runner。
+`preview:publish` 会先 `cli publish web`，校验产物资源为相对路径，再用临时 git 索引构造 orphan 提交并 push 到 `dist/<app>`（不切换当前工作区）；加 `--dry-run` 只生成不提交。`dist/*` 是 orphan 产物分支（不含 workflow 文件），脚本在 push 后会发 `repository_dispatch`(`preview-updated`) 自动触发聚合 Pages；也可用 `workflow_dispatch` 手动触发。CLI 需要 HBuilderX 已启动且项目可访问；Linux CLI 版本可用于自托管 CI runner。
 
 ## 同步链路
 
