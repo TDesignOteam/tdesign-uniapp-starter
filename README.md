@@ -51,7 +51,18 @@ pnpm run preview:publish -- --app starter-vue3-hx   # cli publish web 生成 H5 
 
 `check:compile` 默认只跑插件版本与示例一致的 `starter-vue3-hx`；加 `-- --all` 会带上 `starter-vue2-hx`（该工程插件仍是 0.7.1，缺 1.1.0 的 comment 组件，编译会如实报错），`-- --with-lint` 才执行耗时较长的 `lsp lint`。`check:plugin` 加 `-- --dry-publish` 改用 `--publish --dryRun --json`。
 
-`preview:publish` 会先 `cli publish web`，校验产物资源为相对路径，再用临时 git 索引构造 orphan 提交并 push 到 `dist/<app>`（不切换当前工作区）；加 `--dry-run` 只生成不提交。由于 `dist/*` 分支的 push 不在聚合 workflow 的触发条件里，提交后需手动触发 `Deploy aggregated Pages`（`workflow_dispatch`）才会更新站点。CLI 需要 HBuilderX 已启动且项目可访问；Linux CLI 版本可用于自托管 CI runner。
+`preview:publish` 会先 `cli publish web`，校验产物资源为相对路径，再用临时 git 索引构造 orphan 提交并 push 到 `dist/<app>`（不切换当前工作区）；加 `--dry-run` 只生成不提交。`dist/*` 分支的 push 会自动触发聚合 Pages 部署（也可用 `workflow_dispatch` 手动触发）。CLI 需要 HBuilderX 已启动且项目可访问；Linux CLI 版本可用于自托管 CI runner。
+
+## 同步链路
+
+组件、示例与页面清单的源头在 `Tencent/tdesign-miniprogram`，一次同步用单入口脚本串起所有步骤：
+
+```bash
+pnpm run sync:all                 # 源大仓 init → 各 app alias 后处理 → pages.json 一致性断言 → 编译感知
+pnpm run sync:all -- --skip-init # 只跑后处理与校验
+```
+
+可用 `TDESIGN_MINIPROGRAM_ROOT` / `TDESIGN_STARTER_APPS_ROOT` 覆盖默认路径。各工程对 `@tdesign/uniapp` 的处理不同：`starter-vue3-hx` 需替换为 `uni_modules` 相对路径，`starter-vue2-hx` 只需给样式 alias 加 `~`，`starter-vue2-cli` 靠 npm 包或 `--alias` 开关解析，无需替换。
 
 ## 预览站点
 

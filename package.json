@@ -12,7 +12,8 @@
     "create:template": "node scripts/create-template.mjs",
     "check:compile": "node scripts/hbx.mjs check-compile",
     "check:plugin": "node scripts/hbx.mjs check-plugin",
-    "preview:publish": "node scripts/hbx.mjs publish-preview"
+    "preview:publish": "node scripts/hbx.mjs publish-preview",
+    "sync:all": "node scripts/sync-all.mjs"
   },
   "packageManager": "pnpm@10.27.0"
 }

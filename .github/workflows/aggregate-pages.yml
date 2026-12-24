@@ -2,11 +2,10 @@ name: Deploy aggregated Pages
 
 on:
   push:
-    branches: [develop]
-    paths:
-      - 'apps/**'
-      - 'scripts/build-site.mjs'
-      - '.github/workflows/aggregate-pages.yml'
+    branches:
+      - develop
+      # preview:publish 把 H5 产物提交到 dist/* 分支，push 即触发站点更新
+      - 'dist/*'
   workflow_dispatch:
 
 permissions:
