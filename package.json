@@ -10,5 +10,6 @@
     "check:hx": "node scripts/check-hx.mjs",
     "site:build": "node scripts/build-site.mjs",
     "create:template": "node scripts/create-template.mjs"
-  }
+  },
+  "packageManager": "pnpm@10.27.0"
 }
