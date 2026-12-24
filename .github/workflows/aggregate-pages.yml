@@ -35,6 +35,11 @@ jobs:
         with:
           ref: dist/starter-vue2-hx
           path: preview/starter-vue2-hx
+      - name: Checkout starter-vue2-cli preview
+        uses: actions/checkout@v5
+        with:
+          ref: dist/starter-vue2-cli
+          path: preview/starter-vue2-cli
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -47,14 +52,13 @@ jobs:
           # setup-node v5 默认启用包管理器缓存，会去找根 pnpm-lock.yaml（大仓根没有）
           package-manager-cache: false
 
+      # starter-vue2-cli 的 lockfile 仍是 1.0.0（没有 1.1.0 的 comment 组件），
+      # 其预览产物在 dist/starter-vue2-cli 分支，只搬运不构建
       - name: Build CLI apps
         run: |
           for app in starter starter-apply; do
             (cd "apps/$app" && pnpm install --frozen-lockfile && pnpm run build:h5)
           done
-          # vue2-cli 的 lockfile 仍锁 @tdesign/uniapp 0.7.3，而 comment 示例需要 1.1.0；
-          # 预览站点在 CI 工作区显式装 1.1.0（不提交 lockfile 变更）
-          (cd apps/starter-vue2-cli && pnpm add @tdesign/uniapp@1.1.0 && pnpm run build:h5)
 
       - name: Assemble site
         run: node scripts/build-site.mjs

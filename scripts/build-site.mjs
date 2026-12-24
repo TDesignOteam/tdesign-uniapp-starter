@@ -3,11 +3,11 @@ import path from 'node:path';
 
 const SITE = '_site';
 
-// CLI 工程由 workflow 构建；HX 工程只搬运 HBuilderX 打包好的静态产物
+// starter / starter-apply 由 workflow 构建；vue2-cli 与 HX 只搬运已有静态产物
 const SOURCES = [
   { name: 'starter', dir: 'apps/starter/dist/build/h5' },
   { name: 'starter-apply', dir: 'apps/starter-apply/dist/build/h5' },
-  { name: 'starter-vue2-cli', dir: 'apps/starter-vue2-cli/dist/build/h5' },
+  { name: 'starter-vue2-cli', dir: 'preview/starter-vue2-cli' },
   { name: 'starter-vue3-hx', dir: 'preview/starter-vue3-hx' },
   { name: 'starter-vue2-hx', dir: 'preview/starter-vue2-hx' },
 ];
