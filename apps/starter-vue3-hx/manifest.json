@@ -1,0 +1,184 @@
+{
+    "name" : "TDesign Uniapp",
+    "appid" : "__UNI__E000021",
+    "description" : "TDesign 组件库",
+    "versionName" : "1.0.2",
+    "versionCode" : 10010,
+    "transformPx" : false,
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "splashscreen" : {
+            "alwaysShowBeforeRender" : true,
+            "waiting" : true,
+            "autoclose" : true,
+            "delay" : 0
+        },
+        "modules" : {
+            "Camera" : {}
+        },
+        "distribute" : {
+            "android" : {
+                "permissions" : [
+                    "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.MOUNT_UNMOUNT_FILESYSTEMS\"/>",
+                    "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+                    "<uses-permission android:name=\"android.permission.READ_LOGS\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
+                    "<uses-feature android:name=\"android.hardware.camera.autofocus\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+                    "<uses-permission android:name=\"android.permission.GET_ACCOUNTS\"/>",
+                    "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.CHANGE_WIFI_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>",
+                    "<uses-permission android:name=\"android.permission.FLASHLIGHT\"/>",
+                    "<uses-feature android:name=\"android.hardware.camera\"/>",
+                    "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>"
+                ],
+                "schemes" : "tdesignUniapp,tdesignuniapp"
+            },
+            "ios" : {
+                "dSYMs" : false,
+                "urltypes" : "tdesignUniapp,tdesignuniapp",
+                "idfa" : false,
+                "privacyDescription" : {
+                    "NSPhotoLibraryUsageDescription" : "上传图片组件示例用",
+                    "NSPhotoLibraryAddUsageDescription" : "图片组件示例用",
+                    "NSCameraUsageDescription" : "上传图片组件示例用"
+                }
+            },
+            "sdkConfigs" : {},
+            "icons" : {
+                "android" : {
+                    "hdpi" : "unpackage/res/icons/72x72.png",
+                    "xhdpi" : "unpackage/res/icons/96x96.png",
+                    "xxhdpi" : "unpackage/res/icons/144x144.png",
+                    "xxxhdpi" : "unpackage/res/icons/192x192.png"
+                },
+                "ios" : {
+                    "appstore" : "unpackage/res/icons/1024x1024.png",
+                    "ipad" : {
+                        "app" : "unpackage/res/icons/76x76.png",
+                        "app@2x" : "unpackage/res/icons/152x152.png",
+                        "notification" : "unpackage/res/icons/20x20.png",
+                        "notification@2x" : "unpackage/res/icons/40x40.png",
+                        "proapp@2x" : "unpackage/res/icons/167x167.png",
+                        "settings" : "unpackage/res/icons/29x29.png",
+                        "settings@2x" : "unpackage/res/icons/58x58.png",
+                        "spotlight" : "unpackage/res/icons/40x40.png",
+                        "spotlight@2x" : "unpackage/res/icons/80x80.png"
+                    },
+                    "iphone" : {
+                        "app@2x" : "unpackage/res/icons/120x120.png",
+                        "app@3x" : "unpackage/res/icons/180x180.png",
+                        "notification@2x" : "unpackage/res/icons/40x40.png",
+                        "notification@3x" : "unpackage/res/icons/60x60.png",
+                        "settings@2x" : "unpackage/res/icons/58x58.png",
+                        "settings@3x" : "unpackage/res/icons/87x87.png",
+                        "spotlight@2x" : "unpackage/res/icons/80x80.png",
+                        "spotlight@3x" : "unpackage/res/icons/120x120.png"
+                    }
+                }
+            }
+        }
+    },
+    "quickapp" : {},
+    "mp-weixin" : {
+        "appid" : "wx9713aa2e5d67f6bd",
+        "darkmode" : true,
+        "setting" : {
+            "urlCheck" : false,
+            "scopeDataCheck" : false,
+            "coverView" : true,
+            "es6" : true,
+            "postcss" : true,
+            "compileHotReLoad" : false,
+            "preloadBackgroundData" : false,
+            "minified" : true,
+            "autoAudits" : false,
+            "newFeature" : true,
+            "uglifyFileName" : false,
+            "uploadWithSourceMap" : true,
+            "useIsolateContext" : true,
+            "nodeModules" : true,
+            "enhance" : false,
+            "useCompilerModule" : true,
+            "userConfirmedUseCompilerModuleSwitch" : false,
+            "showShadowRootInWxmlPanel" : true,
+            "skylineRenderEnable" : true,
+            "bigPackageSizeSupport" : true
+        },
+        "lazyCodeLoading" : "requiredComponents",
+        "usingComponents" : true,
+        "rendererOptions" : {
+            "skyline" : {
+                "disableABTest" : true,
+                "defaultDisplayBlock" : true,
+                "defaultContentBox" : true,
+                "sdkVersionBegin" : "3.4.3",
+                "sdkVersionEnd" : "15.255.255"
+            }
+        }
+    },
+    "mp-alipay" : {
+        "usingComponents" : true
+    },
+    "mp-baidu" : {
+        "usingComponents" : true
+    },
+    "mp-toutiao" : {
+        "usingComponents" : true
+    },
+    "h5" : {
+        "router" : {
+            "base" : "./",
+            "mode" : "hash"
+        },
+        "title" : "TDesign Uniapp",
+        "optimization" : {
+            "treeShaking" : {
+                "enable" : true
+            }
+        }
+    },
+    "uniStatistics" : {
+        "enable" : false
+    },
+    "vueVersion" : "3",
+    "app-harmony" : {
+        "distribute" : {
+            "bundleName" : "ygw.tdesign.uniapp",
+            "signingConfigs" : {
+                "default" : {
+                    "certpath" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/cert/develop/tdesign_uniapp_develop.cer",
+                    "keyAlias" : "tdesign_uniapp_develop",
+                    "keyPassword" : "0000001A933C30DCA66576FF79006109E45022AA6D154569FB859C06B48024B7674FA49D47A3DF393DB7",
+                    "profile" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/cert/develop/dishengDebug.p7b",
+                    "signAlg" : "SHA256withECDSA",
+                    "storeFile" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/cert/develop/tdesign_uniapp_develop.p12",
+                    "storePassword" : "0000001A667FC76355457657DEE3B8F988F960491C80AE95F2E2C9A4923ACD4C3B229C23C90A92F63907"
+                },
+                "release" : {
+                    "certpath" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/cert/release/tdesign_uniapp.cer",
+                    "keyAlias" : "ygw_1",
+                    "keyPassword" : "0000001AFAEA5BA3FEB3633BD9E75007071CCFD50C0671963CF6058E80D7C6712B30B29034EDBC28E1EB",
+                    "profile" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/cert/release/tdesign_uniappRelease.p7b",
+                    "signAlg" : "SHA256withECDSA",
+                    "storeFile" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/cert/release/ygw_1.p12",
+                    "storePassword" : "0000001A7197B1D5CE1BD8CF310BA46CCE4EDF6F45FD17E262D8C97B34466B6772D51B612879C5F0433F"
+                }
+            },
+            "deviceTypes" : [ "phone", "tablet" ],
+            "icons" : {
+                "foreground" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/icons/foreground.png",
+                "background" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/harmony/icons/background.png"
+            },
+            "splashScreens" : {
+                "startWindowIcon" : "/Users/guowangyang/Documents/github/my-cos/cdn.uwayfly.com/tdesign-uniapp/原始设计图/tdesign-logo-216*216.png",
+                "startWindowBackground" : "#ffffff"
+            }
+        }
+    }
+}
