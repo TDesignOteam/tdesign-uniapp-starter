@@ -92,8 +92,8 @@
   box-sizing: border-box;
   top: 0;
   left: 0;
-  border-top: 1px solid var(--td-border-level-1-color, var(--td-gray-color-3, #e8e8e8));
-  border-left: 1px solid var(--td-border-level-1-color, var(--td-gray-color-3, #e8e8e8));
+  border-top: 1px solid var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8));
+  border-left: 1px solid var(--td-component-stroke, var(--td-gray-color-3, #e8e8e8));
   transform: scale(0.5);
   transform-origin: 0 0;
   width: 200%;

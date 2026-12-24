@@ -8,6 +8,20 @@
 .t-action-sheet__content:focus {
   outline: 0;
 }
+.t-action-sheet.t-action-sheet--list .t-action-sheet__content {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--td-action-sheet-max-height, 54vh);
+  overflow: hidden;
+}
+.t-action-sheet.t-action-sheet--list .t-action-sheet__description,
+.t-action-sheet.t-action-sheet--list .t-action-sheet__footer {
+  flex-shrink: 0;
+}
+.t-action-sheet.t-action-sheet--list .t-action-sheet__list {
+  flex: auto;
+  min-height: 0;
+}
 .t-action-sheet--grid {
   padding-top: var(--td-spacer, 16rpx);
 }
@@ -55,6 +69,9 @@
   left: 0;
   right: 0;
   transform: scaleY(0.5);
+}
+.t-action-sheet__list {
+  overflow-y: auto;
 }
 .t-action-sheet__list-item {
   flex-direction: column;

@@ -36,6 +36,9 @@
 .t-dropdown-menu__item--active {
   color: var(--td-dropdown-menu-active-color, var(--td-brand-color, var(--td-primary-color-7, #0052d9)));
 }
+.t-dropdown-menu__item--active .t-dropdown-menu__title {
+  font-weight: 600;
+}
 .t-dropdown-menu__item--disabled {
   color: var(--td-dropdown-menu-disabled-color, var(--td-text-color-disabled, var(--td-font-gray-4, rgba(0, 0, 0, 0.26))));
 }

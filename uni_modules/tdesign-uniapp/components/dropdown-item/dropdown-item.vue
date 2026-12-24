@@ -13,7 +13,7 @@
     />
     <t-popup
       :visible="show"
-      :z-index="zIndex + 1"
+      :z-index="zIndex ? zIndex + 1 : 0"
       :duration="duration"
       :show-overlay="showOverlay"
       custom-style="position: absolute"
@@ -179,6 +179,7 @@ export default {
         valueAlias: 'value',
         computedLabel: '',
         firstCheckedValue: '',
+        keepActive: false, // 是否保持标题高亮（含菜单收起态），仅多选且有选中项时生效
 
         dataValue: coalesce(this.value, this.defaultValue),
 
@@ -270,12 +271,21 @@ export default {
           } else {
             this.computedLabel = '';
           }
+
+          this.updateKeepActive();
         },
         immediate: true,
       },
       label: 'getParentAllItems',
       computedLabel: 'getParentAllItems',
-      disabled: 'getParentAllItems',
+      disabled(disabled) {
+        this.getParentAllItems();
+        if (disabled && this.show) {
+          this.closeDropdown();
+        }
+      },
+      keepLabelActive: 'updateKeepActive',
+      multiple: 'updateKeepActive',
       show: {
         handler(visible) {
           if (visible) {
@@ -303,6 +313,12 @@ export default {
       getParentAllItems() {
         this[RELATION_MAP.DropdownItem]?.getAllItems();
       },
+      updateKeepActive() {
+        const { keepLabelActive, multiple, dataValue } = this;
+
+        this.keepActive = Boolean(multiple && keepLabelActive && Array.isArray(dataValue) && dataValue.length > 0);
+        this.getParentAllItems();
+      },
       closeDropdown() {
         this[RELATION_MAP.DropdownItem].activeIdx = -1;
         this.show = false;
@@ -321,6 +337,7 @@ export default {
       },
 
       handleTreeClick(e) {
+        if (this.disabled) return;
         const { level, value: itemValue } = e.currentTarget.dataset;
         const { dataValue } = this;
 
@@ -329,9 +346,11 @@ export default {
       },
 
       onRadioChange(e, curValue) {
+        if (this.disabled) return;
         this.handleRadioChange({ value: curValue });
       },
       onCheckboxChange(e) {
+        if (this.disabled) return;
         const { checkAll, dataIndeterminate } = this.$refs.checkboxGroupRef;
         const {
           context: { value, label },
@@ -348,6 +367,7 @@ export default {
       },
 
       handleRadioChange(e) {
+        if (this.disabled) return;
         const { value } = e;
 
         this._trigger('change', { value });
@@ -369,11 +389,13 @@ export default {
       },
 
       handleReset() {
+        if (this.disabled) return;
         this._trigger('change', { value: [] });
         this._trigger('reset');
       },
 
       handleConfirm() {
+        if (this.disabled) return;
         this._trigger('confirm', { value: this.dataValue });
         this.closeDropdown();
         // 在关闭 popup 后才自动滚动到首个选项

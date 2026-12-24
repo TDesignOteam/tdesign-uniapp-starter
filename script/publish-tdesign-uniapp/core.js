@@ -1,5 +1,6 @@
+const fs = require('fs');
 const path = require('path');
-const { writeFileSync, readFileSync, execCommand } = require('t-comm');
+const { writeFileSync, readFileSync } = require('t-comm');
 
 
 function copyDist({
@@ -9,7 +10,13 @@ function copyDist({
   readme,
   uniModulesPackageJson
 }) {
-  execCommand(`rm -rf ${target}/* && mkdir -p ${target} && cp -r ${source}/* ${target}`);
+  if (!fs.existsSync(source)) {
+    throw new Error(`[publish-tdesign-uniapp] 源产物不存在: ${source}，请先在 tdesign-miniprogram 下执行 npm run build:uniapp`);
+  }
+
+  const targetDir = path.resolve(target);
+  fs.rmSync(targetDir, { recursive: true, force: true });
+  fs.cpSync(source, targetDir, { recursive: true });
 
   const pkg = readFileSync(uniModulesPackageJson, true)
   const newPkg = readFileSync(packageJson, true)

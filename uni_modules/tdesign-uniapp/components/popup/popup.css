@@ -17,10 +17,13 @@
   padding: 20rpx;
   line-height: 1;
   color: var(--td-popup-close-btn-color, var(--td-text-color-primary, var(--td-font-gray-1, rgba(0, 0, 0, 0.9))));
+  font-size: 48rpx;
 }
 .t-popup--top {
   top: 0;
   left: 0;
+  right: 0;
+  margin: 0 auto;
   width: 100%;
   border-bottom-left-radius: var(--td-popup-border-radius, var(--td-radius-extraLarge, 24rpx));
   border-bottom-right-radius: var(--td-popup-border-radius, var(--td-radius-extraLarge, 24rpx));
@@ -28,6 +31,8 @@
 .t-popup--bottom {
   bottom: 0;
   left: 0;
+  right: 0;
+  margin: 0 auto;
   width: 100%;
   border-top-left-radius: var(--td-popup-border-radius, var(--td-radius-extraLarge, 24rpx));
   border-top-right-radius: var(--td-popup-border-radius, var(--td-radius-extraLarge, 24rpx));
