@@ -43,7 +43,9 @@ function checkCompile(apps, withLint) {
   for (const app of apps) {
     const project = projectOf(app);
     const compiled = cli(['launch', 'web', '--project', project, '--compile', 'true']);
-    if (compiled.ok && !/文件查找失败|编译失败/i.test(compiled.output)) {
+    // HBuilderX 对 style/app.less 的 ifdef 提示会输出「条件编译失败,参考示例」，属已知警告
+    const meaningful = compiled.output.split('\n').filter((line) => !line.includes('条件编译失败')).join('\n');
+    if (compiled.ok && !/文件查找失败|编译失败|\[tsl\] ERROR/i.test(meaningful)) {
       console.log(`PASS compile apps/${app}`);
     } else {
       failed += 1;
