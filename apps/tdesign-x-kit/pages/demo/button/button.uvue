@@ -23,9 +23,9 @@
       <text class="page__sub">幽灵按钮</text>
       <view class="button-example button-example--ghost">
         <view class="button-example button-example--ghost-inner">
-          <t-button custom-style="padding-left: 16rpx; padding-right: 16rpx;" theme="primary" :ghost="true" size="large" content="幽灵按钮"></t-button>
-          <t-button custom-style="padding-left: 16rpx; padding-right: 16rpx;" theme="danger" :ghost="true" size="large" content="幽灵按钮"></t-button>
-          <t-button custom-style="padding-left: 16rpx; padding-right: 16rpx;" :ghost="true" size="large" content="幽灵按钮"></t-button>
+          <t-button custom-style="margin-right: 16px" theme="primary" :ghost="true" size="large" content="幽灵按钮"></t-button>
+          <t-button custom-style="margin-right: 16px" theme="danger" :ghost="true" size="large" content="幽灵按钮"></t-button>
+          <t-button custom-style="margin-right: 0" :ghost="true" size="large" content="幽灵按钮"></t-button>
         </view>
       </view>
 
@@ -126,7 +126,7 @@ function onCheckTag(v: boolean): void {
 </script>
 
 <style>
-.button-example--ghost { justify-content: space-between; background-color: #181818; padding-top: 32rpx; padding-bottom: 32rpx; padding-left: 16rpx; padding-right: 16rpx; margin-left: 0; margin-right: 0; margin-bottom: 24rpx; border-radius: 8rpx; }
+.button-example--ghost { justify-content: space-between; background-color: #181818; padding-top: 32rpx; padding-bottom: 32rpx; padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; margin-bottom: 24rpx; border-radius: 8rpx; }
 .button-example--ghost-inner { flex-direction: row; justify-content: space-between; flex-wrap: nowrap; margin-left: 0; margin-right: 0; margin-bottom: 0; }
 .button-example--group { margin-top: 16rpx; margin-bottom: 16rpx; flex-wrap: nowrap; justify-content: space-between; }
 

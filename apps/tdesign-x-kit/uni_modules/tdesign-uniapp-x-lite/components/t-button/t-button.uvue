@@ -1,7 +1,7 @@
 <template>
   <view :class="rootClass" :style="customStyle" @click.stop="handleTap">
     <t-loading v-if="loading" class="t-button__loading t-button__loading--wrapper" :class="loadingClass" theme="circular" :color="loadingColor" :size="loadingSize" @click="handleTap"></t-loading>
-    <t-icon v-if="icon.length > 0" :class="iconClass" :name="icon" :size="iconSize" @click="handleTap"></t-icon>
+    <t-icon v-if="icon.length > 0" :class="iconClass" :name="icon" :size="iconSize" :color="iconColor" @click="handleTap"></t-icon>
     <view :class="contentClass">
       <slot name="content"></slot>
       <text v-if="content.length > 0" :class="textClass">{{ content }}</text>
@@ -87,6 +87,12 @@ const loadingColor = computed<string>(() => {
   if (override.length > 0) return override;
   if (props.theme === 'primary' || props.theme === 'danger' || props.ghost) return '#ffffff';
   if (props.theme === 'light') return '#0052d9';
+  return '#000000e6';
+});
+/** 官方 .t-button__icon 跟随按钮主题色：primary/danger/ghost 白、light 品牌蓝、其它主文本色 */
+const iconColor = computed<string>(() => {
+  if (props.theme === 'primary' || props.theme === 'danger' || props.ghost) return '#ffffff';
+  if (props.theme === 'light' || props.theme === 'primary') return '#0052d9';
   return '#000000e6';
 });
 function handleTap(): void {

@@ -7,33 +7,30 @@
         <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx"></t-loading>
         <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx"></t-loading>
         <t-loading custom-style="margin-right: 16px" theme="dots" size="80rpx"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="custom" size="40rpx"><template #indicator><t-image custom-style="width: 40rpx; height: 40rpx" src="/static/icon1.png"></t-image></template></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="custom"><template #indicator><t-image custom-style="width: 40rpx; height: 40rpx" src="/static/icon2.png"></t-image></template></t-loading>
       </view>
       <text class="page__sub">图标加文字横向</text>
       <view class="page__row">
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="64rpx" text="加载中..."></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="56rpx" text="加载中..."></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="48rpx" text="加载中..."></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中..."></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" text="加载中..." :inherit-color="true"></t-loading>
       </view>
       <text class="page__sub">图标加文字竖向</text>
       <view class="page__row">
-        <t-loading custom-style="margin-right: 16px" :indicator="false" text="加载中..."></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" text="加载中..." :inherit-color="true"></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中" layout="vertical"></t-loading>
+        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" text="加载中" layout="vertical"></t-loading>
       </view>
       <text class="page__sub">纯文字</text>
-      <view class="page__row">
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中" layout="vertical"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="dots" size="80rpx" text="加载中" layout="vertical"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" :pause="true"></t-loading>
-      </view>
+      <view class="page__row"><t-loading custom-style="margin-right: 16px" :indicator="false" text="加载中..."></t-loading></view>
       <text class="page__group">02 组件尺寸</text>
       <text class="page__sub">大尺寸</text>
-      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="80rpx"></t-loading></view>
-      <text class="page__sub">暂停 / 反向</text>
-      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" :pause="true"></t-loading><t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" :reverse="true"></t-loading></view>
+      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="64rpx" text="加载中..."></t-loading></view>
+      <text class="page__vtext">中尺寸</text>
+      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="56rpx" text="加载中..."></t-loading></view>
+      <text class="page__vtext">小尺寸</text>
+      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="48rpx" text="加载中..."></t-loading></view>
       <text class="page__group">03 加载速度</text>
       <text class="page__sub">加载速度调整</text>
-      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中..." :duration="loadDuration"></t-loading><t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" :duration="400" :progress="60"></t-loading></view>
+      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="52rpx" text="加载中..." :duration="loadDuration"></t-loading><t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" :duration="400" :progress="60"></t-loading></view>
       <view class="page__row">
         <t-slider custom-style="margin-right: 16px" :value="durationVal" :min="100" :max="1500" :step="100" label="${value}" @change="onDurationChange"></t-slider>
       </view>
