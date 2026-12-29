@@ -9,7 +9,8 @@ export const DESIGN_SOURCE = {
 
 export const SPEC = [
   // ---- 全局色彩 / 圆角 ----
-  { id: 'page.bg', sel: '.page', prop: 'background-color', want: '#f3f3f3', token: '@bg-color-page (gray-1)' },
+  // 官方 live demo 页面为白底通栏；总览基线页仍用灰底白卡片，故标记 optional 仅在逐页模式校验
+  { id: 'page.bg', sel: '.page', prop: 'background-color', want: '#ffffff', token: '官方 demo 页面白底', optional: true },
 
   // ---- Button ----
   { id: 'button.height', sel: '.t-button--size-medium.t-button--rectangle', prop: 'height', want: '80rpx', token: '@button-medium-height' },

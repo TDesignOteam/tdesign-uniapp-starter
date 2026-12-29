@@ -26,8 +26,8 @@ const rule = (s, cls) => {
 const has = (css, decl) => css.includes(decl);
 
 const EXPECT = [
-  { cls: '.page__group', decls: ['font-size: 36rpx', 'font-weight: 700', 'margin-top: 64rpx', 'margin-bottom: 16rpx'] },
-  { cls: '.page__row', decls: ['margin-top: 48rpx', 'margin-bottom: 48rpx'] },
+  { cls: '.page__group', decls: ['font-size: 36rpx', 'font-weight: 700', 'margin-top: 64rpx', 'margin-bottom: 0'] },
+  { cls: '.page__row', decls: ['margin-top: 0', 'margin-bottom: 16px'] },
   { cls: '.page__section', decls: ['padding: 32rpx', 'margin-bottom: 32rpx'] },
   { cls: '.page__title', decls: ['font-size: 48rpx', 'font-weight: 700'] },
   { cls: '.page__desc', decls: ['font-size: 28rpx'] },

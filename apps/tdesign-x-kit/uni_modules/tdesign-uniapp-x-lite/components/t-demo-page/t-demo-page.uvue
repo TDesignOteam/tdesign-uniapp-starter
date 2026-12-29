@@ -24,14 +24,14 @@ const sectionClass = computed<string>(() => props.section ? 'page__section' : 'p
 </script>
 
 <style>
-.page { flex: 1; flex-direction: column; background-color: #f3f3f3; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
-.page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
-.page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 48rpx; }
+.page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
+.page__title { line-height: 64rpx; font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx; }
+.page__desc { line-height: 44rpx; font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 0; }
 .page__section { flex-direction: column; background-color: #ffffff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 32rpx; }
 .page__section--plain { background-color: transparent; border-radius: 0; padding: 0; margin-bottom: 0; }
-.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 16rpx; }
-.page__sub { font-size: 26rpx; color: #00000066; margin-top: 32rpx; margin-bottom: 16rpx; }
-.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 48rpx; margin-bottom: 48rpx; }
+.page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
+.page__sub { line-height: 44rpx; font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 32rpx; }
+.page__row { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 0; margin-bottom: 16px; }
 .page__status { font-size: 24rpx; color: #0052d9; margin-bottom: 48rpx; }
 .page__slot { font-size: 22rpx; color: #0052d9; }
 </style>
