@@ -2,13 +2,11 @@
   <t-demo-page title="PullDownRefresh 下拉刷新" desc="用于页面顶部的下拉刷新交互。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">下拉内容区查看 4 段提示语</text>
       <t-pull-down-refresh custom-style="margin-right: 16px; height: 120px;" @refresh="onRefresh" @scroll="onScroll" loading-texts="下拉刷新,松手刷新,正在刷新,刷新完成" :default-value="true" :loading-props="loadingCfg">
         <view class="page__dark"><text class="page__vtext">在此区域下拉</text></view>
         <view style="height: 240px;"></view>
       </t-pull-down-refresh>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">禁用 / 自定义高度</text>
       <t-pull-down-refresh custom-style="margin-right: 16px" :disabled="true" :enable-back-to-top="false" :enable-passive="true" :lower-threshold="30" :upper-threshold="20" :show-scrollbar="false" scroll-into-view="item1">
         <view class="page__dark"><text class="page__vtext">禁用下拉</text></view>
       </t-pull-down-refresh>

@@ -2,31 +2,26 @@
   <t-demo-page title="Badge 徽标" desc="用于告知用户，该区域的状态变化或者待处理任务的数量。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">红点徽标</text>
       <view class="page__row">
         <t-badge :dot="true" content="消息" custom-style="margin-right: 48px; margin-bottom: 8px;"></t-badge>
         <t-badge :dot="true" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">通知</text></view></t-badge>
         <t-badge :dot="true" custom-style="margin-right: 48px; margin-bottom: 8px;"><t-button custom-style="margin-right: 16px" size="small" content="按钮"></t-button></t-badge>
       </view>
-      <text class="page__sub">数字徽标</text>
       <view class="page__row">
         <t-badge count="8" content="消息" custom-style="margin-right: 48px; margin-bottom: 8px;"></t-badge>
         <t-badge :offset-x="2" :offset-y="-2" count="2" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">通知</text></view></t-badge>
         <t-badge count="120" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">超额</text></view></t-badge>
       </view>
-      <text class="page__sub">自定义徽标</text>
       <view class="page__row">
         <t-badge :offset-y="2" count="NEW" custom-style="margin-right: 48px; margin-bottom: 8px;"><t-button custom-style="margin-right: 16px" size="small" content="按钮"></t-button></t-badge>
       </view>
       <text class="page__group">02 组件样式</text>
-      <text class="page__sub">形状：圆形 / 方形 / 气泡</text>
       <view class="page__row">
         <t-badge count="2" shape="circle" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
         <t-badge count="2" shape="square" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
         <t-badge count="领积分" shape="bubble" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
       </view>
       <text class="page__group">03 组件尺寸</text>
-      <text class="page__sub">尺寸：Medium / Large</text>
       <view class="page__row">
         <t-badge count="8" size="medium" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>
         <t-badge count="8" size="large" custom-style="margin-right: 48px; margin-bottom: 8px;"><view class="page__box"><text class="page__box-text">消息</text></view></t-badge>

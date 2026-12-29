@@ -1,7 +1,6 @@
 <template>
   <t-demo-page title="CellGroup 分组" desc="用于各个类别行的信息展示。" :section="false">
     <view class="page__content">
-      <text class="page__sub">01 基础 / 02 card 主题 / 03 dark</text>
     <t-cell-group theme="card" title="卡片分组" :bordered="true">
       <t-cell title="服务" leftIcon="service" :arrow="true"></t-cell>
     </t-cell-group>

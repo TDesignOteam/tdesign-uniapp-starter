@@ -2,14 +2,12 @@
   <t-demo-page title="Image 图片" desc="用于展示图片及加载/失败占位。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础图片 / 形状</text>
       <view class="page__row">
         <t-image custom-style="margin-right: 16px" src="/static/icon1.png" width="120rpx" height="120rpx"></t-image>
         <t-image custom-style="margin-right: 16px" src="/static/icon2.png" shape="round" width="120rpx" height="120rpx"></t-image>
         <t-image custom-style="margin-right: 16px" src="/static/icon1.png" shape="circle" width="120rpx" height="120rpx"></t-image>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">加载失败 / 自定义文案</text>
       <t-image custom-style="margin-right: 16px" src="/static/not-exist.png" width="160rpx" height="160rpx" error="图片丢失"></t-image>
       <text class="page__status">ready</text>
     </view>

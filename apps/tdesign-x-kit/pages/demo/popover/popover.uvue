@@ -2,13 +2,11 @@
   <t-demo-page title="Popover 弹出气泡" desc="用于点击触发元素后展示简短说明。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础气泡 / 不同方向</text>
       <view class="page__row">
         <t-popover custom-style="margin-right: 16px" content="上方气泡" :visible="popVisible"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="点我" @click="togglePop"></t-button></t-popover>
         <t-popover custom-style="margin-right: 16px" content="下方气泡" placement="bottom"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="点我"></t-button></t-popover>
       </view>
       <text class="page__group">02 组件样式</text>
-      <text class="page__sub">主题：light / brand / success</text>
       <view class="page__row">
         <t-popover custom-style="margin-right: 16px" content="浅色气泡" theme="light"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="浅色"></t-button></t-popover>
         <t-popover custom-style="margin-right: 16px" content="品牌色气泡" theme="brand" :close-on-click-outside="true"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="品牌"></t-button></t-popover>

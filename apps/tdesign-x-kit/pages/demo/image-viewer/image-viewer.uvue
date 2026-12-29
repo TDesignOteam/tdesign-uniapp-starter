@@ -2,18 +2,15 @@
   <t-demo-page title="ImageViewer 图片预览" desc="用于全屏预览一组图片。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">点击打开预览</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="预览图片" @click="open(0)"></t-button>
       </view>
       <t-image-viewer :visible="active === 0" images="/static/icon1.png,/static/icon2.png" :show-index="true" :close-btn="true" @close="onClose" @change="onChange" @index-change="onIndexChange" @update:visible="onVisible"></t-image-viewer>
-      <text class="page__sub">用于图片内容的缩略展示与查看。</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开" @click="open(1)"></t-button>
         <t-image-viewer :visible="active === 1" images="/static/icon1.png,/static/icon2.png" :show-index="true" :close-btn="true" @close="onClose" @update:visible="onVisible" custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" background-color="#000000" :max-zoom="3"></t-image-viewer>
       </view>
       <text class="page__group">带操作图片预览</text>
-      <text class="page__sub">示例 2</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开" @click="open(2)"></t-button>
         <t-image-viewer :visible="active === 2" images="/static/icon1.png,/static/icon2.png" :show-index="true" :close-btn="true" @close="onClose" @update:visible="onVisible" custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :delete-btn="true" :initial-index="1" @delete="onDelete" :image-props="objCfg" :lazy="true"></t-image-viewer>

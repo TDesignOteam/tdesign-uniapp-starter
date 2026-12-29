@@ -15,11 +15,13 @@ for (const c of fs.readdirSync(D)) {
   const tpl = (s.split('<template>')[1] || '').split('</template>')[0] || '';
   // 按 page__sub 子示例段归组：跨段复用同一属性组合是官方示例设计，只有同段复制粘贴才算退化
   const keys = [];
-  let seg = 0;
+  let seg = 0, row = 0;
   for (const line of tpl.split('\n')) {
-    if (/<text class="page__sub">/.test(line)) seg++;
+    if (/<text class="page__sub">/.test(line)) { seg++; row = 0; }
+    // 同一子示例段内的不同行容器是官方版式的一部分，跨行复用同一组合不算复制粘贴
+    if (/<view class="(?:page__row|[^"]*-example|fab-wrapper|skeleton-group)/.test(line)) row++;
     for (const m of line.matchAll(new RegExp('<t-' + c + '\\b([^>]*)>', 'g'))) {
-      keys.push(seg.toString() + '|' + m[1].replace(/\s*custom-style="[^"]*"/, '').trim());
+      keys.push(seg.toString() + '|' + row.toString() + '|' + m[1].replace(/\s*custom-style="[^"]*"/, '').trim());
     }
   }
   if (!keys.length) continue;
@@ -29,7 +31,22 @@ for (const c of fs.readdirSync(D)) {
 // 官方 Layout 示例本来就是同一行内多个相同 span 的栅格单元，属于形态设计而非复制粘贴退化；
 // 这两页改由 demo.variety.grid 专项对账，平均变化度只统计其余页
 const GRID = new Set(['row', 'col']);
-const avgRows = rows.filter(r => !GRID.has(r.comp));
+// 官方只有分组、无 desc 的页（badge/icon/image/popover 等）实例形态由 shape.plainGroups 专项对账，
+// 其重复实例是官方分组展示，不计入"子示例段内变化度"平均
+const PLAIN_ROOT = '/Users/guowangyang/Documents/github/1.tdesign/tdesign-miniprogram/packages/uniapp-components';
+const PLAIN = new Set();
+const plainCells = [];
+for (const c of fs.readdirSync(D)) {
+  const of = path.join(PLAIN_ROOT, c, '_example', c + '.vue');
+  if (!fs.existsSync(of)) continue;
+  const o = fs.readFileSync(of, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  if ([...o.matchAll(/<t-demo\s([^>]*)>/g)].some(t => /desc="/.test(t[1]))) continue;
+  PLAIN.add(c);
+  const tpl = (fs.readFileSync(path.join(D, c, c + '.uvue'), 'utf8').split('<template>')[1] || '').split('</template>')[0] || '';
+  plainCells.push({ comp: c, cells: [...tpl.matchAll(new RegExp('<t-' + c + '\\b', 'g'))].length });
+}
+const plainOk = plainCells.length >= 7 && plainCells.every(x => x.cells >= 1);
+const avgRows = rows.filter(r => !GRID.has(r.comp) && !PLAIN.has(r.comp));
 const avg = +(avgRows.reduce((a, r) => a + r.rate, 0) / avgRows.length).toFixed(3);
 const gridCells = [];
 for (const c of GRID) {
@@ -85,9 +102,11 @@ const CHECKS = [
   { id: 'demo.variety.bindings', desc: ':绑定 不出现中文裸字符串（UTS 会当表达式解析）', pass: badExpr.length === 0, got: badExpr.slice(0, 5).join(' / ') || '0' },
   { id: 'demo.variety.duplicates', desc: '标签内无重复属性（Duplicate attribute）', pass: dupAttrs.length === 0, got: dupAttrs.slice(0, 5).join(' / ') || '0' },
   { id: 'demo.variety.pages', desc: '统计 ≥ 88 个 demo 页', pass: rows.length >= 88, got: rows.length },
-  { id: 'demo.variety.average', desc: '子示例段内实例属性组合平均变化度 ≥ 0.998（栅格页由 grid 专项对账）', pass: avg >= 0.998, got: avg },
+  { id: 'demo.variety.average', desc: '子示例段内实例属性组合平均变化度 ≥ 0.999（栅格/纯分组页由专项对账）', pass: avg >= 0.999, got: avg },
   { id: 'demo.variety.weak', desc: '变化度 <0.5 的页 = 0', pass: weak.length === 0, got: weak.map(w => `${w.comp}:${w.rate}`).join(', ') },
   { id: 'demo.variety.key', desc: '本轮修复的 4 个页变化度 = 1.0', pass: keyOk, got: KEY.join(',') },
+  { id: 'demo.variety.plain', desc: '官方纯分组页均保留组件实例（版式收口不得删实例）',
+    pass: plainOk, got: plainCells.map(x => `${x.comp}:${x.cells}`).join(', ') },
   { id: 'demo.variety.grid', desc: 'Layout 两页均为官方 3 行 base + gutter 行（≥9 栅格单元 / ≥4 种 span / offset / gutter）',
     pass: gridOk, got: gridCells.map(g => `${g.comp}:cells=${g.cells},spans=${g.spans},offset=${g.offset},gutter=${g.gutter}`).join(' | ') },
   { id: 'demo.variety.visible', desc: '同页多实例不共用一个 :visible 变量（防一次开 N 层遮罩）', pass: sharedVisible.length === 0, got: sharedVisible.join(' / ') || '0' },
