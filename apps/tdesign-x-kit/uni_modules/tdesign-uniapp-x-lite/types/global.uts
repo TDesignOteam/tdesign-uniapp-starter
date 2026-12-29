@@ -1,0 +1,45 @@
+/**
+ * tdesign-uniapp-x-lite 统一类型出口。
+ *
+ * 参考 uView Pro X 的 types/global.uts：uni-app x 没有隐式全局类型，
+ * 公共事件 context 形态、公共纯函数与 composable 集中在此显式导出。
+ *
+ * 字段实证：官方 packages/uniapp-components 共 143 处 $emit/_trigger context 字面量，
+ * 高频字段 value(19) / trigger(14) / index(9) / visible(8) / expanded(6) /
+ * current(4) / rect(3) / row(3) / checked(2)，高频形态 {value}(12) / {trigger}(11) /
+ * {expanded}(6) / {visible}(5) / {index}(4) / {trigger,visible}(2)。
+ *
+ * UTS 跨端约束：对象字面量只能用单层 type 定义（不能 interface、不能嵌套字面量、不能 any），
+ * 使用方通过 import / import type 显式引入。
+ */
+
+// ===== 公共事件 context 类型（对齐官方 payload 字段） =====
+export type TValueContext = { value: string };
+export type TTriggerContext = { trigger: string };
+export type TVisibleContext = { visible: boolean; trigger: string };
+export type TExpandedContext = { expanded: boolean };
+export type TIndexContext = { index: number };
+export type TCurrentContext = { current: number; previous: number };
+export type TCheckedContext = { checked: boolean };
+export type TActionContext = { action: string };
+export type TSelectedContext = { selected: boolean };
+
+// ===== context 工厂：让类型定义与运行时 emit 共享单一事实来源 =====
+export function makeVisibleContext(v: boolean, trigger: string): UTSJSONObject {
+  const ctx: TVisibleContext = { visible: v, trigger: trigger };
+  // Web VDOM 模式需要字面量 as UTSJSONObject 才会注入 getBoolean/getString；
+  // 直接把 type 对象强转 UTSJSONObject 在 Web 端只是纯类型断言，运行时无 getter。
+  return { visible: ctx.visible, trigger: ctx.trigger } as UTSJSONObject;
+}
+export function makeValueContext(v: string): UTSJSONObject {
+  const ctx: TValueContext = { value: v };
+  return { value: ctx.value } as UTSJSONObject;
+}
+export function makeExpandedContext(v: boolean): UTSJSONObject {
+  const ctx: TExpandedContext = { expanded: v };
+  return { expanded: ctx.expanded } as UTSJSONObject;
+}
+
+// ===== 公共层统一出口 =====
+export { splitComma, splitSemi, propStr, propNum, propBool, withPx, trimByCharacter, joinClasses, touchX, touchY, touchChangedX } from '../common/x-kit.uts';
+export { useFrameAnimation } from '../common/use-frame.uts';

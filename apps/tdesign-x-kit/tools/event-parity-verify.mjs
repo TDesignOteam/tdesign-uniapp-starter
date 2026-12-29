@@ -57,7 +57,7 @@ const CHECKS = [
   { id: 'event.coverage', desc: '声明 + 底层白名单 = 全量有归因', pass: (counts.FIRED || 0) + (counts.DECLARED || 0) + (counts.UNSUPPORTED || 0) === rows.length,
     got: Object.entries(counts).map(([k, v]) => `${k}:${v}`).join(' / ') },
   { id: 'event.actionable', desc: '未声明且无底层原因的回调 = 0', pass: acts.length === 0, got: acts.map(a => `${a.comp}.${a.callback}`).join(', ') || '0' },
-  { id: 'event.fired', desc: '有真实 emit 触发点的回调 ≥ 140', pass: (counts.FIRED || 0) >= 140, got: counts.FIRED || 0 },
+  { id: 'event.fired', desc: '有真实 emit 触发点的回调 ≥ 149', pass: (counts.FIRED || 0) >= 149, got: counts.FIRED || 0 },
 ];
 const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'event-parity.json'), JSON.stringify({ at: new Date().toISOString(), pass, counts, actionable: acts, checks: CHECKS, rows }, null, 2));

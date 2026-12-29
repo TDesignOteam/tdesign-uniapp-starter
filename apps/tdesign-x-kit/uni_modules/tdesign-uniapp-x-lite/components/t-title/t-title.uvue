@@ -1,12 +1,19 @@
 <template>
-  <view :class="rootClass" :style="customStyle">
+  <view :class="rootClass" :style="customStyle" @click="onExpand">
     <text :class="textClass">{{ content }}</text>
     <slot></slot>
   </view>
 </template>
 
 <script setup lang="uts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+const emit = defineEmits(['expand']);
+const expanded = ref<boolean>(false);
+function onExpand(): void {
+  if (!props.ellipsis) return;
+  expanded.value = !expanded.value;
+  emit('expand', { expanded: expanded.value } as UTSJSONObject);
+}
 const props = defineProps({
   customStyle: { type: String, default: '' },
   content: { type: String, default: '' },

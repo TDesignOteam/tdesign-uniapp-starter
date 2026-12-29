@@ -12,7 +12,7 @@
       <view class="t-comment__actions">
         <text v-for="(a, i) in actionList" :key="i" class="t-comment__action" @click="onAction(i)">{{ a }}</text>
       </view>
-      <text v-if="folds.length > 0" class="t-comment__folds" @click="onFolds">{{ foldsText }}</text>
+      <text v-if="folds.length > 0" class="t-comment__folds" @click="onFolds" @longpress="onLongPress">{{ foldsText }}</text>
     </view>
   </view>
 </template>
@@ -20,6 +20,7 @@
 <script setup lang="uts">
 /** TDesign Comment — 按 comment.less 的 author/content/datetime/actions/reply 令牌重写。 */
 import { computed, ref } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   author: { type: String, default: '' },
@@ -33,16 +34,18 @@ const props = defineProps({
   defaultFolds: { type: String, default: '' },
   customClass: { type: String, default: '' },
 });
-const emit = defineEmits(['actions', 'folds']);
-const actionList = computed<Array<string>>(() => props.actions.length > 0 ? props.actions.split(',') : []);
-const imageList = computed<Array<string>>(() => props.images.length > 0 ? props.images.split(',') : []);
+const emit = defineEmits(['actions', 'folds', 'long-press']);
+const actionList = computed<Array<string>>(() => splitComma(props.actions));
+const imageList = computed<Array<string>>(() => splitComma(props.images));
 const expanded = ref<boolean>(props.defaultFolds === 'expanded');
 const foldsText = computed<string>(() => expanded.value ? '收起' : '展开回复');
 const rootClass = computed<string>(() => 't-comment' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
-function onAction(i: number): void { emit('actions', i.toString()); }
+function onAction(i: number): void { const actionCtx: UTSJSONObject = { action: i.toString(), e: 'click' }; emit('actions', actionCtx); }
+function onLongPress(): void { const lpCtx: UTSJSONObject = { e: 'longpress' }; emit('long-press', lpCtx); }
 function onFolds(): void {
   expanded.value = !expanded.value;
-  emit('folds', expanded.value ? 'expanded' : 'collapsed');
+  const foldCtx: UTSJSONObject = { fold: expanded.value ? 'expanded' : 'collapsed', e: 'click' };
+  emit('folds', foldCtx);
 }
 </script>
 
@@ -53,7 +56,7 @@ function onFolds(): void {
 .t-comment__author { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-bottom: 8rpx; }
 .t-comment__content { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
 .t-comment__images { flex-direction: row; flex-wrap: wrap; margin-top: 8rpx; }
-.t-comment__image { width: 160rpx; height: 160rpx; border-radius: 8rpx; margin-right: 8rpx; margin-bottom: 8rpx; }
+.t-comment__image { width: 120rpx; height: 120rpx; border-radius: 12rpx; margin-right: 16rpx; margin-bottom: 8rpx; }
 .t-comment__datetime { font-size: 24rpx; color: rgba(0, 0, 0, 0.4); margin-top: 8rpx; }
 .t-comment__reply { font-size: 24rpx; color: rgba(0, 0, 0, 0.6); margin-top: 8rpx; }
 .t-comment__actions { flex-direction: row; margin-top: 8rpx; }

@@ -4,7 +4,7 @@
     <view :class="rootClass" :style="customStyle">
       <text v-if="description.length > 0" class="t-action-sheet__description">{{ description }}</text>
       <view v-if="theme === 'list'" class="t-action-sheet__list">
-        <view v-for="(item, i) in items" :key="i" :class="itemClass" @click="onSelect(i)">
+        <view v-for="(item, i) in items" :key="i" :class="itemClass(i)" :style="itemStyle(i)" @click="onSelect(i)">
           <text class="t-action-sheet__list-item-text">{{ item }}</text>
         </view>
       </view>
@@ -29,12 +29,15 @@
  * list 主题复用第 17 轮的 t-popup(placement=bottom)，保持 visible/cancel/selected 事件链。
  */
 import { computed, ref } from 'vue';
+import { propNum, splitComma } from '../../common/x-kit.uts';
 const props = defineProps({
   defaultVisible: { type: Boolean, default: false },
   popupProps: { type: Object, default: (): UTSJSONObject => ({}) },
   customStyle: { type: String, default: '' },
   visible: { type: Boolean, default: false },
   items: { type: Array, default: (): string[] => [] },
+  disabledIndexes: { type: String, default: '' },
+  itemColors: { type: String, default: '' },
   cancelText: { type: String, default: '取消' },
   description: { type: String, default: '' },
   showCancel: { type: Boolean, default: true },
@@ -53,15 +56,13 @@ const rootClass = computed<string>(() => {
   if (props.customClass.length > 0) l.push(props.customClass);
   return l.join(' ');
 });
-function onPopupChange(v: boolean): void {
-  emit('update:visible', v);
-  emit('visible-change', v);
-  if (!v) emit('close');
+function onPopupChange(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;emit('update:visible', v);
+  const visibleCtx: UTSJSONObject = { visible: v };
+  emit('visible-change', visibleCtx);
+  if (!v) { const closeCtx: UTSJSONObject = { trigger: 'overlay' }; emit('close', closeCtx); }
 }
-const popupZ = computed<number>(() => {
-  const z = props.popupProps.getNumber('zIndex');
-  return z == null ? 11500 : z;
-});
+const popupZ = computed<number>(() => propNum(props.popupProps as UTSJSONObject, 'zIndex', 11500));
 const pageIndex = ref<number>(0);
 const pageCount = computed<number>(() => props.count > 0 ? Math.ceil(props.items.length / props.count) : 1);
 const pageDots = computed<Array<number>>(() => {
@@ -80,14 +81,24 @@ function setPage(i: number): void { if (i < pageCount.value) pageIndex.value = i
 function onPagedSelect(i: number): void { onSelect(pageIndex.value * (props.count > 0 ? props.count : 8) + i); }
 const gridColumn = computed<number>(() => Math.max(2, Math.round(props.count / 2)));
 const gridIcons = computed<string>(() => '');
-const itemClass = computed<string>(() => 't-action-sheet__list-item' + (props.align === 'left' ? ' t-action-sheet__list-item--left' : ''));
+const disabledList = computed<Array<string>>(() => splitComma(props.disabledIndexes));
+const colorList = computed<Array<string>>(() => splitComma(props.itemColors));
+function itemClass(i: number): string {
+  return 't-action-sheet__list-item' + (props.align === 'left' ? ' t-action-sheet__list-item--left' : '')
+    + (disabledList.value.indexOf(i.toString()) >= 0 ? ' t-action-sheet__list-item--disabled' : '');
+}
+function itemStyle(i: number): string {
+  return i < colorList.value.length && colorList.value[i].length > 0 ? 'color: ' + colorList.value[i] : '';
+}
 function onSelect(i: number): void {
-  emit('selected', i);
-  onPopupChange(false);
+  if (disabledList.value.indexOf(i.toString()) >= 0) return;
+  const selCtx: UTSJSONObject = { selected: i, index: i };
+  emit('selected', selCtx);
+  onPopupChange({ visible: false } as UTSJSONObject);
 }
 function onCancel(): void {
   emit('cancel');
-  onPopupChange(false);
+  onPopupChange({ visible: false } as UTSJSONObject);
 }
 </script>
 
@@ -98,6 +109,7 @@ function onCancel(): void {
 .t-action-sheet__list { flex-direction: column; }
 .t-action-sheet__list-item { align-items: center; justify-content: center; height: 96rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
 .t-action-sheet__list-item-text { font-size: 32rpx; color: rgba(0, 0, 0, 0.9); }
+.t-action-sheet__list-item--disabled { opacity: 0.4; }
 .t-action-sheet__list-item--left { justify-content: flex-start; padding-left: 32rpx; }
 .t-action-sheet--grid { padding-top: 16rpx; }
 .t-action-sheet__pagination { flex-direction: row; align-items: center; justify-content: center; padding-top: 16rpx; padding-bottom: 16rpx; }

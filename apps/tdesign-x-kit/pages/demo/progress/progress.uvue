@@ -8,7 +8,7 @@
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">过渡样式</text>
       <view class="page__col">
-        <t-progress :percentage="80"></t-progress>
+        <t-progress :percentage="progressVal"></t-progress>
       </view>
       <view class="page__col">
         <t-progress theme="plump" :percentage="80"></t-progress>
@@ -16,6 +16,10 @@
       <view class="page__row">
         <t-progress custom-style="margin-right: 16px" theme="circle" :percentage="30"></t-progress>
         <t-progress custom-style="margin-right: 16px" theme="circle" size="micro" :percentage="30" :label="false"></t-progress>
+      </view>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="减少" @click="onProgressReduce"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="增加" @click="onProgressAdd"></t-button>
       </view>
       <text class="page__sub">自定义颜色/圆角</text>
       <t-progress :percentage="88"></t-progress>
@@ -45,6 +49,15 @@ import { computed, ref } from 'vue';
 const busy = ref<boolean>(false);
 const switchValue = ref<boolean>(false);
 const status = ref<string>('ready');
+const progressVal = ref<number>(80);
+function onProgressReduce(): void {
+  progressVal.value = Math.max(0, progressVal.value - 10);
+  status.value = 'progress: ' + progressVal.value.toString();
+}
+function onProgressAdd(): void {
+  progressVal.value = Math.min(100, progressVal.value + 10);
+  status.value = 'progress: ' + progressVal.value.toString();
+}
 const switchText = computed<string>(() => switchValue.value ? 'true' : 'false');
 const overlayVisible = ref<boolean>(false);
 

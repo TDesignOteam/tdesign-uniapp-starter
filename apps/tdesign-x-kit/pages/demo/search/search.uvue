@@ -6,22 +6,20 @@
     <view class="page__section">
       <text class="page__label">Search 搜索框</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础搜索框 / 右侧操作</text>
+      <text class="page__sub">基础搜索框</text>
       <t-search custom-style="margin-right: 16px" :value="value" @change="onChange" @submit="onSubmit" @clear="onClear"></t-search>
+      <text class="page__sub">字数限制</text>
+      <t-search custom-style="margin-right: 16px" custom-class="search-maxcharacter" :maxcharacter="6" result-list="TDesign,uni-app x,蒸汽模式" @change="onChange"></t-search>
+      <text class="page__sub">获取焦点后显示取消按钮</text>
       <t-search custom-style="margin-right: 16px" action="搜索" @action-click="onAction"></t-search>
       <text class="page__group">02 组件样式</text>
-      <text class="page__sub">圆角 / 禁用 / 居中</text>
+      <text class="page__sub">搜索框形状</text>
       <t-search custom-style="margin-right: 16px" shape="round" placeholder="圆角搜索"></t-search>
       <t-search custom-style="margin-right: 16px" :disabled="true" placeholder="禁用态"></t-search>
+      <t-search custom-style="margin-right: 16px" :readonly="true" placeholder="只读搜索框"></t-search>
       <text class="page__group">03 组件状态</text>
-      <text class="page__sub">默认状态其他对齐方式（见上方居中示例）</text>
-      <text class="page__sub">字符上限 / 只读 / 预览结果列表</text>
-      <view class="page__row">
-        <t-search custom-style="margin-right: 16px" :maxcharacter="6" result-list="TDesign,uni-app x,蒸汽模式" @change="onChange"></t-search>
-      </view>
-      <view class="page__row">
-        <t-search custom-style="margin-right: 16px" :readonly="true" placeholder="只读搜索框"></t-search>
-      </view>
+      <text class="page__sub">默认状态其他对齐方式</text>
+      <t-search custom-style="margin-right: 16px" :center="true" placeholder="居中对齐搜索"></t-search>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -32,8 +30,8 @@ import { ref } from 'vue';
 const value = ref<string>('');
 const status = ref<string>('ready');
 function onChange(v: string): void { value.value = v; status.value = 'change: ' + v; }
-function onSubmit(v: string): void { status.value = 'submit: ' + v; }
-function onClear(): void { status.value = 'clear'; }
+function onSubmit(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; status.value = 'submit: ' + v; }
+function onClear(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; status.value = 'clear: ' + v; }
 function onAction(v: string): void { status.value = 'action: ' + v; }
 
 </script>

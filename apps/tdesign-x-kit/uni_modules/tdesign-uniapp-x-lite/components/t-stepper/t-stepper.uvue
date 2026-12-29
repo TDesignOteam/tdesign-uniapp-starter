@@ -81,21 +81,24 @@ function onInput(e: InputEvent): void {
   const n: number = props.integer ? parseInt(v) : parseFloat(v);
   if (isNaN(n)) return;
   current.value = clamp(n);
-  emit('change', current.value);
+  const cp: UTSJSONObject = { value: current.value };
+  emit('change', cp);
 }
-function onFocus(): void { emit('focus'); }
-function onBlur(): void { emit('blur'); }
+function onFocus(): void { emit('focus', { value: current.value } as UTSJSONObject); }
+function onBlur(): void { emit('blur', { value: current.value } as UTSJSONObject); }
 function minus(): void {
   if (props.disabled) return;
-  if (atMin.value) { emit('overlimit', 'minus'); return; }
+  if (atMin.value) { emit('overlimit', { type: 'minus' } as UTSJSONObject); return; }
   current.value = clamp(current.value - props.step);
-  emit('change', current.value);
+  const cp: UTSJSONObject = { value: current.value };
+  emit('change', cp);
 }
 function plus(): void {
   if (props.disabled) return;
-  if (atMax.value) { emit('overlimit', 'plus'); return; }
+  if (atMax.value) { emit('overlimit', { type: 'plus' } as UTSJSONObject); return; }
   current.value = clamp(current.value + props.step);
-  emit('change', current.value);
+  const cp: UTSJSONObject = { value: current.value };
+  emit('change', cp);
 }
 </script>
 

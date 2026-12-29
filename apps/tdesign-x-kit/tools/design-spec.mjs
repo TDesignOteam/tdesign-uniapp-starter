@@ -227,6 +227,11 @@ export const SPEC = [
   { id: 'cell.title-font', sel: '.t-cell__title', prop: 'font-size', want: '32rpx', token: '@cell-title-font = @font-body-large' },
   { id: 'cell.note-color', sel: '.t-cell__note', prop: 'color', want: 'rgba(0,0,0,0.4)', token: '@cell-note-color = @text-color-placeholder' },
   { id: 'cell.border', sel: '.t-cell--bordered', prop: 'border-bottom-color', want: '#e8e8e8', token: '@cell-border-color = @component-stroke' },
+  // 官方 #4771：条件相邻间距（蒸汽模式下用 computed 修饰类等价实现）
+  { id: 'cell.left-spacer', sel: '.t-cell__left--spaced', prop: 'margin-right', want: '24rpx', token: '@spacer-1', optional: true },
+  { id: 'cell.note-spacer', sel: '.t-cell__note--spaced', prop: 'margin-left', want: '32rpx', token: '@spacer-2' },
+  { id: 'cell.right-tight', sel: '.t-cell__right--tight', prop: 'margin-left', want: '8rpx', token: 'calc(@spacer / 2)' },
+  { id: 'cell.right-spaced', sel: '.t-cell__right--spaced', prop: 'margin-left', want: '32rpx', token: '@spacer-2' },
 
   // ---- Switch ----
   { id: 'switch.width', sel: '.t-switch--size-medium', prop: 'width', want: '90rpx', token: '@switch-width' },

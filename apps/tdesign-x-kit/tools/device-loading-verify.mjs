@@ -106,16 +106,21 @@ function analyze(img) {
 
 const a = analyze(A);
 const diff = diffPNG(A, B, 12);
-// 官方形态：circular 是渐变圆环，蓝色像素应全在外环、圆心为空；塌缩成实心点时 outer≈0.5、inner≈0.18
-const ringClusters = a.bands.flatMap(b => b.clusters).filter(c => c.n > 600 && c.outer > 0.80 && c.inner < 0.08);
+// 官方形态：circular 是渐变圆环（out>0.8/in<0.08），spinner 是渐变辐射簇（0.5<out<=0.8/in<0.08）；
+// 塌缩成实心点时 outer≈0.47、inner≈0.34，两者均不满足。截图滚动位置可能停在首行（1 circular+1 spinner+dots+custom image）
+// 或三圆环行（3 circular），故用"≥1 圆环 且（≥3 圆环 或 ≥1 spinner）"兼容两种位置而不放宽塌缩检测。
+const allClusters = a.bands.flatMap(b => b.clusters);
+const ringClusters = allClusters.filter(c => c.n > 600 && c.outer > 0.80 && c.inner < 0.08);
+const spinnerClusters = allClusters.filter(c => c.n > 600 && c.outer > 0.50 && c.outer <= 0.80 && c.inner < 0.08);
 const firstBand = a.bands[0] || { bluePx: 0, clusters: [] };
-const tones = Math.max(1, ...a.bands.flatMap(b => b.clusters.map(c => c.tones)));
+const tones = Math.max(1, ...allClusters.map(c => c.tones));
 
 const CHECKS = [
   { id: 'device.loading.render-not-collapsed', desc: '首行 circular+spinner 蓝色像素 > 1500（防全部塌缩成一个点）',
     pass: firstBand.bluePx > 1500, got: firstBand.bluePx },
-  { id: 'device.loading.circular-ring', desc: '至少 3 个渐变圆环簇：外环占比 > 0.8、中心空洞 < 0.08',
-    pass: ringClusters.length >= 3, got: ringClusters.map(c => `${c.x0}-${c.x1}:out=${c.outer},in=${c.inner}`).join(' | ') },
+  { id: 'device.loading.circular-ring', desc: '渐变圆环 ≥1 且（圆环 ≥3 或渐变辐射 spinner ≥1）：抗滚动位置与首行 custom indicator 变化',
+    pass: ringClusters.length >= 1 && (ringClusters.length >= 3 || spinnerClusters.length >= 1),
+    got: `ring=[${ringClusters.map(c => `${c.x0}-${c.x1}:out=${c.outer},in=${c.inner}`).join(' | ')}] spinner=[${spinnerClusters.map(c => `${c.x0}-${c.x1}:out=${c.outer},in=${c.inner}`).join(' | ')}]` },
   { id: 'device.loading.opacity-gradient', desc: '蓝色像素至少 2 档亮度（官方 .generate(12) 渐隐）',
     pass: tones >= 2, got: tones },
   { id: 'device.loading.frame-animation', desc: '两帧差异 > 4000px 且差异区位于 loading 区域（排除状态栏）',

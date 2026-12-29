@@ -63,11 +63,11 @@ const unsup = rows.reduce((a, r) => a + r.unsupported, 0);
 const acts = rows.flatMap(r => r.actionable.map(k => r.comp + '.' + k));
 const cbs = rows.reduce((a, r) => a + r.callbacks, 0);
 const CHECKS = [
-  { id: 'api.parity.components', desc: '对账官方组件 ≥ 86', pass: rows.length >= 86, got: rows.length },
+  { id: 'api.parity.components', desc: '对账官方组件 = 86（满额棘轮）', pass: rows.length === 86, got: rows.length },
   { id: 'api.parity.coverage', desc: '非回调字段已覆盖或进入带原因白名单（覆盖+白名单 = 总数）',
     pass: covered + unsup === total, got: `${covered}/${total} 覆盖 + ${unsup} 白名单` },
   { id: 'api.parity.actionable', desc: '未分类的可直接补齐项 = 0', pass: acts.length === 0, got: acts.join(', ') || '0' },
-  { id: 'api.parity.callbacks', desc: '官方 onXxx 回调式 prop 由 defineEmits 等价', pass: cbs >= 100, got: cbs },
+  { id: 'api.parity.callbacks', desc: '官方 onXxx 回调式 prop 由 defineEmits 等价（≥ 171）', pass: cbs >= 171, got: cbs },
 ];
 const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'api-parity.json'), JSON.stringify({ at: new Date().toISOString(), pass,

@@ -7,8 +7,9 @@
       <text class="page__label">PullDownRefresh 下拉刷新</text>
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">下拉内容区查看 4 段提示语</text>
-      <t-pull-down-refresh custom-style="margin-right: 16px" @refresh="onRefresh" loading-texts="下拉刷新,松手刷新,正在刷新,刷新完成" :default-value="true" :loading-props="loadingCfg">
+      <t-pull-down-refresh custom-style="margin-right: 16px; height: 120px;" @refresh="onRefresh" @scroll="onScroll" loading-texts="下拉刷新,松手刷新,正在刷新,刷新完成" :default-value="true" :loading-props="loadingCfg">
         <view class="page__dark"><text class="page__vtext">在此区域下拉</text></view>
+        <view style="height: 240px;"></view>
       </t-pull-down-refresh>
       <text class="page__group">02 组件状态</text>
       <text class="page__sub">禁用 / 自定义高度</text>
@@ -25,6 +26,7 @@ import { ref } from 'vue';
 const status = ref<string>('ready');
 const loadingCfg: UTSJSONObject = { text: '自定义加载中' };
 function onRefresh(): void { status.value = 'refresh'; }
+function onScroll(o: UTSJSONObject): void { status.value = 'scroll: ' + (o.getNumber('scrollTop') ?? 0).toString(); }
 </script>
 
 <style>

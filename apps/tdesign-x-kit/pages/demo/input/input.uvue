@@ -47,10 +47,16 @@
       <view class="page__row">
         <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true" :readonly="true"></t-input>
       </view>
-      <text class="page__sub">纵向布局 / 后置内容 / 格式化事件</text>
+      <text class="page__sub">竖排样式</text>
       <view class="page__row">
         <t-input custom-style="margin-right: 16px" label="金额" layout="vertical" suffix="元" format="uppercase" @format="onFormat" suffix-icon="info-circle-filled"></t-input>
       </view>
+      <text class="page__sub">非通栏样式</text>
+      <view class="page__row"><t-input custom-style="margin-right: 16px; width: 400rpx;" label="非通栏" placeholder="固定宽度输入框" @change="onChange"></t-input></view>
+      <text class="page__sub">标签外置样式</text>
+      <view class="page__row"><text class="page__vtext">外部标签</text><t-input custom-style="margin-right: 16px; width: 400rpx;" placeholder="标签在输入框外" @change="onChange"></t-input></view>
+      <text class="page__sub">自定义样式输入框</text>
+      <view class="page__row"><t-input custom-style="margin-right: 16px; background-color: #f2f3ff; border-radius: 12rpx;" label="自定义样式" placeholder="圆角浅底" @change="onChange"></t-input></view>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>

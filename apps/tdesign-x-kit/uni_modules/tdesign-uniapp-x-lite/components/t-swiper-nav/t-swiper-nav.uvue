@@ -29,7 +29,7 @@ const props = defineProps({
   type: { type: String, default: 'dots' },
   customClass: { type: String, default: '' },
 });
-const emit = defineEmits(['prev', 'next', 'change']);
+const emit = defineEmits(['prev', 'next', 'change', 'nav-btn-change']);
 const dotList = computed<Array<number>>(() => {
   const l: number[] = [];
   for (let i = 0; i < props.total; i++) l.push(i);
@@ -41,8 +41,8 @@ const dotsClass = computed<string>(() => 't-swiper-nav__dots' + (props.type === 
 function dotClass(i: number): string {
   return 't-swiper-nav__dot' + (i === props.current ? ' t-swiper-nav__dot--active' : '') + (props.type === 'dots-bar' && i === props.current ? ' t-swiper-nav__dot--bar-active' : '');
 }
-function onPrev(): void { emit('prev'); emit('change', props.current > 0 ? props.current - 1 : props.total - 1); }
-function onNext(): void { emit('next'); emit('change', (props.current + 1) % props.total); }
+function onPrev(): void { emit('nav-btn-change', { dir: 'prev', source: 'nav' } as UTSJSONObject); emit('prev'); emit('change', props.current > 0 ? props.current - 1 : props.total - 1); }
+function onNext(): void { emit('nav-btn-change', { dir: 'next', source: 'nav' } as UTSJSONObject); emit('next'); emit('change', (props.current + 1) % props.total); }
 </script>
 
 <style>

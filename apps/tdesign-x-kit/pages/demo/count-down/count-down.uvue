@@ -11,9 +11,10 @@
         <t-count-down custom-style="margin-right: 16px" :time="60000"></t-count-down>
         <t-count-down custom-style="margin-right: 16px" :time="120000" format="mm:ss"></t-count-down>
       </view>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">尺寸 / 主题</text>
+      <text class="page__group">02 组件尺寸</text>
+      <text class="page__sub">倒计时 large/medium/small 尺寸</text>
       <view class="page__row">
+        <t-count-down custom-style="margin-right: 16px" :time="60000" size="medium"></t-count-down>
         <t-count-down custom-style="margin-right: 16px" :time="60000" size="small"></t-count-down>
         <t-count-down custom-style="margin-right: 16px" :time="60000" size="large" theme="round" :split-with-unit="true" content="倒计时结束"></t-count-down>
       </view>

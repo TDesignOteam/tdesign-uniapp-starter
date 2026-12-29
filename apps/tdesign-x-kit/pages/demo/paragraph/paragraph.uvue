@@ -14,13 +14,17 @@
       <view class="page__row">
         <t-paragraph custom-style="margin-right: 16px" :strong="true" content="加粗组合文本"></t-paragraph>
       </view>
+      <view class="page__row">
+        <t-title custom-style="margin-right: 16px" level="h2" content="标题与正文组合"></t-title>
+        <t-text custom-style="margin-right: 16px" content="配套正文文本"></t-text>
+      </view>
       <text class="page__sub">主题样式</text>
       <view class="page__row">
         <t-paragraph custom-style="margin-right: 16px" theme="success" content="成功色主题文本"></t-paragraph>
       </view>
       <text class="page__sub">可复制</text>
       <view class="page__row">
-        <t-paragraph custom-style="margin-right: 16px" :copyable="true" content="点击复制这段文本" @copy="onCopy"></t-paragraph>
+        <t-text custom-style="margin-right: 16px" :copyable="true" content="点击复制这段文本" @copy="onCopy"></t-text>
       </view>
       <text class="page__sub">文本省略</text>
       <view class="page__row">
@@ -34,7 +38,7 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const status = ref<string>('ready');
-function onCopy(v: string): void { status.value = 'copy: ' + v; }
+function onCopy(o: UTSJSONObject): void { status.value = 'copy: ' + (o.getString('text') ?? ''); }
 function onExpand(v: boolean): void { status.value = 'expanded: ' + v.toString(); }
 function onTap(): void { status.value = 'paragraph click'; }
 </script>

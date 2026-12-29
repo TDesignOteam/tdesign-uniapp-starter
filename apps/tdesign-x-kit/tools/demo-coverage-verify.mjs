@@ -36,9 +36,9 @@ const avgGroup = +(rows.reduce((s, r) => s + r.groupRate, 0) / rows.length).toFi
 const avgBlock = +(rows.reduce((s, r) => s + r.blockRate, 0) / rows.length).toFixed(3);
 const weak = rows.filter(r => r.groupRate < 0.6 || r.instances < 4);
 const CHECKS = [
-  { id: 'demo.coverage.complete', desc: `${rows.length} 个有官方聚合页的 demo 全部统计`, pass: rows.length >= 25, got: rows.length },
-  { id: 'demo.coverage.group', desc: '分组覆盖均值 ≥ 0.60（title 分组）', pass: avgGroup >= 0.6, got: avgGroup },
-  { id: 'demo.coverage.blocks', desc: '分组+子标题覆盖均值 ≥ 0.60（全部 demo 块）', pass: avgBlock >= 0.6, got: avgBlock },
+  { id: 'demo.coverage.complete', desc: `${rows.length} 个有官方聚合页的 demo 全部统计`, pass: rows.length >= 69, got: rows.length },
+  { id: 'demo.coverage.group', desc: '分组覆盖均值 = 1.00（title 分组，棘轮满额）', pass: avgGroup >= 1, got: avgGroup },
+  { id: 'demo.coverage.blocks', desc: '分组+子标题覆盖均值 ≥ 1.00（全部 demo 块）', pass: avgBlock >= 1, got: avgBlock },
 ];
 const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'demo-coverage.json'), JSON.stringify({ at: new Date().toISOString(), pass, avgGroup, avgBlock, checks: CHECKS, weak, rows }, null, 2));

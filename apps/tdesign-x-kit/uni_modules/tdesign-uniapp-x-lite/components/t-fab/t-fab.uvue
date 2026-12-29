@@ -36,7 +36,7 @@ const dragDirection = computed<string>(() => {
 function onDragStart(): void { emit('drag-start'); }
 function onDragEnd(v: number): void { emit('drag-end', v); }
 const buttonClass = computed<string>(() => 't-fab__button' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
-function handleTap(): void { emit('click'); }
+function handleTap(): void { emit('click', { e: 'click' } as UTSJSONObject); }
 </script>
 
 <style>

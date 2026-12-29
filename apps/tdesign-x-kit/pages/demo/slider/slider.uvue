@@ -49,8 +49,8 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const status = ref<string>('ready');
-function onChange(v: number): void { status.value = 'change: ' + Math.round(v).toString(); }
-function onRangeChange(v: string): void { status.value = 'range: ' + v; }
+function onChange(o: UTSJSONObject): void { const v = o.getNumber('value') ?? 0; status.value = 'change: ' + Math.round(v).toString(); }
+function onRangeChange(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; status.value = 'range: ' + v; }
 </script>
 
 <style>

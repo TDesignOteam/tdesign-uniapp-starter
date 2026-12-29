@@ -75,7 +75,9 @@ const rootClass = computed<string>(() => {
 function toggle(): void {
   if (props.disabled || props.readonly) return;
   inner.value = !inner.value;
-  emit('change', inner.value);
+  const ctx: UTSJSONObject = { value: props.value, label: props.label };
+  const cp: UTSJSONObject = { checked: inner.value, context: ctx };
+  emit('change', cp);
 }
 </script>
 

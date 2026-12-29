@@ -16,7 +16,7 @@ const covered = demos.filter(p => {
 const missing = demos.filter(p => !covered.includes(p));
 const rate = +(covered.length / demos.length).toFixed(3);
 const CHECKS = [
-  { id: 'device.coverage.rate', desc: '真机截图覆盖 ≥ 0.50', pass: rate >= 0.5, got: `${covered.length}/${demos.length} = ${rate}` },
+  { id: 'device.coverage.rate', desc: '真机截图覆盖 = 100%（棘轮满额）', pass: rate >= 1, got: `${covered.length}/${demos.length} = ${rate}` },
   { id: 'device.coverage.index', desc: '入口与总览页均有截图', pass: fs.existsSync(path.join(OUT, 'device', 'pages-showcase-showcase.png')), got: fs.existsSync(path.join(OUT, 'device', 'pages-showcase-showcase.png')) },
 ];
 const pass = CHECKS.every(c => c.pass);

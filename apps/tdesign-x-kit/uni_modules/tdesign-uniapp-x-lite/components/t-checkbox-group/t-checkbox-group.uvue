@@ -13,6 +13,7 @@
  * 该范式后续复用于 radio-group / steps / grid 等一切父子组件。
  */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   relationKey: { type: String, default: '' },
   keys: { type: Object, default: (): UTSJSONObject => ({}) },
@@ -32,7 +33,7 @@ const emit = defineEmits(['change', 'update:value']);
 const effectiveValue = computed<string>(() => props.value.length > 0 ? props.value : props.defaultValue);
 const current = ref<string>(effectiveValue.value);
 watch(() => props.value, (v: string) => { if (v.length > 0) current.value = v; });
-const selected = computed<Array<string>>(() => current.value.length === 0 ? [] : current.value.split(','));
+const selected = computed<Array<string>>(() => splitComma(current.value));
 const optionList = computed<string[]>(() => props.options as string[]);
 const rootClass = computed<string>(() => 't-checkbox-group' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 function isChecked(item: string): boolean { return selected.value.indexOf(item) >= 0; }
@@ -50,7 +51,7 @@ function onItem(item: string): void {
   const v: string = list.join(',');
   current.value = v;
   emit('update:value', v);
-  emit('change', v);
+  emit('change', { value: v, context: '' } as UTSJSONObject);
 }
 </script>
 

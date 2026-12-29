@@ -8,6 +8,7 @@
 <script setup lang="uts">
 /** TDesign Grid — 复用联动范式：父组件按 column 计算每项宽度与对齐，子项只做形态 + emit。 */
 import { computed } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX, joinClasses } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   options: { type: Array, default: (): string[] => [] },
@@ -21,14 +22,11 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const emit = defineEmits(['click']);
-const iconList = computed<Array<string>>(() => props.icons.length === 0 ? [] : props.icons.split(','));
+const iconList = computed<Array<string>>(() => splitComma(props.icons));
 const rootStyle = computed<string>(() => (props.gutter > 0 ? 'padding: ' + props.gutter.toString() + 'px; ' : '') + props.customStyle);
-const rootClass = computed<string>(() => {
-  const l: string[] = ['t-grid', 't-grid--' + props.theme];
-  if (props.border) l.push('t-grid--bordered');
-  if (props.customClass.length > 0) l.push(props.customClass);
-  return l.join(' ');
-});
+const rootClass = computed<string>(() => joinClasses('t-grid', [
+  't-grid--' + props.theme, props.border ? 't-grid--bordered' : '', props.customClass
+]));
 function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : ''; }
 function onItem(i: number): void { emit('click', i); }
 </script>

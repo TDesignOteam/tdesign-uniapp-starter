@@ -34,12 +34,26 @@
       <view class="page__row">
         <t-avatar custom-style="margin-right: 16px" icon="user" size="large" shape="round"></t-avatar>
       </view>
+      <text class="page__sub">带操作的头像组</text>
+      <view class="page__row"><t-avatar-group custom-style="margin-right: 16px" images="/static/icon1.png,/static/icon2.png,/static/logo.png,/static/icon1.png" cascading="right-up" :max="2" @collapsedItemClick="onGroupClick"></t-avatar-group></view>
       <text class="page__sub">纯展示的头像组</text>
       <view class="page__row">
-        <t-avatar custom-style="margin-right: 16px" icon="user" alt="C" :bordered="true" :image-props="objCfg" image="/static/icon1.png"></t-avatar>
+        <t-avatar-group custom-style="margin-right: 16px" images="/static/icon1.png,/static/icon2.png,/static/logo.png,/static/icon1.png,/static/icon2.png,/static/logo.png" :max="5" collapse-avatar="+5"></t-avatar-group>
+        <t-avatar custom-style="margin-right: 16px" alt="C" :bordered="true" :image-props="objCfg" image="/static/icon1.png"></t-avatar>
       </view>
       <text class="page__group">03 组件尺寸</text>
-      <text class="page__sub">组件尺寸（见上方尺寸示例）</text>
+      <text class="page__sub">组件尺寸</text>
+      <view class="page__row">
+        <t-avatar custom-style="margin-right: 16px" image="/static/icon1.png" size="large"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" alt="A" size="large"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" icon="user" size="large"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" image="/static/icon1.png" size="medium"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" alt="A" size="medium"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" icon="user" size="medium"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" image="/static/icon1.png" size="small"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" alt="A" size="small"></t-avatar>
+        <t-avatar custom-style="margin-right: 16px" :bordered="true" :image-props="objCfg" image="/static/icon1.png" size="small"></t-avatar>
+      </view>
       <text class="page__status">ready</text>
     </view>
   </scroll-view>
@@ -47,6 +61,7 @@
 
 <script setup lang="uts">
 const objCfg: UTSJSONObject = { mode: 'aspectFit' };
+function onGroupClick(): void { /* 折叠头像点击反馈：官方 collapsed-item-click 语义 */ }
 </script>
 
 <style>

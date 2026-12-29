@@ -23,6 +23,7 @@
  * 改为全屏 fixed flex 容器居中（placement 用 justify-content 切换），两端一致。
  */
 import { computed, ref, watch, onUnmounted } from 'vue';
+import { propNum, propStr } from '../../common/x-kit.uts';
 import {
   toastVisible, toastMessage, toastTheme, toastDirection, toastPlacement,
   toastShowOverlay, toastPreventScroll, hideToast, showToast,
@@ -52,14 +53,8 @@ const placement = computed<string>(() => toastPlacement.value);
 const isLoading = computed<boolean>(() => theme.value === 'loading');
 const overlayVisible = computed<boolean>(() => toastShowOverlay.value || toastPreventScroll.value);
 const overlayBg = computed<string>(() => toastShowOverlay.value ? 'rgba(0, 0, 0, 0.6)' : 'rgba(0, 0, 0, 0)');
-const overlayZ = computed<number>(() => {
-  const z = props.overlayProps.getNumber('zIndex');
-  return z == null ? 11000 : z;
-});
-const overlayBgEff = computed<string>(() => {
-  const c = props.overlayProps.getString('backgroundColor');
-  return c == null || c.length === 0 ? overlayBg.value : c;
-});
+const overlayZ = computed<number>(() => propNum(props.overlayProps as UTSJSONObject, 'zIndex', 11000));
+const overlayBgEff = computed<string>(() => propStr(props.overlayProps as UTSJSONObject, 'backgroundColor', overlayBg.value));
 const iconName = computed<string>(() => {
   if (theme.value === 'success') return 'check-circle';
   if (theme.value === 'warning') return 'error-circle';

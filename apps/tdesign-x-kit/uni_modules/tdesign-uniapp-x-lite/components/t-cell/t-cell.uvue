@@ -1,6 +1,6 @@
 <template>
   <view :class="rootClass" :style="customStyle" @click="handleTap">
-    <view class="t-cell__left">
+    <view :class="leftClass">
       <t-icon v-if="leftIcon.length > 0" class="t-cell__left-icon" :name="leftIcon" size="48rpx" @click="handleTap"></t-icon>
       <image v-if="image.length > 0" class="t-cell__left-image" :src="image" mode="aspectFit"></image>
       <slot name="left-icon"></slot>
@@ -12,8 +12,8 @@
       </view>
       <text v-if="description.length > 0" class="t-cell__description">{{ description }}</text>
     </view>
-    <view class="t-cell__right">
-      <text v-if="note.length > 0" class="t-cell__note" :style="noteStyle">{{ note }}</text>
+    <view :class="rightClass">
+      <text v-if="note.length > 0" :class="noteClass" :style="noteStyle">{{ note }}</text>
       <slot name="note"></slot>
       <t-icon v-if="arrow" class="t-cell__right-icon" name="chevron-right" size="48rpx" color="#00000066"></t-icon>
       <t-icon v-if="rightIcon.length > 0" class="t-cell__right-icon" :style="rightIconStyle" :name="rightIcon" size="48rpx" color="#00000066"></t-icon>
@@ -59,6 +59,19 @@ const rootClass = computed<string>(() => {
   return list.join(' ');
 });
 
+// 官方 #4771：title/note/right 之间用条件相邻间距（@spacer-2 32rpx / @spacer/2 8rpx），
+// left 非空时 @spacer-1 24rpx；蒸汽模式不支持 :not()/相邻选择器，改用 computed 修饰类等价
+const hasLeft = computed<boolean>(() => props.leftIcon.length > 0 || props.image.length > 0);
+const hasRight = computed<boolean>(() => props.arrow || props.rightIcon.length > 0);
+const hasTitle = computed<boolean>(() => props.title.length > 0);
+const hasNote = computed<boolean>(() => props.note.length > 0);
+const leftClass = computed<string>(() => 't-cell__left' + (hasLeft.value ? ' t-cell__left--spaced' : ''));
+const noteClass = computed<string>(() => 't-cell__note' + (hasTitle.value && hasNote.value ? ' t-cell__note--spaced' : ''));
+const rightClass = computed<string>(() => {
+  if (hasNote.value && hasRight.value) return 't-cell__right t-cell__right--tight';
+  if (hasTitle.value && !hasNote.value && hasRight.value) return 't-cell__right t-cell__right--spaced';
+  return 't-cell__right';
+});
 function handleTap(): void {
   if (props.disabled) return;
   emit('click');
@@ -84,13 +97,17 @@ function handleTap(): void {
 .t-cell__left-icon { width: 48rpx; height: 48rpx; margin-right: 16rpx; }
 .t-cell__left-image { width: 96rpx; height: 96rpx; margin-right: 16rpx; }
 .t-cell__right-icon { width: 48rpx; height: 48rpx; margin-left: 8rpx; }
-.t-cell__left { flex-direction: row; align-items: center; margin-right: 16rpx; }
+.t-cell__left { flex-direction: row; align-items: center; }
+.t-cell__left--spaced { margin-right: 24rpx; }
 .t-cell__body { flex: 1; flex-direction: column; justify-content: center; }
 .t-cell__title-row { flex-direction: row; align-items: center; }
 .t-cell__title { font-size: 32rpx; color: #000000e6; }
 .t-cell__required { font-size: 32rpx; color: #d54941; margin-right: 4rpx; }
 .t-cell__description { font-size: 28rpx; color: #00000099; margin-top: 8rpx; }
-.t-cell__right { flex-direction: row; align-items: center; margin-left: 16rpx; }
+.t-cell__right { flex-direction: row; align-items: center; }
+.t-cell__right--tight { margin-left: 8rpx; }
+.t-cell__right--spaced { margin-left: 32rpx; }
 .t-cell__note { font-size: 32rpx; color: #00000066; }
+.t-cell__note--spaced { margin-left: 32rpx; }
 .t-cell__arrow { font-size: 32rpx; color: #00000066; margin-left: 8rpx; }
 </style>

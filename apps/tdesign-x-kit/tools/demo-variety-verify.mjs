@@ -65,8 +65,8 @@ for (const c of fs.readdirSync(D)) {
 const CHECKS = [
   { id: 'demo.variety.bindings', desc: ':绑定 不出现中文裸字符串（UTS 会当表达式解析）', pass: badExpr.length === 0, got: badExpr.slice(0, 5).join(' / ') || '0' },
   { id: 'demo.variety.duplicates', desc: '标签内无重复属性（Duplicate attribute）', pass: dupAttrs.length === 0, got: dupAttrs.slice(0, 5).join(' / ') || '0' },
-  { id: 'demo.variety.pages', desc: '统计 ≥ 85 个 demo 页', pass: rows.length >= 85, got: rows.length },
-  { id: 'demo.variety.average', desc: '实例属性组合平均变化度 ≥ 0.97', pass: avg >= 0.97, got: avg },
+  { id: 'demo.variety.pages', desc: '统计 ≥ 88 个 demo 页', pass: rows.length >= 88, got: rows.length },
+  { id: 'demo.variety.average', desc: '实例属性组合平均变化度 ≥ 0.977', pass: avg >= 0.977, got: avg },
   { id: 'demo.variety.weak', desc: '变化度 <0.5 的页 = 0', pass: weak.length === 0, got: weak.map(w => `${w.comp}:${w.rate}`).join(', ') },
   { id: 'demo.variety.key', desc: '本轮修复的 4 个页变化度 = 1.0', pass: keyOk, got: KEY.join(',') },
   { id: 'demo.variety.visible', desc: '同页多实例不共用一个 :visible 变量（防一次开 N 层遮罩）', pass: sharedVisible.length === 0, got: sharedVisible.join(' / ') || '0' },

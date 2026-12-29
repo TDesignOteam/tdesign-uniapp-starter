@@ -39,7 +39,8 @@ const arrowClass = computed<string>(() => 't-popover__arrow t-popover__arrow--' 
 function toggle(): void {
   shown.value = !shown.value;
   emit('update:visible', shown.value);
-  emit('visible-change', shown.value);
+  const payload: UTSJSONObject = { visible: shown.value };
+  emit('visible-change', payload);
 }
 </script>
 

@@ -16,6 +16,13 @@
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="左对齐" @click="openLeft"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="无取消" @click="openNoCancel"></t-button>
+      </view>
+      <text class="page__sub">列表型选项状态</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选项状态" @click="openStatus"></t-button>
+      </view>
+      <text class="page__sub">宫格型动作面板</text>
+      <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="宫格面板" @click="openGrid"></t-button>
       </view>
       <text class="page__group">03 组件样式</text>
@@ -23,7 +30,7 @@
       <view class="page__row"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="左对齐面板" @click="openLeft"></t-button></view>
       <text class="page__status">{{ status }}</text>
     </view>
-    <t-action-sheet :visible="visible" :items="items" :description="description" :align="align" :theme="theme" :count="count" :show-cancel="showCancel" @selected="onSelected" @cancel="onCancel" @update:visible="onVisible"></t-action-sheet>
+    <t-action-sheet :visible="visible" :items="items" :disabled-indexes="disabledIndexes" :item-colors="itemColors" :description="description" :align="align" :theme="theme" :count="count" :show-cancel="showCancel" @selected="onSelected" @cancel="onCancel" @update:visible="onVisible"></t-action-sheet>
   </scroll-view>
 </template>
 
@@ -37,13 +44,16 @@ const showCancel = ref<boolean>(true);
 const status = ref<string>('ready');
 const theme = ref<string>('list');
 const count = ref<number>(8);
-function open(v: string): void { theme.value = 'list'; count.value = 8; description.value = ''; align.value = 'center'; showCancel.value = true; visible.value = true; status.value = 'open: ' + v; }
+const disabledIndexes = ref<string>('');
+const itemColors = ref<string>('');
+function open(v: string): void { theme.value = 'list'; count.value = 8; description.value = ''; align.value = 'center'; showCancel.value = true; disabledIndexes.value = ''; itemColors.value = ''; visible.value = true; status.value = 'open: ' + v; }
+function openStatus(): void { open('status'); description.value = '列表型选项状态'; disabledIndexes.value = '2'; itemColors.value = '#0052d9'; }
 function openBase(): void { open('base'); }
 function openDesc(): void { open('desc'); description.value = '这是一段动作面板描述文字'; }
 function openLeft(): void { open('left'); align.value = 'left'; }
 function openNoCancel(): void { open('no-cancel'); showCancel.value = false; }
 function openGrid(): void { open('grid'); theme.value = 'grid'; count.value = 2; }
-function onSelected(i: number): void { status.value = 'selected: ' + i.toString(); }
+function onSelected(o: UTSJSONObject): void { const i = o.getNumber('index') ?? 0; status.value = 'selected: ' + i.toString(); }
 function onCancel(): void { status.value = 'cancel'; }
 function onVisible(v: boolean): void { visible.value = v; }
 </script>

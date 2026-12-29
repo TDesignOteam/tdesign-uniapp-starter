@@ -6,7 +6,7 @@
     <view class="page__section">
       <text class="page__label">QRCode 二维码</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础二维码 / 自定义颜色</text>
+      <text class="page__sub">基本用法</text>
       <view class="page__row">
         <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="120"></t-qrcode>
         <t-qrcode custom-style="margin-right: 16px" value="uniappx" color="#0052d9" :size="120"></t-qrcode>
@@ -27,7 +27,10 @@
       </view>
       <text class="page__sub">二维码纠错等级</text>
       <view class="page__row">
-        <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="120" bg-color="#f3f3f3"></t-qrcode>
+        <t-slider custom-style="margin-right: 16px" :value="levelVal" :min="0" :max="3" :step="1" label="${value}" @change="onLevelChange"></t-slider>
+      </view>
+      <view class="page__row">
+        <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="120" :level="qrLevel" status="active"></t-qrcode>
       </view>
       <text class="page__sub">active</text>
       <view class="page__row">
@@ -38,6 +41,16 @@
       <view class="page__row">
         <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="120" icon="/static/icon1.png" :icon-size="24"></t-qrcode>
       </view>
+      <text class="page__sub">二维码尺寸</text>
+      <view class="page__row">
+        <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="80"></t-qrcode>
+        <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="160"></t-qrcode>
+      </view>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="- Smaller" @click="onSizeSmaller"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="+ Larger" @click="onSizeLarger"></t-button>
+        <t-qrcode custom-style="margin-right: 16px" value="tdesign" :size="qrSize"></t-qrcode>
+      </view>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -46,7 +59,25 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const status = ref<string>('ready');
+const levelVal = ref<number>(0);
+const qrLevel = ref<string>('L');
+const qrSize = ref<number>(120);
+const LEVELS: Array<string> = ['L', 'M', 'Q', 'H'];
 function onRefresh(): void { status.value = 'refresh'; }
+function onLevelChange(o: UTSJSONObject): void {
+  const idx: number = Math.max(0, Math.min(3, Math.round(o.getNumber('value') ?? 0)));
+  levelVal.value = idx;
+  qrLevel.value = LEVELS[idx];
+  status.value = 'qrcode level: ' + qrLevel.value;
+}
+function onSizeSmaller(): void {
+  qrSize.value = Math.max(60, qrSize.value - 10);
+  status.value = 'qrcode size: ' + qrSize.value.toString();
+}
+function onSizeLarger(): void {
+  qrSize.value = Math.min(200, qrSize.value + 10);
+  status.value = 'qrcode size: ' + qrSize.value.toString();
+}
 </script>
 
 <style>

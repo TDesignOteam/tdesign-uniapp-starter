@@ -1,0 +1,14 @@
+/** 公共 composable：UTS 循环帧动画（对应官方 CSS 动画在蒸汽模式下的降级）。 */
+import { ref, onUnmounted } from 'vue';
+
+export function useFrameAnimation(frames: number, interval: number, enabled: boolean): Ref<number> {
+  const frame = ref<number>(0);
+  let timer: number = 0;
+  if (enabled && frames > 0) {
+    timer = setInterval(() => {
+      frame.value = (frame.value + 1) % frames;
+    }, Math.max(16, interval));
+  }
+  onUnmounted(() => { clearInterval(timer); });
+  return frame;
+}

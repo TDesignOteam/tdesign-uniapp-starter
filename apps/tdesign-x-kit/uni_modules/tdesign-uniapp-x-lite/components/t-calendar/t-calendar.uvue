@@ -114,19 +114,26 @@ function cellTextClass(d: number): string { return 't-calendar__cell-text' + (da
 function onCell(d: number): void {
   if (d <= 0 || props.readonly || outOfRange(d)) return;
   selected.value = dateKey(d);
+  const cp: UTSJSONObject = { value: selected.value };
   emit('update:value', selected.value);
-  emit('change', selected.value);
-  emit('confirm', selected.value);
-  emit('select', d);
+  emit('change', cp);
+  emit('confirm', cp);
+  const sp: UTSJSONObject = { value: d };
+  emit('select', sp);
 }
 const closeText = computed<string>(() => props.confirmBtn.length > 0 ? props.confirmBtn : '关闭');
-function onClose(): void { emit('close', 'close-btn'); if (props.autoClose) shown.value = false; }
+function onClose(): void { const p: UTSJSONObject = { trigger: 'close-btn' }; emit('close', p); if (props.autoClose) shown.value = false; }
+function panelPayload(): UTSJSONObject {
+  return { year: curYear.value, month: curMonth.value };
+}
 function prev(): void {
-  emit('panel-change', -1);
+  const pp: UTSJSONObject = panelPayload();
+  emit('panel-change', pp);
   shiftMonth(-monthStep.value);
 }
 function next(): void {
-  emit('panel-change', 1);
+  const pp: UTSJSONObject = panelPayload();
+  emit('panel-change', pp);
   shiftMonth(monthStep.value);
 }
 </script>

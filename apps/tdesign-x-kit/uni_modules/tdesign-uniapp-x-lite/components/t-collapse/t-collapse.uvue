@@ -15,6 +15,7 @@
 <script setup lang="uts">
 /** TDesign Collapse — 复用联动范式：父组件按 value/defaultExpandAll/expandMutex 计算展开集合并派发形态。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   defaultExpandAll: { type: Boolean, default: false },
@@ -31,8 +32,8 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const emit = defineEmits(['change', 'update:value']);
-const panelList = computed<Array<string>>(() => props.panels.length === 0 ? [] : props.panels.split(','));
-const contentList = computed<Array<string>>(() => props.contents.length === 0 ? [] : props.contents.split(','));
+const panelList = computed<Array<string>>(() => splitComma(props.panels));
+const contentList = computed<Array<string>>(() => splitComma(props.contents));
 const active = ref<string>(props.value.length > 0 ? props.value : (props.defaultExpandAll ? allKeys() : props.defaultValue));
 function allKeys(): string {
   const l: string[] = [];
@@ -43,7 +44,7 @@ watch(() => props.value, (v: string) => { if (v.length > 0) active.value = v; })
 watch(() => props.defaultExpandAll, (v: boolean) => { if (v) active.value = allKeys(); });
 function isOpen(i: number): boolean {
   const key: string = i.toString();
-  const parts: string[] = active.value.length === 0 ? [] : active.value.split(',');
+  const parts: string[] = splitComma(active.value);
   for (let k = 0; k < parts.length; k++) {
     if (parts[k] === key) return true;
   }
@@ -52,7 +53,7 @@ function isOpen(i: number): boolean {
 function contentOf(i: number): string { return i < contentList.value.length ? contentList.value[i] : ''; }
 function toggle(i: number): void {
   if (props.disabled) return;
-  const parts: string[] = active.value.length === 0 ? [] : active.value.split(',');
+  const parts: string[] = splitComma(active.value);
   let next: string[] = [];
   let found = false;
   for (let k = 0; k < parts.length; k++) {
@@ -62,7 +63,7 @@ function toggle(i: number): void {
   if (!found) next = props.expandMutex ? [i.toString()] : next.concat([i.toString()]);
   active.value = next.join(',');
   emit('update:value', active.value);
-  emit('change', active.value);
+  emit('change', { value: active.value } as UTSJSONObject);
 }
 const rootClass = computed<string>(() => {
   const l: string[] = ['t-collapse', 't-collapse--' + props.theme];

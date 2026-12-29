@@ -13,6 +13,7 @@
 <script setup lang="uts">
 /** TDesign TreeSelect — 左右两栏父子范式；options 用 "A:a,b;B:c,d" 承载官方树形数据。 */
 import { computed, ref } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   options: { type: String, default: '' },
@@ -30,13 +31,13 @@ const selected = ref<string>(props.customValue.length > 0 ? props.customValue : 
 const selectedList = ref<string>(props.multiple ? selected.value : '');
 const groups = computed<Array<string>>(() => {
   const l: string[] = [];
-  const gs: string[] = props.options.length > 0 ? props.options.split(';') : [];
+  const gs: string[] = splitSemi(props.options);
   for (let i = 0; i < gs.length; i++) l.push(gs[i].split(':')[0]);
   return l;
 });
 const items = computed<Array<Array<string>>>(() => {
   const l: Array<Array<string>> = [];
-  const gs: string[] = props.options.length > 0 ? props.options.split(';') : [];
+  const gs: string[] = splitSemi(props.options);
   for (let i = 0; i < gs.length; i++) {
     const parts: string[] = gs[i].split(':');
     l.push(parts.length > 1 ? parts[1].split(',') : []);
@@ -58,18 +59,20 @@ function setGroup(i: number): void { groupIndex.value = i; }
 function onItem(i: number): void {
   const v: string = itemKey(i);
   if (props.multiple) {
-    const l: Array<string> = selectedList.value.length > 0 ? selectedList.value.split(',') : [];
+    const l: Array<string> = splitComma(selectedList.value);
     const k: number = l.indexOf(v);
     if (k >= 0) l.splice(k, 1); else l.push(v);
     selectedList.value = l.join(',');
     selected.value = selectedList.value;
     emit('update:value', selectedList.value);
-    emit('change', selectedList.value);
+    const mp: UTSJSONObject = { value: selectedList.value, level: groupIndex.value };
+    emit('change', mp);
     return;
   }
   selected.value = v;
   emit('update:value', v);
-  emit('change', v);
+  const cp: UTSJSONObject = { value: v, level: groupIndex.value };
+  emit('change', cp);
 }
 </script>
 

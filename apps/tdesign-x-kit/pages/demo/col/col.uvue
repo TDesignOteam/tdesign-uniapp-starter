@@ -10,8 +10,10 @@
       <t-col :span="8" :offset="4"><view class="page__col-light">col-8 offset-4</view></t-col>
     </t-row>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础栅格 / 等分</text>
+      <text class="page__sub">基础用法</text>
       <t-row><t-col :span="12"><view class="page__col-dark">col-12</view></t-col><t-col :span="12"><view class="page__col-light">col-12</view></t-col></t-row>
+      <text class="page__sub">在列元素之间增加间距</text>
+      <t-row><t-col :span="8" :gutter="16"><view class="page__col-dark">gutter-16</view></t-col><t-col :span="8" :gutter="16"><view class="page__col-light">gutter-16</view></t-col><t-col :span="8" :gutter="16"><view class="page__col-box">gutter-16</view></t-col></t-row>
     </view>
   </scroll-view>
 </template>

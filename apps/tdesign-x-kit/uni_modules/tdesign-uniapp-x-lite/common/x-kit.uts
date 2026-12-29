@@ -1,0 +1,58 @@
+/**
+ * x-kit 公共纯函数层。
+ * 参考 DCloud 官方 uni-ui x 的做法：公共代码只放"组件族内共享的常量/类型/纯函数"，
+ * 不把响应式状态与业务逻辑塞进全局 utils；样式自定义交给 externalClass / CSS 变量，
+ * 父子联动交给 provide/inject。这里只收敛跨组件重复、无副作用、易被 UTS 编译的纯函数。
+ */
+export function splitComma(s: string): Array<string> {
+  if (s.length === 0) return [];
+  return s.split(',');
+}
+export function splitSemi(s: string): Array<string> {
+  if (s.length === 0) return [];
+  return s.split(';');
+}
+export function propStr(o: UTSJSONObject, key: string, def: string): string {
+  const v = o.getString(key);
+  return v == null || v.length === 0 ? def : v;
+}
+export function propNum(o: UTSJSONObject, key: string, def: number): number {
+  const v = o.getNumber(key);
+  return v == null ? def : v;
+}
+export function propBool(o: UTSJSONObject, key: string, def: boolean): boolean {
+  const v = o.getBoolean(key);
+  return v == null ? def : v;
+}
+/** 纯数字（含负号）自动补 px，避免 CSS 丢弃无单位值 */
+export function withPx(v: string): string {
+  const d: string = '0123456789-';
+  let all: boolean = v.length > 0;
+  for (let i = 0; i < v.length; i++) if (d.indexOf(v.charAt(i)) < 0) all = false;
+  return all ? v + 'px' : v;
+}
+/** 官方 getCharacterLength('maxcharacter') 等价：中文按双字符截断 */
+export function trimByCharacter(v: string, max: number, allowOver: boolean): string {
+  if (max <= 0 || allowOver) return v;
+  let used: number = 0;
+  let out: string = '';
+  for (let i = 0; i < v.length; i++) {
+    const c: string = v.charAt(i);
+    const w: number = c.charCodeAt(0) > 127 ? 2 : 1;
+    if (used + w > max) break;
+    used = used + w;
+    out = out + c;
+  }
+  return out;
+}
+
+/** 修饰类拼接：蒸汽模式禁用后代选择器，统一用 computed 单类拼接 */
+export function joinClasses(base: string, parts: Array<string>): string {
+  let out: string = base;
+  for (let i = 0; i < parts.length; i++) if (parts[i].length > 0) out = out + ' ' + parts[i];
+  return out;
+}
+/** TouchEvent 坐标归一：避免每个手势组件重复取 touches[0] */
+export function touchX(e: TouchEvent): number { return e.touches[0].clientX; }
+export function touchY(e: TouchEvent): number { return e.touches[0].clientY; }
+export function touchChangedX(e: TouchEvent): number { return e.changedTouches[0].clientX; }

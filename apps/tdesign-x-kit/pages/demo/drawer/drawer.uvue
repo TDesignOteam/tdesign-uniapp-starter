@@ -6,17 +6,21 @@
     <view class="page__section">
       <text class="page__label">Drawer 抽屉</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">右侧抽屉 / 左侧抽屉</text>
+      <text class="page__sub">基础抽屉</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="右侧抽屉" @click="openRight"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="左侧抽屉" @click="openLeft"></t-button>
       </view>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">带标题 / 列表项点击</text>
+      <text class="page__group">02 组件样式</text>
+      <text class="page__sub">带标题样式</text>
       <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带标题抽屉" @click="openTitle"></t-button>
+      <text class="page__sub">带图标抽屉</text>
+      <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="图标抽屉" @click="openIcon"></t-button>
+      <text class="page__sub">带底部插槽样式</text>
+      <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="底部插槽" @click="openFooter"></t-button>
       <text class="page__status">{{ status }}</text>
     </view>
-    <t-drawer :visible="visible" :placement="placement" :title="title" :items="items" @update:visible="onVisible" @item-click="onItem" @overlay-click="onOverlayClick" :overlay-props="objCfg" :destroy-on-close="true"></t-drawer>
+    <t-drawer :visible="visible" :placement="placement" :title="title" :items="items" :icons="icons" :footer="footer" @update:visible="onVisible" @item-click="onItem" @overlay-click="onOverlayClick" :overlay-props="objCfg" :destroy-on-close="true"></t-drawer>
   </scroll-view>
 </template>
 
@@ -27,13 +31,17 @@ const items: string[] = ['选项一', '选项二', '选项三'];
 const visible = ref<boolean>(false);
 const placement = ref<string>('right');
 const title = ref<string>('');
+const icons = ref<string>('');
+const footer = ref<string>('');
 const status = ref<string>('ready');
-function open(v: string): void { visible.value = true; placement.value = v; title.value = ''; status.value = 'open: ' + v; }
+function open(v: string): void { visible.value = true; placement.value = v; title.value = ''; icons.value = ''; footer.value = ''; status.value = 'open: ' + v; }
 function openRight(): void { open('right'); }
 function openLeft(): void { open('left'); }
 function openTitle(): void { open('right'); title.value = '抽屉标题'; }
+function openIcon(): void { open('right'); icons.value = 'home,app,user'; }
+function openFooter(): void { open('right'); footer.value = '底部操作区'; }
 function onVisible(v: boolean): void { visible.value = v; }
-function onItem(i: number): void { status.value = 'item: ' + i.toString(); }
+function onItem(o: UTSJSONObject): void { const i = o.getNumber('index') ?? 0; status.value = 'item: ' + i.toString(); }
 function onOverlayClick(): void { status.value = 'overlay-click'; }
 </script>
 

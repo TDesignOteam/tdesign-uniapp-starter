@@ -6,12 +6,12 @@
     <view class="page__section">
       <text class="page__label">Picker 选择器</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">单列选择 / 点击打开</text>
+      <text class="page__sub">基础选择器</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开选择器" @click="open"></t-button>
       </view>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">多列（分号分隔列）</text>
+      <text class="page__group">02 组件样式</text>
+      <text class="page__sub">是否带标题</text>
       <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="多列选择" @click="openMulti"></t-button>
       <t-picker :visible="visible" :options="options" :value="value" title="请选择" @confirm="onConfirm" @update:visible="onVisible" :popup-props="objCfg" default-value="1,0" :visible-item-count="4" :item-height="50" :keys="keyCfg"></t-picker>
       <text class="page__status">{{ status }}</text>
@@ -29,7 +29,7 @@ const value = ref<string>('1');
 const status = ref<string>('ready');
 function open(): void { options.value = '选项一,选项二,选项三'; visible.value = true; }
 function openMulti(): void { options.value = '北京,上海;上午,下午'; visible.value = true; }
-function onConfirm(v: string): void { value.value = v; status.value = 'confirm: ' + v; }
+function onConfirm(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; value.value = v; status.value = 'confirm: ' + v; }
 function onVisible(v: boolean): void { visible.value = v; }
 </script>
 

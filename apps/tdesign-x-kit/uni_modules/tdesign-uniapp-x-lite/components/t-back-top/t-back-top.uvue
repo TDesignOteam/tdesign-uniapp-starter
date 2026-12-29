@@ -16,6 +16,7 @@
  * 由页面调 pageScrollTo；UTS 里保持同样的"滚动能力在页面层、组件只做形态"边界。
  */
 import { computed } from 'vue';
+import { joinClasses } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   scrollTop: { type: Number, default: 0 },
@@ -31,12 +32,9 @@ const hidden = computed<boolean>(() => props.scrollTop < props.visibilityHeight)
 const iconName = computed<string>(() => props.icon.length > 0 ? props.icon : 'backtop');
 const isDark = computed<boolean>(() => props.theme === 'round-dark' || props.theme === 'half-round-dark');
 const contentColor = computed<string>(() => isDark.value ? '#ffffff' : 'rgba(0, 0, 0, 0.9)');
-const rootClass = computed<string>(() => {
-  const l: string[] = ['t-back-top', 't-back-top--' + props.theme];
-  if (props.fixed) l.push('t-back-top--fixed');
-  if (props.customClass.length > 0) l.push(props.customClass);
-  return l.join(' ');
-});
+const rootClass = computed<string>(() => joinClasses('t-back-top', [
+  't-back-top--' + props.theme, props.fixed ? 't-back-top--fixed' : '', props.customClass
+]));
 const textClass = computed<string>(() => 't-back-top__text--' + props.theme);
 function toTop(): void { emit('to-top'); }
 </script>

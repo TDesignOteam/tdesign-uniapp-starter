@@ -22,7 +22,7 @@
 import { ref } from 'vue';
 const status = ref<string>('ready');
 function onStart(): void { status.value = 'start'; }
-function onEnd(v: number): void { status.value = 'end'; }
+function onEnd(o: UTSJSONObject): void { status.value = 'end'; }
 </script>
 
 <style>

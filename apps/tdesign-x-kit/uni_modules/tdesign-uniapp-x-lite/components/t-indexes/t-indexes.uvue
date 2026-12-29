@@ -11,6 +11,7 @@
 <script setup lang="uts">
 /** TDesign Indexes — 右侧索引条 + 内容区，激活态由 current 计算派发。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   indexList: { type: String, default: 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' },
@@ -24,15 +25,17 @@ const props = defineProps({
 const emit = defineEmits(['change', 'select']);
 const inner = ref<string>(props.current.length > 0 ? props.current : props.defaultCurrent);
 watch(() => props.current, (v: string) => { if (v.length > 0) inner.value = v; });
-const indexList = computed<Array<string>>(() => props.indexList.length > 0 ? props.indexList.split(',') : []);
+const indexList = computed<Array<string>>(() => splitComma(props.indexList));
 const tips = computed<string>(() => inner.value);
 const sidebarStyle = computed<string>(() => 'top: ' + props.stickyOffset.toString() + 'px');
 const rootClass = computed<string>(() => 't-indexes' + (props.sticky ? ' t-indexes--sticky' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 function itemClass(i: number): string { return 't-indexes__item' + (indexList.value[i] === inner.value ? ' t-indexes__item--active' : ''); }
 function onTap(i: number): void {
   inner.value = indexList.value[i];
-  emit('change', inner.value);
-  emit('select', inner.value);
+  const changeCtx: UTSJSONObject = { index: inner.value, current: inner.value };
+  const selectCtx: UTSJSONObject = { index: inner.value };
+  emit('change', changeCtx);
+  emit('select', selectCtx);
 }
 </script>
 

@@ -18,6 +18,9 @@
       <view class="page__row">
         <t-sticky custom-style="margin-right: 16px" container="demo" :container-height="600" :scroll-top="scrollTop" @change="onChange"><text class="page__vtext">容器内吸顶</text></t-sticky>
       </view>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" @click="bumpScroll">改变滚动位置</t-button>
+      </view>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -27,8 +30,9 @@
 import { ref } from 'vue';
 const status = ref<string>('ready');
 const scrollTop = ref<number>(80);
-function onScroll(v: number): void { status.value = 'scroll: ' + v.toString(); }
+function onScroll(o: UTSJSONObject): void { status.value = 'scroll: ' + (o.getNumber('scrollTop') ?? 0).toString() + ':' + (o.getBoolean('isFixed') ?? false).toString(); }
 function onChange(v: boolean): void { status.value = 'fixed: ' + v.toString(); }
+function bumpScroll(): void { scrollTop.value = scrollTop.value > 80 ? 80 : 160; }
 </script>
 
 <style>

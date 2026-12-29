@@ -10,6 +10,7 @@
 <script setup lang="uts">
 /** TDesign Skeleton — 按 skeleton.less 的 theme/animation/rowCol 令牌重写；App 帧驱动 flashed 透明度。 */
 import { computed, ref, onUnmounted } from 'vue';
+import { useFrameAnimation } from '../../common/use-frame.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   loading: { type: Boolean, default: true },
@@ -25,9 +26,7 @@ let delayTimer: number = 0;
 if (props.delay > 0) delayTimer = setTimeout(() => { shown.value = true; }, props.delay);
 onUnmounted(() => { clearTimeout(delayTimer); });
 // #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-const frame = ref<number>(0);
-const timer = setInterval(() => { frame.value = (frame.value + 1) % 6; }, 160);
-onUnmounted(() => { clearInterval(timer); });
+const frame = useFrameAnimation(6, 160, true);
 // #endif
 const rootClass = computed<string>(() => {
   const l: string[] = ['t-skeleton', 't-skeleton--' + props.theme, 't-skeleton--animation-' + props.animation];

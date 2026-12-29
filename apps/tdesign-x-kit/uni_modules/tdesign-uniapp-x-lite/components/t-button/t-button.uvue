@@ -17,6 +17,7 @@
  * 状态矩阵用 computed 拼单一 class，避免 App 端不支持的后代选择器 / 伪元素 / :hover。
  */
 import { computed } from 'vue';
+import { propStr } from '../../common/x-kit.uts';
 
 const props = defineProps({
   theme: { type: String, default: 'default' },
@@ -80,10 +81,10 @@ const iconSize = computed<string>(() => {
   return '40rpx';
 });
 const loadingClass = computed<string>(() => 't-button__loading--' + props.theme);
-const loadingSize = computed<string>(() => { const v = props.loadingProps.getString('size'); return v == null || v.length === 0 ? '40rpx' : v; });
+const loadingSize = computed<string>(() => propStr(props.loadingProps as UTSJSONObject, 'size', '40rpx'));
 const loadingColor = computed<string>(() => {
-  const override = props.loadingProps.getString('color');
-  if (override != null && override.length > 0) return override;
+  const override = propStr(props.loadingProps as UTSJSONObject, 'color', '');
+  if (override.length > 0) return override;
   if (props.theme === 'primary' || props.theme === 'danger' || props.ghost) return '#ffffff';
   if (props.theme === 'light') return '#0052d9';
   return '#000000e6';

@@ -11,19 +11,22 @@
         <t-stepper custom-style="margin-right: 16px" :value="value" @change="onChange" @overlimit="onOverlimit"></t-stepper>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">最大最小状态 / 禁用状态</text>
+      <text class="page__sub">最大最小状态</text>
       <view class="page__row">
         <t-stepper custom-style="margin-right: 16px" :value="1" :min="1" :max="3" @overlimit="onOverlimit"></t-stepper>
+      </view>
+      <text class="page__sub">禁用状态</text>
+      <view class="page__row">
         <t-stepper custom-style="margin-right: 16px" :value="2" :disabled="true"></t-stepper>
       </view>
       <text class="page__group">03 组件样式</text>
-      <text class="page__sub">步进器样式：normal / filled / outline</text>
+      <text class="page__sub">步进器样式</text>
       <view class="page__row">
         <t-stepper custom-style="margin-right: 16px" :value="2" theme="normal"></t-stepper>
         <t-stepper custom-style="margin-right: 16px" :value="2" theme="filled"></t-stepper>
         <t-stepper custom-style="margin-right: 16px" :value="2" theme="outline"></t-stepper>
       </view>
-      <text class="page__sub">步进器尺寸：small / medium / large</text>
+      <text class="page__sub">步进器尺寸</text>
       <view class="page__row">
         <t-stepper custom-style="margin-right: 16px" :value="2" size="small"></t-stepper>
         <t-stepper custom-style="margin-right: 16px" :value="2" size="medium"></t-stepper>
@@ -38,11 +41,12 @@
 import { ref } from 'vue';
 const value = ref<number>(2);
 const status = ref<string>('ready');
-function onChange(v: number): void {
+function onChange(o: UTSJSONObject): void {
+  const v = o.getNumber('value') ?? 0;
   value.value = v;
   status.value = 'change: ' + v.toString();
 }
-function onOverlimit(v: string): void { status.value = 'overlimit: ' + v; }
+function onOverlimit(o: UTSJSONObject): void { const v = o.getString('type') ?? ''; status.value = 'overlimit: ' + v; }
 </script>
 
 <style>

@@ -17,6 +17,7 @@
 <script setup lang="uts">
 /** TDesign Search — 按 search.vue/search.less 重写；实证 UTS 原生 <input> 的 @input(InputEvent.detail.value)。 */
 import { computed, ref, watch } from 'vue';
+import { trimByCharacter, splitComma } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   value: { type: String, default: '' },
@@ -57,31 +58,21 @@ const rootClass = computed<string>(() => {
   return l.join(' ');
 });
 const boxClass = computed<string>(() => 't-search__input-box t-search__input-box--' + props.shape);
-const results = computed<Array<string>>(() => props.resultList.length === 0 ? [] : props.resultList.split(','));
-function trimByCharacter(v: string): string {
-  if (props.maxcharacter <= 0) return v;
-  let used: number = 0; let out: string = '';
-  for (let i = 0; i < v.length; i++) {
-    const c: string = v.charAt(i);
-    const w: number = c.charCodeAt(0) > 127 ? 2 : 1;
-    if (used + w > props.maxcharacter) break;
-    used = used + w; out = out + c;
-  }
-  return out;
-}
+const results = computed<Array<string>>(() => splitComma(props.resultList));
 function onInput(e: InputEvent): void {
-  inner.value = trimByCharacter(e.detail.value);
+  inner.value = trimByCharacter(e.detail.value, props.maxcharacter, false);
   emit('update:value', inner.value);
   emit('change', inner.value);
 }
-function onConfirm(): void { emit('submit', inner.value); }
-function onFocus(): void { emit('focus'); }
-function onBlur(): void { emit('blur'); }
+function onConfirm(): void { const submitCtx: UTSJSONObject = { value: inner.value }; emit('submit', submitCtx); }
+function onFocus(): void { const focusCtx: UTSJSONObject = { value: inner.value }; emit('focus', focusCtx); }
+function onBlur(): void { const blurCtx: UTSJSONObject = { value: inner.value }; emit('blur', blurCtx); }
 function onClear(): void {
   inner.value = '';
   emit('update:value', '');
   emit('change', '');
-  emit('clear');
+  const clearCtx: UTSJSONObject = { value: '' };
+  emit('clear', clearCtx);
 }
 function onAction(): void { emit('action-click', inner.value); }
 </script>

@@ -9,7 +9,7 @@
       <text class="page__sub">基础公告栏</text>
       <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" @click="onTap"></t-notice-bar>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">4 种主题 / 后缀图标 / 额外信息</text>
+      <text class="page__sub">公告栏类型有普通（info）、警示（warning）、成功（success）、错误（error）</text>
       <t-notice-bar custom-style="margin-right: 16px" content="成功提示" theme="success"></t-notice-bar>
       <t-notice-bar custom-style="margin-right: 16px" content="警告提示" theme="warning" suffix-icon="chevron-right"></t-notice-bar>
       <t-notice-bar custom-style="margin-right: 16px" content="错误提示" theme="error" operation="查看详情"></t-notice-bar>
@@ -20,7 +20,7 @@
       </view>
       <text class="page__sub">带图标的公告栏</text>
       <view class="page__row">
-        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" :marquee="true"></t-notice-bar>
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" prefix-icon="error-circle-filled"></t-notice-bar>
       </view>
       <text class="page__sub">带关闭的公告栏</text>
       <view class="page__row">
@@ -28,7 +28,7 @@
       </view>
       <text class="page__sub">带入口的公告栏</text>
       <view class="page__row">
-        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" suffix-icon="chevron-right"></t-notice-bar>
+        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" suffix-icon="chevron-right" @click="onEntry"></t-notice-bar>
       </view>
       <text class="page__sub">自定义样式的公告栏</text>
       <view class="page__row">
@@ -36,10 +36,22 @@
       </view>
       <text class="page__sub">自定义内容的公告栏</text>
       <view class="page__row">
-        <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息"></t-notice-bar>
+        <t-notice-bar custom-style="margin-right: 16px" :content-slot="true">
+          <template #content>
+            <t-icon custom-style="margin-right: 8px" name="error-circle-filled" size="28rpx"></t-icon>
+            <text class="page__slot">提示文字描述提示文字描述</text>
+            <t-link custom-style="margin-left: 8px; margin-right: 16px" content="查看详情" theme="primary" @click="onEntry"></t-link>
+          </template>
+        </t-notice-bar>
       </view>
       <text class="page__group">03 可滚动公告栏</text>
-      <text class="page__sub">水平 / 垂直滚动公告栏（定时器轮播）</text>
+      <text class="page__sub">可滚动公告栏有水平（horizontal）和垂直（vertical）</text>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="水平滚动公告：这是一条提示信息" direction="horizontal" :marquee="true"></t-notice-bar>
+      </view>
+      <view class="page__row">
+        <t-notice-bar custom-style="margin-right: 16px" content="第一条公告,第二条公告" direction="vertical" :interval="400"></t-notice-bar>
+      </view>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -49,6 +61,7 @@
 import { ref } from 'vue';
 const status = ref<string>('ready');
 function onTap(): void { status.value = 'notice-bar click'; }
+function onEntry(): void { status.value = 'notice-bar entry'; }
 </script>
 
 <style>

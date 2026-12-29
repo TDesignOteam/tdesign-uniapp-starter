@@ -39,7 +39,8 @@
         <t-textarea custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" @change="onChange" confirm-type="done"></t-textarea>
       </view>
       <text class="page__group">04 特殊样式</text>
-      <text class="page__sub">标签外置输入框（原生输入框能力受限）</text>
+      <text class="page__sub">标签外置输入框</text>
+      <view class="page__row"><text class="page__vtext">外部标签</text><t-textarea custom-style="margin-right: 16px; width: 400rpx; height: 80rpx" placeholder="标签在多行输入框外" @change="onChange"></t-textarea></view>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>

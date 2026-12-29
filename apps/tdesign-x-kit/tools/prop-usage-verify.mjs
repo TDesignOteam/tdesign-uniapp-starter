@@ -121,14 +121,14 @@ const unofficialDead = [...deadSet].filter(k => unofficialSet.has(k));
 const publicPending = [...deadSet].filter(k => !unofficialSet.has(k) && !allowSet.has(k));
 const staleAllow = [...allowSet].filter(k => !deadSet.has(k));
 const CHECKS = [
-  { id: 'prop.components', desc: '扫描 ≥ 80 个带 defineProps 的组件', pass: fs.readdirSync(C).filter(c => fs.existsSync(path.join(C, c, c + '.uvue'))).length >= 80,
+  { id: 'prop.components', desc: '扫描 ≥ 88 个带 defineProps 的组件', pass: fs.readdirSync(C).filter(c => fs.existsSync(path.join(C, c, c + '.uvue'))).length >= 88,
     got: fs.readdirSync(C).filter(c => fs.existsSync(path.join(C, c, c + '.uvue'))).length },
   { id: 'prop.fixed', desc: `累计补齐的 ${fixedList.length} 个属性全部被组件引用`, pass: fixedFail.length === 0, got: fixedFail.join(', ') || '0' },
   { id: 'prop.allowlist', desc: '底层不支持白名单条目均对应真实死属性（无过期项）', pass: staleAllow.length === 0, got: staleAllow.join(', ') || '0' },
-  { id: 'prop.demo-used', desc: 'demo 已传值但未生效且无原因白名单的属性 ≤ 1（基线 33 → 20 → 13 → 0）', pass: actionable.length <= 1, got: actionable.length },
+  { id: 'prop.demo-used', desc: 'demo 已传值但未生效且无原因白名单的属性 = 0（基线 33 → 20 → 13 → 0）', pass: actionable.length === 0, got: actionable.length },
   { id: 'prop.actionable', desc: '去除白名单与非公开字段后，公开 API 待补 = 0（收口防回归）', pass: publicPending.length === 0, got: publicPending.join(', ') || '0' },
   { id: 'prop.unofficial', desc: '非公开/附属字段单独归类且不超过 26 项', pass: unofficialDead.length <= 26, got: unofficialDead.length },
-  { id: 'prop.allowlist.budget', desc: '带原因白名单总数 ≤ 45（防用白名单掩盖可补项）', pass: allowSet.size <= 45, got: allowSet.size },
+  { id: 'prop.allowlist.budget', desc: '带原因白名单总数 ≤ 40（防用白名单掩盖可补项）', pass: allowSet.size <= 40, got: allowSet.size },
   { id: 'prop.dead-budget', desc: '死属性总数 ≤ 66（基线 201 → … → 86 → 66，防新增）', pass: rows.reduce((n, r) => n + r.dead.length, 0) <= 66,
     got: rows.reduce((n, r) => n + r.dead.length, 0) },
 ];

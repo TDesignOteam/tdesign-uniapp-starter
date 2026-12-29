@@ -59,7 +59,8 @@ function handleTap(): void {
   if (props.disabled || props.loading) return;
   const next = !innerValue.value;
   innerValue.value = next;
-  emit('change', next);
+  const cp: UTSJSONObject = { value: next };
+  emit('change', cp);
   emit('update:value', next);
 }
 </script>

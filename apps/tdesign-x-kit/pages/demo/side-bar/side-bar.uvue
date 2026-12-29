@@ -10,11 +10,11 @@
       <t-side-bar custom-style="margin-right: 16px" :options="options" :values="values" :value="value" @change="onChange">
         <text class="page__vtext">当前分类：{{ value }}</text>
       </t-side-bar>
-      <text class="page__sub">带图标侧边导航</text>
-      <t-side-bar custom-style="margin-right: 16px" :options="options" :values="values" value="c" icons="home,app,user"></t-side-bar>
       <text class="page__group">02 组件样式</text>
-      <text class="page__sub">侧边导航样式</text>
+      <text class="page__sub">带图标侧边导航</text>
       <t-side-bar custom-style="margin-right: 16px" :options="options" :values="values" value="b" disabled-indexes="2" icons="home,app,user"></t-side-bar>
+      <text class="page__sub">侧边导航样式</text>
+      <t-side-bar custom-style="margin-right: 16px; width: 200rpx; background-color: #f2f3ff;" :options="options" :values="values" value="a" icons="home,app,user"></t-side-bar>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -26,7 +26,8 @@ const options: string[] = ['分类一', '分类二', '分类三'];
 const values: string = 'a,b,c';
 const value = ref<string>('a');
 const status = ref<string>('ready');
-function onChange(v: string): void { value.value = v; status.value = 'change: ' + v; }
+function onChange(o: UTSJSONObject): void {
+  const v = o.getString('value') ?? '';value.value = v; status.value = 'change: ' + v; }
 </script>
 
 <style>

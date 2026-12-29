@@ -12,6 +12,7 @@
 <script setup lang="uts">
 /** TDesign TabBar — 官方用 t-tab-bar-item + relations；UTS 下父组件按 items/icons/badges 逗号串派发形态。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   value: { type: String, default: '' },
@@ -30,9 +31,9 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const emit = defineEmits(['change', 'update:value']);
-const itemList = computed<Array<string>>(() => props.items.length === 0 ? [] : props.items.split(','));
-const iconList = computed<Array<string>>(() => props.icons.length === 0 ? [] : props.icons.split(','));
-const badgeList = computed<Array<string>>(() => props.badges.length === 0 ? [] : props.badges.split(','));
+const itemList = computed<Array<string>>(() => splitComma(props.items));
+const iconList = computed<Array<string>>(() => splitComma(props.icons));
+const badgeList = computed<Array<string>>(() => splitComma(props.badges));
 const active = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
 watch(() => props.value, (v: string) => { if (v.length > 0) active.value = v; });
 function iconOf(i: number): string { return i < iconList.value.length ? iconList.value[i] : 'home'; }
@@ -42,7 +43,7 @@ function isActive(i: number): boolean { return active.value === i.toString(); }
 function select(i: number): void {
   active.value = i.toString();
   emit('update:value', active.value);
-  emit('change', active.value);
+  emit('change', { value: active.value } as UTSJSONObject);
 }
 const rootStyle = computed<string>(() => (props.fixed ? 'position: fixed; left: 0; right: 0; bottom: 0; z-index: ' + props.zIndex.toString() + ';' : 'z-index: ' + props.zIndex.toString() + ';') + props.customStyle);
 const rootClass = computed<string>(() => {

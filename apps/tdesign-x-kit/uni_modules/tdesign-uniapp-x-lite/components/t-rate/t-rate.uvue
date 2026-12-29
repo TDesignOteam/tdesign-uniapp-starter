@@ -93,7 +93,8 @@ function isHalf(i: number): boolean {
 function select(i: number): void {
   if (props.disabled) return;
   current.value = props.allowHalf ? (current.value === i + 0.5 ? i + 1 : i + 0.5) : i + 1;
-  emit('change', current.value);
+  const p: UTSJSONObject = { value: current.value };
+  emit('change', p);
 }
 </script>
 

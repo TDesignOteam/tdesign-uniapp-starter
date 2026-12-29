@@ -22,6 +22,7 @@
 <script setup lang="uts">
 /** TDesign ImageViewer — 复用 t-popup 全屏预览 + 图片切换；页码/关闭/删除事件链。 */
 import { computed, ref } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX, propStr } from '../../common/x-kit.uts';
 const props = defineProps({
   defaultVisible: { type: Boolean, default: false },
   customStyle: { type: String, default: '' },
@@ -38,10 +39,7 @@ const props = defineProps({
   imageProps: { type: Object, default: (): UTSJSONObject => ({}) },
   customClass: { type: String, default: '' },
 });
-const imageMode = computed<string>(() => {
-  const m = props.imageProps.getString('mode');
-  return m == null || m.length === 0 ? 'aspectFit' : m;
-});
+const imageMode = computed<string>(() => propStr(props.imageProps as UTSJSONObject, 'mode', 'aspectFit'));
 const emit = defineEmits(['close', 'delete', 'change', 'index-change', 'update:visible']);
 const index = ref<number>(props.initialIndex);
 const shown = ref<boolean>(props.defaultVisible);
@@ -52,20 +50,22 @@ function onZoom(d: number): void {
   if (z > props.maxZoom) z = props.maxZoom;
   zoom.value = z;
 }
-const list = computed<Array<string>>(() => props.images.length > 0 ? props.images.split(',') : []);
+const list = computed<Array<string>>(() => splitComma(props.images));
 const current = computed<string>(() => list.value.length > 0 ? list.value[index.value] : '');
 const bg = computed<string>(() => props.backgroundColor.length > 0 ? props.backgroundColor : '#000000e6');
 const indexText = computed<string>(() => (index.value + 1).toString() + '/' + list.value.length.toString());
 const rootClass = computed<string>(() => 't-image-viewer' + (props.lazy ? ' t-image-viewer--lazy' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
-function onClose(): void { shown.value = false; emit('close'); emit('update:visible', false); }
-function onDelete(): void { emit('delete', index.value); }
+function onClose(): void { shown.value = false; const closeCtx: UTSJSONObject = { visible: false, trigger: 'button', index: index.value }; emit('close', closeCtx); emit('update:visible', false); }
+function onDelete(): void { const delCtx: UTSJSONObject = { index: index.value }; emit('delete', delCtx); }
 function onStep(d: number): void {
   if (list.value.length === 0) return;
   index.value = (index.value + d + list.value.length) % list.value.length;
-  emit('change', index.value);
+  const changeCtx: UTSJSONObject = { index: index.value };
+  emit('change', changeCtx);
   emit('index-change', index.value);
 }
-function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('close'); }
+function onVisible(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;emit('update:visible', v); if (!v) { const vcCtx: UTSJSONObject = { visible: false, trigger: 'overlay', index: index.value }; emit('close', vcCtx); } }
 </script>
 
 <style>

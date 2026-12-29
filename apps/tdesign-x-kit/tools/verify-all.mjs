@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 一键全量验收：串起 13 个静态门禁、5 端编译、23 个交互门禁、总览基线、90 页 CDP 与 Web 打包，
+ * 一键全量验收：串起 21 个静态门禁、5 端编译、28 个交互门禁、总览基线、90 页 CDP 与 Web 打包，
  * 汇总为 tools/out/acceptance.json 并打印门禁矩阵。
  * 用法：node tools/verify-all.mjs [--skip-heavy]   （--skip-heavy 只跑静态门禁，用于快速回归）
  *
@@ -21,14 +21,14 @@ const skipHeavy = process.argv.includes('--skip-heavy');
 
 const STATIC = [
   'demo-layout-verify', 'demo-coverage-verify', 'template-symbol-verify', 'token-coverage-verify',
-  'device-coverage-verify', 'api-parity-verify', 'default-parity-verify', 'enum-parity-verify', 'event-parity-verify', 'demo-variety-verify', 'geometry-verify', 'emit-liveness-verify', 'prop-usage-verify',
+  'device-coverage-verify', 'api-parity-verify', 'default-parity-verify', 'enum-parity-verify', 'event-parity-verify', 'demo-variety-verify', 'geometry-verify', 'emit-liveness-verify', 'prop-usage-verify', 'event-payload-verify', 'common-utils-verify', 'types-export-verify', 'demo-official-verify', 'demo-example-shape-verify', 'template-vars-verify', 'steam-css-verify', 'home-alignment-verify',
 ];
 const INTERACTIONS = [
   'popup-interaction-verify', 'toast-interaction-verify', 'relation-interaction-verify',
   'fab-sheet-interaction-verify', 'rate-interaction-verify', 'stepper-interaction-verify',
   'gesture-interaction-verify', 'input-interaction-verify', 'final-polish-verify',
   'dialog-interaction-verify', 'guide-interaction-verify', 'media-interaction-verify',
-  'subsidiary-interaction-verify', 'new-api-interaction-verify', 'edge-interaction-verify', 'click-through-verify', 'slider-interaction-verify', 'stress-interaction-verify', 'gap-interaction-verify', 'popup-instance-interaction-verify', 'emit-behavior-interaction-verify', 'prop-behavior-interaction-verify', 'truncate-interaction-verify',
+  'subsidiary-interaction-verify', 'new-api-interaction-verify', 'edge-interaction-verify', 'click-through-verify', 'slider-interaction-verify', 'stress-interaction-verify', 'gap-interaction-verify',   'popup-instance-interaction-verify', 'emit-behavior-interaction-verify', 'prop-behavior-interaction-verify', 'truncate-interaction-verify', 'cell-spacing-interaction-verify', 'payload-context-interaction-verify', 'popup-layer-interaction-verify', 'official-example-api-verify', 'official-example-shape-interaction-verify',
 ];
 const results = [];
 function killMatching(predicate, label) {
@@ -114,7 +114,7 @@ if (!skipHeavy) {
   console.log('\n=== 阶段 2/5：5 端真编译 ===');
   await run('compile', 'multiend-verify', [], 600000);
 
-  console.log('\n=== 阶段 3/5：23 交互门禁 + 总览基线（需 dev server）===');
+  console.log('\n=== 阶段 3/5：28 交互门禁 + 总览基线（需 dev server）===');
   const log = path.join(OUT, 'acceptance-server.log');
   let server = null, ready = false;
   // CLI 偶发互斥锁/残留导致启动无输出，先清理再起，失败则重试一次

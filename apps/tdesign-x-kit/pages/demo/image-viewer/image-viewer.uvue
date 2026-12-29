@@ -34,8 +34,8 @@ const active = ref<number>(-1);
 const status = ref<string>('ready');
 function open(i: number): void { active.value = i; status.value = 'open'; }
 function onClose(): void { status.value = 'close'; }
-function onDelete(i: number): void { status.value = 'delete: ' + i.toString(); }
-function onChange(v: number): void { status.value = 'change: ' + v.toString(); }
+function onDelete(o: UTSJSONObject): void { const i = o.getNumber('index') ?? 0; status.value = 'delete: ' + i.toString(); }
+function onChange(o: UTSJSONObject): void { const v = o.getNumber('index') ?? 0; status.value = 'change: ' + v.toString(); }
 function onIndexChange(v: number): void { status.value = 'index: ' + v.toString(); }
 function onVisible(v: boolean): void { if (!v) active.value = -1; }
 </script>

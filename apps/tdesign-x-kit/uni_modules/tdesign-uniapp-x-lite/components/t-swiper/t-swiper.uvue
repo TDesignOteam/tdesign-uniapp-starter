@@ -5,11 +5,19 @@
       :display-multiple-items="displayMultipleItems" :next-margin="nextMargin" :previous-margin="previousMargin"
       :easing-function="easingFunction" :style="hostStyle" @change="onChange">
       <swiper-item v-for="(item, i) in items" :key="i" class="t-swiper__item">
-        <image class="t-swiper__image" :src="item" :mode="imageMode" @click="onTap(i)" @load="emit('image-load')"></image>
+        <image class="t-swiper__image" :src="item" :mode="imageMode" @click="onTap(i)" @load="onImageLoad(i)"></image>
       </swiper-item>
     </swiper>
     <view v-if="showNav" :class="navClass">
-      <view v-for="(item, i) in items" :key="i" :class="dotClass(i)"></view>
+      <view v-if="showControls" class="t-swiper__control t-swiper__control--prev" @click="onControl(-1)"><t-icon class="t-swiper__control-icon" name="chevron-left" size="36rpx"></t-icon></view>
+      <view v-if="navType === 'dots'" class="t-swiper__dots">
+        <view v-for="(item, i) in items" :key="i" :class="dotClass(i)"></view>
+      </view>
+      <view v-else-if="navType === 'dots-bar'" class="t-swiper__dots-bar">
+        <view class="t-swiper__dots-bar-fill"></view>
+      </view>
+      <text v-else-if="navType === 'fraction'" class="t-swiper__fraction">{{ (navCurrent + 1).toString() + '/' + items.length.toString() }}</text>
+      <view v-if="showControls" class="t-swiper__control t-swiper__control--next" @click="onControl(1)"><t-icon class="t-swiper__control-icon" name="chevron-right" size="36rpx"></t-icon></view>
     </view>
   </view>
 </template>
@@ -17,6 +25,7 @@
 <script setup lang="uts">
 /** TDesign Swiper — 按 swiper.vue / swiper.less 重写；原生 <swiper>/<swiper-item> + 分页点导航。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX, propStr, propBool, propNum } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   list: { type: String, default: '' },
@@ -27,7 +36,7 @@ const props = defineProps({
   loop: { type: Boolean, default: true },
   direction: { type: String, default: 'horizontal' },
   height: { type: Number, default: 192 },
-  navigation: { type: Boolean, default: true },
+  navigation: { type: Object, default: (): UTSJSONObject => ({}) },
   paginationPosition: { type: String, default: 'bottom' },
   displayMultipleItems: { type: Number, default: 1 },
   nextMargin: { type: String, default: '' },
@@ -40,23 +49,33 @@ const props = defineProps({
 const emit = defineEmits(['change', 'animationfinish', 'click', 'image-load']);
 const navCurrent = ref<number>(props.current);
 watch(() => props.current, (v: number) => { navCurrent.value = v; });
-const items = computed<Array<string>>(() => props.list.length > 0 ? props.list.split(',') : []);
-const showNav = computed<boolean>(() => props.navigation);
+const items = computed<Array<string>>(() => splitComma(props.list));
+const navType = computed<string>(() => propStr(props.navigation as UTSJSONObject, 'type', 'dots'));
+const showControls = computed<boolean>(() => propBool(props.navigation as UTSJSONObject, 'showControls', false));
+const minShowNum = computed<number>(() => propNum(props.navigation as UTSJSONObject, 'minShowNum', 2));
+const showNav = computed<boolean>(() => navType.value !== 'none' && items.value.length >= minShowNum.value);
 const hostStyle = computed<string>(() => 'height: ' + props.height.toString() + 'px');
-const imageMode = computed<string>(() => {
-  const m = props.imageProps.getString('mode');
-  return m == null || m.length === 0 ? 'aspectFill' : m;
-});
+const imageMode = computed<string>(() => propStr(props.imageProps as UTSJSONObject, 'mode', 'aspectFill'));
 const rootClass = computed<string>(() => 't-swiper' + (props.snapToEdge ? ' t-swiper--snap-to-edge' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 const navClass = computed<string>(() => 't-swiper__nav t-swiper__nav--' + props.paginationPosition);
 function dotClass(i: number): string { return 't-swiper__dot' + (i === navCurrent.value ? ' t-swiper__dot--active' : ''); }
+function onControl(delta: number): void {
+  const n: number = items.value.length;
+  if (n <= 0) return;
+  navCurrent.value = (navCurrent.value + delta + n) % n;
+  const changeCtx: UTSJSONObject = { current: navCurrent.value, source: 'control' };
+  emit('change', changeCtx);
+}
 function onChange(): void {
   const n: number = items.value.length;
   navCurrent.value = n > 0 ? (navCurrent.value + 1) % n : 0;
-  emit('change', navCurrent.value);
-  emit('animationfinish', navCurrent.value);
+  const changeCtx: UTSJSONObject = { current: navCurrent.value, source: 'autoplay' };
+  const finishCtx: UTSJSONObject = { current: navCurrent.value, source: 'autoplay' };
+  emit('change', changeCtx);
+  emit('animationfinish', finishCtx);
 }
-function onTap(i: number): void { emit('click', i); }
+function onTap(i: number): void { const clickCtx: UTSJSONObject = { index: i }; emit('click', clickCtx); }
+function onImageLoad(i: number): void { const loadCtx: UTSJSONObject = { index: i }; emit('image-load', loadCtx); }
 </script>
 
 <style>
@@ -69,4 +88,12 @@ function onTap(i: number): void { emit('click', i); }
 .t-swiper__nav--top, .t-swiper__nav--top-left, .t-swiper__nav--top-right { top: 16rpx; }
 .t-swiper__dot { width: 12rpx; height: 12rpx; border-radius: 50%; background-color: #ffffff; margin-left: 6rpx; margin-right: 6rpx; }
 .t-swiper__dot--active { background-color: #0052d9; }
+.t-swiper__dots { flex-direction: row; align-items: center; }
+.t-swiper__dots-bar { width: 48rpx; height: 6rpx; border-radius: 6rpx; background-color: #ffffff99; overflow: hidden; }
+.t-swiper__dots-bar-fill { width: 50%; height: 6rpx; border-radius: 6rpx; background-color: #0052d9; }
+.t-swiper__fraction { font-size: 22rpx; color: #ffffff; background-color: #00000066; border-radius: 16rpx; padding-left: 12rpx; padding-right: 12rpx; }
+.t-swiper__control { width: 56rpx; height: 56rpx; border-radius: 50%; background-color: #00000066; align-items: center; justify-content: center; }
+.t-swiper__control-icon { pointer-events: none; }
+.t-swiper__control--prev { margin-right: 24rpx; }
+.t-swiper__control--next { margin-left: 24rpx; }
 </style>

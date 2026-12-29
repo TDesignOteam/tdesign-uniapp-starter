@@ -42,7 +42,7 @@
 import { ref } from 'vue';
 const value = ref<number>(3);
 const status = ref<string>('ready');
-function onChange(v: number): void { value.value = v; status.value = 'change: ' + v.toString(); }
+function onChange(o: UTSJSONObject): void { const v = o.getNumber('value') ?? 0; value.value = v; status.value = 'change: ' + v.toString(); }
 </script>
 
 <style>

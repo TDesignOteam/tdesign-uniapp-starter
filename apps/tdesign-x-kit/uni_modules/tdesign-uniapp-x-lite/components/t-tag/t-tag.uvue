@@ -49,8 +49,8 @@ const textClass = computed<string>(() => {
 });
 const contentClass = computed<string>(() => 't-tag__content');
 const iconClass = computed<string>(() => 't-tag__icon t-tag__icon--' + props.size);
-function handleTap(): void { if (!props.disabled) emit('click'); }
-function handleClose(): void { if (!props.disabled) emit('close'); }
+function handleTap(): void { if (!props.disabled) emit('click', { e: 'click' } as UTSJSONObject); }
+function handleClose(): void { if (!props.disabled) emit('close', { e: 'close' } as UTSJSONObject); }
 </script>
 
 <style>

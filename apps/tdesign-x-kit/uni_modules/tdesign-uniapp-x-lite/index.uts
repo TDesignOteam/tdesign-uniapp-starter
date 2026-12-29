@@ -1,0 +1,2 @@
+/** tdesign-uniapp-x-lite 包级统一出口：公共类型、context 工厂与纯函数集中引入。 */
+export * from './types/global.uts';

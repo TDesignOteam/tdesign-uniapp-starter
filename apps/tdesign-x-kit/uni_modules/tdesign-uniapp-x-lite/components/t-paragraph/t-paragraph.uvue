@@ -20,7 +20,7 @@ const props = defineProps({
   code: { type: Boolean, default: false },
   customClass: { type: String, default: '' },
 });
-const emit = defineEmits(['copy', 'click', 'change']);
+const emit = defineEmits(['copy', 'click', 'change', 'expand']);
 const expanded = ref<boolean>(false);
 const copied = ref<boolean>(false);
 const shown = computed<string>(() => {
@@ -48,6 +48,7 @@ function tap(): void {
   } else if (props.ellipsis) {
     expanded.value = !expanded.value;
     emit('change', expanded.value);
+    emit('expand', { expanded: expanded.value } as UTSJSONObject);
   }
   emit('click');
 }

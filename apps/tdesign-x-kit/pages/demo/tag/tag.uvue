@@ -16,11 +16,12 @@
       </view>
       <text class="page__sub">可点击的标签</text>
       <view class="page__row">
-        <t-tag custom-style="margin-right: 16px" variant="light" theme="default" content="默认"></t-tag>
-        <t-tag custom-style="margin-right: 16px" variant="light" theme="primary" content="主要"></t-tag>
-        <t-tag custom-style="margin-right: 16px" variant="light" theme="success" content="成功"></t-tag>
-        <t-tag custom-style="margin-right: 16px" variant="light" theme="warning" content="警示"></t-tag>
-        <t-tag custom-style="margin-right: 16px" variant="light" theme="danger" content="危险"></t-tag>
+        <t-check-tag custom-style="margin-right: 16px" variant="light" content="未选中态" @change="onCheckTag"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" default-checked variant="light" content="已选中态" @change="onCheckTag"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" variant="outline" theme="primary" content="未选中态" @change="onCheckTag"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" default-checked variant="outline" theme="primary" content="已选中态" @change="onCheckTag"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" variant="light-outline" theme="success" content="未选中态" @change="onCheckTag"></t-check-tag>
+        <t-check-tag custom-style="margin-right: 16px" default-checked variant="light-outline" theme="success" content="已选中态" @change="onCheckTag"></t-check-tag>
       </view>
       <text class="page__group">02 组件状态</text>
       <text class="page__sub">展示型标签</text>
@@ -68,7 +69,7 @@ function onSwitchChange(v: boolean): void {
 function toggleOverlay(): void {
   overlayVisible.value = !overlayVisible.value;
 }
-function onCheckTag(v: boolean): void {
+function onCheckTag(): void {
   status.value = 'check-tag changed';
 }
 </script>

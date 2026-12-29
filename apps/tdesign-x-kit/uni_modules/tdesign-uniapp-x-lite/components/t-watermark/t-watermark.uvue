@@ -10,6 +10,8 @@
 <script setup lang="uts">
 /** TDesign Watermark — 重复半透明文本水印覆盖层（官方 canvas 绘制在蒸汽模式的等价降级）。 */
 import { computed, ref, onUnmounted } from 'vue';
+import { withPx } from '../../common/x-kit.uts';
+import { useFrameAnimation } from '../../common/use-frame.uts';
 const props = defineProps({
   x: { type: Number, default: 0 },
   y: { type: Number, default: 0 },
@@ -39,18 +41,12 @@ const markClass = computed<string>(() => 't-watermark__mark');
 // movable/moveInterval：UTS 帧索引驱动水印位移，替代官方 canvas 动画（蒸汽模式无 canvas）
 const removed = ref<boolean>(false);
 function onLayerTap(): void { if (props.removable) removed.value = true; }
-function offUnit(v: string): string {
-  const d: string = '0123456789-';
-  let all: boolean = v.length > 0;
-  for (let i = 0; i < v.length; i++) if (d.indexOf(v.charAt(i)) < 0) all = false;
-  return all ? v + 'px' : v;
-}
 const layerStyle = computed<string>(() => {
   let s: string = 'left: ' + props.x.toString() + 'px; top: ' + props.y.toString() + 'px; z-index: ' + props.zIndex.toString() + ';';
   if (props.offset.length > 0) {
     const l: string[] = props.offset.split(',');
-    if (l.length > 0 && l[0].length > 0) s += 'margin-top: ' + offUnit(l[0]) + ';';
-    if (l.length > 1 && l[1].length > 0) s += 'margin-left: ' + offUnit(l[1]) + ';';
+    if (l.length > 0 && l[0].length > 0) s += 'margin-top: ' + withPx(l[0]) + ';';
+    if (l.length > 1 && l[1].length > 0) s += 'margin-left: ' + withPx(l[1]) + ';';
   }
   return s;
 });
@@ -58,12 +54,7 @@ const markText = computed<string>(() => {
   const c = props.watermarkContent.getString('content');
   return c == null || c.length === 0 ? props.content : c;
 });
-const frame = ref<number>(0);
-let timer: number = 0;
-if (props.movable) {
-  timer = setInterval(() => { frame.value = (frame.value + 1) % 4; }, Math.max(200, Math.floor(props.moveInterval / 4)));
-}
-onUnmounted(() => { clearInterval(timer); });
+const frame = useFrameAnimation(4, Math.max(200, Math.floor(props.moveInterval / 4)), props.movable);
 function markStyle(i: number): string {
   let s: string = 'width: ' + props.width.toString() + 'px; height: ' + props.height.toString() + 'px; opacity: ' + (props.alpha * 0.12).toString();
   s = s + '; margin-bottom: ' + props.lineSpace.toString() + 'px; transform: rotate(' + props.rotate.toString() + 'deg)';

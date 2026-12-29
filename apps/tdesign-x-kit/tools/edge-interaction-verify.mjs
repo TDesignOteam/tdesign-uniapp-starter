@@ -14,11 +14,15 @@ async fn({ evaluate, click, clickAt, type, setViewport, waitPage, sleep, check }
   const wide = await evaluate(overflow);
   check('edge.viewport-768', wide.sw <= wide.cw + 1, `scrollWidth=${wide.sw} clientWidth=${wide.cw}`, '768×1024 无横向溢出');
   await setViewport(390, 844);
-  check('edge.viewport-restore', await evaluate(`document.querySelectorAll('.entry__row').length > 80`), '入口卡片仍完整', '恢复 390×844 后布局正常');
+  const home = await evaluate(`(() => ({ cards: document.querySelectorAll('.home__card').length, icons: document.querySelectorAll('.home__card-head .t-icon').length, logo: document.querySelectorAll('.home__logo').length, privacy: (document.querySelector('.home__privacy')?.textContent || '').trim() }))()`);
+  check('edge.viewport-restore', home.cards === 7 && home.icons === 7 && home.logo === 1 && home.privacy === '《TDesign组件库服务声明》', JSON.stringify(home), '恢复 390×844 后官方分类首页布局正常');
+  await click('.home__card-head', 1);
+  const opened = await evaluate(`document.querySelectorAll('.home__child').length`);
+  check('edge.home-expand', opened === 7, `children=${opened}`, '分类卡片展开官方子项列表');
 
   // 异常输入：maxcharacter 极端超长全中文输入
   await waitPage(U('search'));
-  await click('.t-search__input', 4);
+  await click('.search-maxcharacter .t-search__input', 0);
   await type('中文中文中文中文中文中文中文中文中文中文');
   const st = await evaluate(`(document.querySelector('.page__status')?.textContent || '').trim()`);
   check('edge.search-maxcharacter-extreme', st === 'change: 中文中', st, '20 个汉字按 6 字符上限截断为 3 字');

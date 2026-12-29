@@ -17,6 +17,7 @@
 <script setup lang="uts">
 /** TDesign Guide — 官方依赖 createSelectorQuery 定位高亮区域；UTS 下降级为遮罩 + 步骤气泡流程。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   current: { type: Number, default: -1 },
@@ -38,9 +39,9 @@ const props = defineProps({
   skipButtonProps: { type: Object, default: (): UTSJSONObject => ({}) },
   customClass: { type: String, default: '' },
 });
-const emit = defineEmits(['change', 'back', 'skip', 'finish', 'nextStepClick', 'update:current']);
-const stepList = computed<Array<string>>(() => props.steps.length === 0 ? [] : props.steps.split(','));
-const bodyList = computed<Array<string>>(() => props.contents.length === 0 ? [] : props.contents.split(','));
+const emit = defineEmits(['change', 'back', 'skip', 'finish', 'next-step-click', 'update:current']);
+const stepList = computed<Array<string>>(() => splitComma(props.steps));
+const bodyList = computed<Array<string>>(() => splitComma(props.contents));
 const index = ref<number>(props.current >= 0 ? props.current : props.defaultCurrent);
 watch(() => props.current, (v: number) => { if (v >= 0) index.value = v; });
 const total = computed<number>(() => stepList.value.length);
@@ -60,13 +61,14 @@ const cardStyle = computed<string>(() => 'padding: ' + (32 + props.highlightPadd
 const rootStyle = computed<string>(() => 'position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: ' + props.zIndex.toString() + '; align-items: center; justify-content: center;' + props.customStyle);
 const cardClass = computed<string>(() => 't-guide__card t-guide__card--' + props.mode + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 function onNext(): void {
-  emit('nextStepClick', index.value);
+  emit('next-step-click', { next: index.value + 1, e: 'next', current: index.value, total: total.value } as UTSJSONObject);
   if (index.value >= total.value - 1) { emit('finish'); return; }
   index.value = index.value + 1;
   emit('update:current', index.value);
-  emit('change', index.value);
+  const changePayload: UTSJSONObject = { current: index.value };
+  emit('change', changePayload);
 }
-function onBack(): void { if (index.value > 0) { index.value = index.value - 1; emit('back', index.value); emit('change', index.value); } }
+function onBack(): void { if (index.value > 0) { index.value = index.value - 1; emit('back', index.value); const p: UTSJSONObject = { current: index.value }; emit('change', p); } }
 function onSkip(): void { emit('skip'); index.value = total.value; }
 </script>
 

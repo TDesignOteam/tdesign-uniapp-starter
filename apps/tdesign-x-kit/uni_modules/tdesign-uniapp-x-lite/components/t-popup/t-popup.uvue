@@ -26,6 +26,7 @@
  * （蒸汽模式不支持百分比 translate 与 CSS 动画，见 t-loading / t-transition 的同类处理）。
  */
 import { computed, ref, watch, onUnmounted } from 'vue';
+import { makeVisibleContext, propNum } from '../../types/global.uts';
 const props = defineProps({
   defaultVisible: { type: Boolean, default: false },
   overlayProps: { type: Object, default: (): UTSJSONObject => ({}) },
@@ -57,13 +58,12 @@ let phaseTimer: number = 0;
 let hideTimer: number = 0;
 const overlayZ = computed<number>(() => props.zIndex - 500);
 const overlayZEff = computed<number>(() => {
-  const z = props.overlayProps.getNumber('zIndex');
-  return z == null ? overlayZ.value : z;
+  const base: number = propNum(props.overlayProps as UTSJSONObject, 'zIndex', overlayZ.value);
+  // 遮罩层级必须低于 popup 内容，否则 overlayProps.zIndex 会把弹层内容盖住导致点不到
+  const ceiling: number = props.zIndex - 1;
+  return base > ceiling ? ceiling : base;
 });
-const overlayDuration = computed<number>(() => {
-  const d = props.overlayProps.getNumber('duration');
-  return d == null ? props.duration : d;
-});
+const overlayDuration = computed<number>(() => propNum(props.overlayProps as UTSJSONObject, 'duration', props.duration));
 const contentClass = computed<string>(() => 't-popup__content ' + (props.preventScrollThrough ? 't-popup__content--prevent' : ''));
 const rootClass = computed<string>(() => {
   const list: string[] = ['t-popup', 't-popup--' + props.placement];
@@ -88,8 +88,9 @@ const rootStyle = computed<string>(() => {
   return s;
 });
 function setVisible(v: boolean, trigger: string): void {
+  const visibleCtx: UTSJSONObject = makeVisibleContext(v, trigger);
   emit('update:visible', v);
-  emit('visible-change', v);
+  emit('visible-change', visibleCtx);
   if (!v) emit('close', trigger);
 }
 function handleOverlayClick(): void { if (props.closeOnOverlayClick) setVisible(false, 'overlay'); }

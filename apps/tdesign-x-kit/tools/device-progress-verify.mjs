@@ -53,40 +53,48 @@ function clusters(vals, gap) {
 }
 // 环形 = 彩色进度弧 + 灰色轨道弧，二者合起来覆盖整圈，定位才稳定；
 // 线形条的灰轨是水平长条，用「宽高接近 1」和尺寸上限排除。
-const pts = [];
+const pts = [], barPts = [];
 for (let y = Math.round(img.height * 0.30); y < Math.round(img.height * 0.95); y++) {
   const row = [];
   for (let x = 40; x < Math.round(img.width * 0.85); x++) { const v = px(x, y); if (colored(v) || track(v)) row.push(x); }
   // 整行 > 600 个环色像素 = 线形进度条（满宽），剔除后再按圆环聚类
-  if (row.length > 600) continue;
+  if (row.length > 600) { for (const x of row) barPts.push([x, y]); continue; }
   for (const x of row) pts.push([x, y]);
 }
 // 剔除线形条后剩下的环色像素主要就是圆环弧：按「进度色 / 灰色轨道弧」比例判定
 const ringColor = pts.filter(([x, y]) => colored(px(x, y)));
 const ringTrack = pts.filter(([x, y]) => track(px(x, y)));
 const ratio = +(ringColor.length / Math.max(1, ringColor.length + ringTrack.length)).toFixed(3);
-// 行带里高度 > 200px 的 = 一组圆环（大圆直径约 349px @3x）
-const bands = clusters(pts.map(p => p[1]), 16).filter(r => r[r.length - 1] - r[0] > 200);
-// 进度弧主色分桶（蓝 / 橙 / 绿 / 紫 / 红）
-const hues = new Set(ringColor.map(([x, y]) => {
+// 行带里高度 > 120px 的 = 一组圆环；再按 x 聚类数出同排的大圆 + 小圆（抗截图滚动位置变化）
+const bands = clusters(pts.map(p => p[1]), 16).filter(r => r[r.length - 1] - r[0] > 120);
+const circles = [];
+for (const band of bands) {
+  const xs = [...new Set(pts.filter(p => p[1] >= band[0] && p[1] <= band[band.length - 1]).map(p => p[0]))].sort((a, b) => a - b);
+  for (const c of clusters(xs, 20)) {
+    if (c[c.length - 1] - c[0] >= 100) circles.push(`${c[0]}-${c[c.length - 1]}@${band[0]}-${band[band.length - 1]}`);
+  }
+}
+// 进度弧主色分桶（蓝 / 橙 / 绿 / 其他），圆环与线形条共同计入状态色
+const hueOf = ([x, y]) => {
   const [r, g, b] = px(x, y);
   if (b > r && b > g) return 'blue';
   if (r > g && g > b && r - g < 90) return 'orange';
   if (g > r && g > b) return 'green';
   return 'other';
-}));
+};
+const hues = new Set([...ringColor, ...barPts.filter(([x, y]) => colored(px(x, y)))].map(hueOf));
 const CHECKS = [
   { id: 'device.progress.track-arc', desc: '圆环上存在 > 3000px 灰色轨道弧（防退化成完整纯色圆环，不显示进度）',
     pass: ringTrack.length > 3000, got: `track=${ringTrack.length}, colored=${ringColor.length}` },
-  { id: 'device.progress.partial-arc', desc: '进度色占环带 0.45~0.80（对应 30%/30%/88%/88% 四组示例的混合口径）',
-    pass: ratio >= 0.45 && ratio <= 0.80, got: ratio },
-  { id: 'device.progress.circle-rendered', desc: '至少 2 个高度 > 200px 的圆环行带',
-    pass: bands.length >= 2, got: bands.map(r => `${r[0]}-${r[r.length - 1]}`).join(' | ') },
-  { id: 'device.progress.status-colors', desc: '至少 2 种进度状态色（蓝 / 橙 / 绿）',
+  { id: 'device.progress.partial-arc', desc: '可见圆环进度色占环带 0.15~0.80（30% 首行 / 88% 混合口径，拒绝 0 或满环）',
+    pass: ratio >= 0.15 && ratio <= 0.80, got: ratio },
+  { id: 'device.progress.circle-rendered', desc: '至少 2 个圆环实例（大圆 + 小圆，抗滚动位置变化）',
+    pass: circles.length >= 2, got: circles.join(' | ') },
+  { id: 'device.progress.status-colors', desc: '至少 2 种进度状态色（圆环/线形条蓝橙绿）',
     pass: [...hues].filter(h => h !== 'other').length >= 2, got: [...hues].join(',') },
 ];
 const pass = CHECKS.every(c => c.pass);
-fs.writeFileSync(path.join(OUT, `${label}.json`), JSON.stringify({ label, at: new Date().toISOString(), pass, checks: CHECKS, ratio, ringColor: ringColor.length, ringTrack: ringTrack.length, bands: bands.map(r => [r[0], r[r.length - 1]]), shot: offline || shot }, null, 2));
+fs.writeFileSync(path.join(OUT, `${label}.json`), JSON.stringify({ label, at: new Date().toISOString(), pass, checks: CHECKS, ratio, ringColor: ringColor.length, ringTrack: ringTrack.length, bands: bands.map(r => [r[0], r[r.length - 1]]), circles, shot: offline || shot }, null, 2));
 for (const c of CHECKS) console.log(`${c.pass ? 'PASS' : 'FAIL'} ${c.id}  got=${c.got}`);
 console.log(`\n真机 progress 门禁 ${CHECKS.filter(c => c.pass).length}/${CHECKS.length} → ${pass ? 'PASS' : 'FAIL'}`);
 process.exit(pass ? 0 : 1);

@@ -34,7 +34,12 @@ const rootStyle = computed<string>(() => {
   return 'position: relative; z-index: ' + props.zIndex.toString() + ';' + props.customStyle;
 });
 const rootClass = computed<string>(() => 't-sticky' + (isFixed.value ? ' t-sticky--fixed' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
-watch(isFixed, (v: boolean) => { emit('scroll', props.scrollTop); emit('change', v); });
+// 官方 sticky.vue 在每次 page scroll 时 emit('scroll', { scrollTop, isFixed })
+watch(() => props.scrollTop, (v: number) => {
+  const scrollCtx: UTSJSONObject = { scrollTop: v, isFixed: isFixed.value };
+  emit('scroll', scrollCtx);
+});
+watch(isFixed, (v: boolean) => { emit('change', v); });
 </script>
 
 <style>

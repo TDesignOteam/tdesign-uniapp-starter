@@ -39,7 +39,7 @@ const visible = ref<boolean>(false);
 const mode = ref<string>('popover');
 const showMask = ref<boolean>(true);
 function open(m: string): void { mode.value = m === 'dialog' || m === 'mix' ? 'dialog' : 'popover'; showMask.value = m !== 'noMask'; visible.value = true; status.value = 'open: ' + m; }
-function onChange(v: number): void { status.value = 'step: ' + v.toString(); }
+function onChange(o: UTSJSONObject): void { const c = o.getNumber('current'); status.value = 'step: ' + (c == null ? '0' : c.toString()); }
 function onFinish(): void { visible.value = false; status.value = 'finish'; }
 function onSkip(): void { visible.value = false; status.value = 'skip'; }
 const nextBtnCfg: UTSJSONObject = { content: '继续' };

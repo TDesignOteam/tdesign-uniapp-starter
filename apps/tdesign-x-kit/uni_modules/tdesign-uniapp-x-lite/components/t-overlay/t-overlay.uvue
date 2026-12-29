@@ -24,7 +24,7 @@ const rootClass = computed<string>(() => {
   return list.join(' ');
 });
 const rootStyle = computed<string>(() => 'background-color: ' + props.backgroundColor + '; z-index: ' + props.zIndex.toString() + '; transition-duration: ' + props.duration.toString() + 'ms');
-function handleTap(): void { emit('click'); }
+function handleTap(): void { emit('click', { } as UTSJSONObject); }
 </script>
 
 <style>

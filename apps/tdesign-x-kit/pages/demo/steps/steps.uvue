@@ -13,10 +13,10 @@
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="下一步" @click="next"></t-button>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">错误态 / 完成态 / 点状主题</text>
+      <text class="page__sub">选项卡状态</text>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="1" current-status="error"></t-steps>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="3" theme="dot"></t-steps>
-      <text class="page__group">03 组件样式</text>
+      <text class="page__group">03 特殊类型</text>
       <text class="page__sub">纵向步骤条</text>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="1" layout="vertical" :contents="contents"></t-steps>
       <text class="page__status">{{ status }}</text>
@@ -30,7 +30,8 @@ const options: string[] = ['步骤一', '步骤二', '步骤三'];
 const contents: string = '描述一,描述二,描述三';
 const current = ref<number>(1);
 const status = ref<string>('ready');
-function onChange(i: number): void { current.value = i; status.value = 'change: ' + i.toString(); }
+function onChange(o: UTSJSONObject): void {
+  const i = o.getNumber('current') ?? 0;current.value = i; status.value = 'change: ' + i.toString(); }
 function prev(): void { if (current.value > 0) current.value = current.value - 1; status.value = 'prev'; }
 function next(): void { if (current.value < 3) current.value = current.value + 1; status.value = 'next'; }
 </script>

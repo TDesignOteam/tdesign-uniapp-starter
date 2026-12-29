@@ -12,7 +12,15 @@
       <t-result theme="warning" title="警示状态"></t-result>
       <text class="page__sub">带描述的结果</text>
       <t-result theme="default" title="默认状态" description="描述文字"></t-result>
+      <text class="page__sub">自定义结果</text>
       <t-result image="/static/logo.png" title="自定义图片"></t-result>
+      <text class="page__sub">页面示例</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="页面示例" @click="openPage"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="返回" @click="closePage"></t-button>
+      </view>
+      <view v-if="pageVisible" class="page__dark"><t-result theme="success" title="提交成功" description="完整结果页示例"></t-result></view>
+      <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
 </template>
@@ -21,6 +29,9 @@
 import { computed, ref } from 'vue';
 
 const busy = ref<boolean>(false);
+const pageVisible = ref<boolean>(false);
+function openPage(): void { pageVisible.value = true; status.value = 'result: page'; }
+function closePage(): void { pageVisible.value = false; status.value = 'result: back'; }
 const switchValue = ref<boolean>(false);
 const status = ref<string>('ready');
 const switchText = computed<string>(() => switchValue.value ? 'true' : 'false');

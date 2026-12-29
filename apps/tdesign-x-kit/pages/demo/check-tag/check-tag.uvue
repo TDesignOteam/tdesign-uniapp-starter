@@ -42,8 +42,8 @@ function onSwitchChange(v: boolean): void {
 function toggleOverlay(): void {
   overlayVisible.value = !overlayVisible.value;
 }
-function onCheckTag(v: boolean): void {
-  status.value = 'check-tag changed';
+function onCheckTag(o: UTSJSONObject): void {
+  const v = o.getBoolean('checked') == true;status.value = 'check-tag changed';
 }
 </script>
 

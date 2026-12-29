@@ -31,7 +31,7 @@
       <text class="page__group">03 组件样式</text>
       <text class="page__sub">标签对齐样式</text>
       <view class="page__row">
-        <t-form custom-style="margin-right: 16px" data="name,age" @submit="onSubmit" @reset="onReset" :scroll-to-first-error="true"></t-form>
+        <t-form custom-style="margin-right: 16px" data="name,age" @submit="onSubmit" @reset="onReset" scroll-to-first-error="auto"></t-form>
       </view>
       <text class="page__sub">标签带冒号</text>
       <view class="page__row">
@@ -45,6 +45,7 @@
       <view class="page__row">
         <t-form custom-style="margin-right: 16px" data="name,age" @submit="onSubmit" @reset="onReset"></t-form>
       </view>
+      <text class="page__group">03 组件样式</text>
       <text class="page__sub">标签内容对齐样式</text>
       <view class="page__row">
         <t-form custom-style="margin-right: 16px" data="name,age" @submit="onSubmit" @reset="onReset" :error-message="objCfg" rules="required,max20" :submit-with-warning-message="true"></t-form>
@@ -58,7 +59,7 @@
 const objCfg: UTSJSONObject = { max: '最多输入 20 字' };
 import { ref } from 'vue';
 const status = ref<string>('ready');
-function onSubmit(v: string): void { status.value = 'submit: ' + v; }
+function onSubmit(o: UTSJSONObject): void { const v = o.getString('validateResult') ?? ''; status.value = 'submit: ' + v; }
 function onReset(): void { status.value = 'reset'; }
 </script>
 

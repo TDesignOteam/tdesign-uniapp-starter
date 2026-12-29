@@ -14,6 +14,7 @@
 <script setup lang="uts">
 /** TDesign SideBar — 复用父子联动范式；206rpx 宽侧栏 + 激活线条，value 驱动激活态。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   options: { type: Array, default: (): string[] => [] },
@@ -27,9 +28,9 @@ const props = defineProps({
 const emit = defineEmits(['change', 'click', 'update:value']);
 const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
 watch(() => props.value, (v: string) => { if (v.length > 0) inner.value = v; });
-const valueList = computed<Array<string>>(() => props.values.length > 0 ? props.values.split(',') : []);
-const iconList = computed<Array<string>>(() => props.icons.length > 0 ? props.icons.split(',') : []);
-const disabledList = computed<Array<string>>(() => props.disabledIndexes.length > 0 ? props.disabledIndexes.split(',') : []);
+const valueList = computed<Array<string>>(() => splitComma(props.values));
+const iconList = computed<Array<string>>(() => splitComma(props.icons));
+const disabledList = computed<Array<string>>(() => splitComma(props.disabledIndexes));
 const activeIndex = computed<number>(() => {
   const k: number = valueList.value.indexOf(inner.value);
   return k >= 0 ? k : 0;
@@ -44,7 +45,7 @@ function onTap(i: number): void {
   const v: string = i < valueList.value.length ? valueList.value[i] : i.toString();
   inner.value = v;
   emit('update:value', v);
-  emit('change', v);
+  emit('change', { value: v, label: '' } as UTSJSONObject);
   emit('click', v);
 }
 </script>

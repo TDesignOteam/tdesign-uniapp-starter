@@ -64,8 +64,8 @@ for (const c of comps) {
 }
 const rate = total ? +(hit / total).toFixed(3) : 1;
 const CHECKS = [
-  { id: 'token.coverage.rate', desc: '官方全局令牌色值在我方 CSS 覆盖率 ≥ 0.70', pass: rate >= 0.7, got: `${hit}/${total} = ${rate}` },
-  { id: 'token.coverage.components', desc: '统计覆盖 ≥ 8 个组件（官方 less 直接引用全局令牌色的样本量）', pass: rows.length >= 8, got: rows.length },
+  { id: 'token.coverage.rate', desc: '官方全局令牌色值在我方 CSS 覆盖率 = 100%（棘轮满额）', pass: rate >= 1, got: `${hit}/${total} = ${rate}` },
+  { id: 'token.coverage.components', desc: '统计覆盖 ≥ 10 个组件（官方 less 直接引用全局令牌色的样本量）', pass: rows.length >= 10, got: rows.length },
 ];
 const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'token-coverage.json'), JSON.stringify({ at: new Date().toISOString(), pass, rate, checks: CHECKS, rows, miss }, null, 2));

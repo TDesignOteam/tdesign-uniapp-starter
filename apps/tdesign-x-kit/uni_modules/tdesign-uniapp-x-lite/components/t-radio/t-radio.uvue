@@ -64,9 +64,10 @@ const rootClass = computed<string>(() => {
 });
 function select(): void {
   if (props.disabled || props.readonly) return;
-  if (props.allowUncheck && isChecked.value) { inner.value = false; emit('change', false); return; }
+  if (props.allowUncheck && isChecked.value) { inner.value = false; const fp: UTSJSONObject = { checked: false }; emit('change', fp); return; }
   inner.value = true;
-  emit('change', true);
+  const cp: UTSJSONObject = { checked: true };
+  emit('change', cp);
 }
 </script>
 

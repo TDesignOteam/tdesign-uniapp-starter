@@ -62,7 +62,11 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await send('Page.navigate', { url: 'about:blank' });
   await send('Page.navigate', { url });
-  for (let i = 0; i < 50; i++) { await sleep(120); if (await evaluate(`!!document.querySelector('.page__status')`)) break; }
+  // .page__status 是静态文本节点，可能早于按需编译的 t-button 出现；等按钮真正渲染再交互
+  for (let i = 0; i < 80; i++) {
+    await sleep(150);
+    if (await evaluate(`document.querySelectorAll('.t-button').length >= 10`)) break;
+  }
   check('toast.initial-hidden', !(await state()).exists, '初始无提示', '初始不渲染 toast');
 
   await clickText('纯文字提示');

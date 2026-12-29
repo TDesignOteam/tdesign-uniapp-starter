@@ -16,10 +16,10 @@ async fn({ evaluate, click, type, waitPage, check }) {
   check('search.resultList', await evaluate(`(() => { const l = [...document.querySelectorAll('.t-search__result')].map(e => e.textContent.trim()); return l.length === 3 && l[0] === 'TDesign' && l[2] === '蒸汽模式'; })()`), '3 项结果', 'resultList 逗号串渲染');
   check('search.readonly', await evaluate(`(() => { const e = document.querySelector('.t-search--readonly'); return !!e && !!e.querySelector('input[disabled]'); })()`), '只读且 input disabled', 'readonly 禁用输入');
   check('search.type', await evaluate(`(() => { const l = [...document.querySelectorAll('.t-search__input')]; return l.length > 0 && l[0].getAttribute('type') === 'text'; })()`), 'type=text', '键盘类型透传');
-  await click('.t-search__input', 4);
+  await click('.search-maxcharacter .t-search__input', 0);
   await type('中文中文');
   const v = await evaluate(status);
-  const raw = await evaluate(`(() => { const l = [...document.querySelectorAll('.t-search__input')]; return l.length > 4 ? l[4].value : ''; })()`);
+  const raw = await evaluate(`document.querySelector('.search-maxcharacter .t-search__input')?.value || ''`);
   check('search.maxcharacter', v === 'change: 中文中', `${v} | input="${raw}"`, 'maxcharacter=6 中文按双字符截断');
   // Button: loadingProps / hoverClass
   await waitPage(U('button'));

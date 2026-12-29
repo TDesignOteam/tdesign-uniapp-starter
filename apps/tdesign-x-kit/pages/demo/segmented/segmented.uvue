@@ -34,8 +34,10 @@ const optionsWithIcon: string[] = ['选项', '选项', '选项'];
 const optionsWithDisabled: string[] = ['选项', '禁用项', '选项'];
 const valueWithIcon = ref<number>(0);
 const valueWithDisabled = ref<number>(0);
-function onChangeWithIcon(v: number): void { valueWithIcon.value = v; }
-function onChangeWithDisabled(v: number): void { valueWithDisabled.value = v; }
+function onChangeWithIcon(o: UTSJSONObject): void {
+  const v = o.getNumber('value') ?? 0;valueWithIcon.value = v; }
+function onChangeWithDisabled(o: UTSJSONObject): void {
+  const v = o.getNumber('value') ?? 0;valueWithDisabled.value = v; }
 </script>
 
 <style>

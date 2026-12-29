@@ -19,10 +19,13 @@
 <script setup lang="uts">
 /** TDesign DropdownMenu — 复用父子联动 + popup/overlay 范式；96rpx 菜单栏 + 展开选项体。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   labels: { type: String, default: '' },
   options: { type: String, default: '' },
+  columns: { type: String, default: '' },
+  disabledIndexes: { type: String, default: '' },
   value: { type: String, default: '' },
   arrowIcon: { type: String, default: 'caret-down-small' },
   closeOnClickOverlay: { type: Boolean, default: true },
@@ -35,16 +38,23 @@ const emit = defineEmits(['open', 'close', 'change', 'update:value']);
 const active = ref<number>(-1);
 const selected = ref<number>(-1);
 watch(() => props.value, (v: string) => { if (v.length > 0) selected.value = parseInt(v); });
-const labels = computed<Array<string>>(() => props.labels.length > 0 ? props.labels.split(',') : []);
-const currentOptions = computed<Array<string>>(() => props.options.length > 0 ? props.options.split(',') : []);
+const labels = computed<Array<string>>(() => splitComma(props.labels));
+const columnList = computed<Array<string>>(() => splitSemi(props.columns));
+const disabledList = computed<Array<string>>(() => splitComma(props.disabledIndexes));
+const currentOptions = computed<Array<string>>(() => {
+  const col: string = active.value >= 0 && active.value < columnList.value.length ? columnList.value[active.value] : '';
+  return col.length > 0 ? splitComma(col) : splitComma(props.options);
+});
+function isDisabled(i: number): boolean { return disabledList.value.indexOf(i.toString()) >= 0; }
 const rootClass = computed<string>(() => 't-dropdown-menu' + (props.closeOnClickOverlay ? ' t-dropdown-menu--close-on-overlay' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 const rootStyle = computed<string>(() => 'z-index: ' + props.zIndex.toString() + '; transition-duration: ' + props.duration.toString() + 'ms; ' + props.customStyle);
-function titleClass(i: number): string { return 't-dropdown-menu__item' + (i === active.value ? ' t-dropdown-menu__item--active' : ''); }
+function titleClass(i: number): string { return 't-dropdown-menu__item' + (i === active.value ? ' t-dropdown-menu__item--active' : '') + (isDisabled(i) ? ' t-dropdown-menu__item--disabled' : ''); }
 function titleTextClass(i: number): string { return 't-dropdown-menu__title' + (i === active.value ? ' t-dropdown-menu__title--active' : ''); }
 function arrowClass(i: number): string { return 't-dropdown-menu__icon' + (i === active.value ? ' t-dropdown-menu__icon--active' : ''); }
 function optionClass(i: number): string { return 't-dropdown-menu__option' + (i === selected.value ? ' t-dropdown-menu__option--active' : ''); }
 function optionTextClass(i: number): string { return 't-dropdown-menu__option-text' + (i === selected.value ? ' t-dropdown-menu__option-text--active' : ''); }
 function onTitle(i: number): void {
+  if (isDisabled(i)) return;
   active.value = active.value === i ? -1 : i;
   if (active.value >= 0) emit('open'); else emit('close');
 }
@@ -65,6 +75,7 @@ function close(): void {
 .t-dropdown-menu { position: relative; flex-direction: column; background-color: #ffffff; }
 .t-dropdown-menu__bar { flex-direction: row; align-items: center; height: 96rpx; border-bottom-width: 1rpx; border-bottom-style: solid; border-bottom-color: #e7e7e7; }
 .t-dropdown-menu__item { flex: 1; flex-direction: row; align-items: center; justify-content: center; }
+.t-dropdown-menu__item--disabled { opacity: 0.4; }
 .t-dropdown-menu__title { font-size: 28rpx; color: rgba(0, 0, 0, 0.9); }
 .t-dropdown-menu__title--active { color: #0052d9; }
 .t-dropdown-menu__icon { margin-left: 8rpx; }

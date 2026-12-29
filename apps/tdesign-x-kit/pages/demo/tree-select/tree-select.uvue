@@ -30,7 +30,7 @@
 const keyCfg: UTSJSONObject = { label: 'label' };
 import { ref } from 'vue';
 const status = ref<string>('ready');
-function onChange(v: string): void { status.value = 'change: ' + v; }
+function onChange(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; status.value = 'change: ' + v; }
 </script>
 
 <style>

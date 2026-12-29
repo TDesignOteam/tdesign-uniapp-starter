@@ -74,7 +74,7 @@ function labelClass(index: number): string {
 function handleSelect(index: number): void {
   if (isItemDisabled(index)) return;
   inner.value = index;
-  emit('change', index);
+  emit('change', { value: index, selectedOption: '' } as UTSJSONObject);
   emit('update:value', index);
 }
 </script>

@@ -10,6 +10,7 @@
 <script setup lang="uts">
 /** TDesign Message — 按 message 的 theme/align/duration/closeBtn/icon 形态重写，UTS 定时器自动隐藏。 */
 import { computed, ref, watch, onUnmounted } from 'vue';
+import { withPx } from '../../common/x-kit.uts';
 const props = defineProps({
   defaultVisible: { type: Boolean, default: true },
   single: { type: Boolean, default: false },
@@ -34,7 +35,7 @@ let timer: number = 0;
 watch(() => props.visible, (v: boolean) => { shown.value = v; if (v) start(); });
 function start(): void {
   clearTimeout(timer);
-  if (props.duration > 0) timer = setTimeout(() => { shown.value = false; emit('duration-end'); }, props.duration);
+  if (props.duration > 0) timer = setTimeout(() => { shown.value = false; const durCtx: UTSJSONObject = { e: 'duration-end' }; emit('duration-end', durCtx); }, props.duration);
 }
 if (shown.value) start();
 const iconColor = computed<string>(() => {
@@ -44,24 +45,18 @@ const iconColor = computed<string>(() => {
   return '#0052d9';
 });
 const rootClass = computed<string>(() => 't-message t-message--' + props.theme + (props.single ? ' t-message--single' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
-function offsetUnit(v: string): string {
-  const digits: string = '0123456789-';
-  let all: boolean = v.length > 0;
-  for (let i = 0; i < v.length; i++) if (digits.indexOf(v.charAt(i)) < 0) all = false;
-  return all ? v + 'px' : v;
-}
 const rootStyle = computed<string>(() => {
   let s: string = 'z-index: ' + props.zIndex.toString() + '; margin-bottom: ' + props.gap.toString() + 'px;';
   if (props.offset.length > 0) {
     const l: string[] = props.offset.split(',');
-    if (l.length > 0 && l[0].length > 0) s += 'margin-top: ' + offsetUnit(l[0]) + ';';
-    if (l.length > 1 && l[1].length > 0) s += 'margin-left: ' + offsetUnit(l[1]) + ';';
+    if (l.length > 0 && l[0].length > 0) s += 'margin-top: ' + withPx(l[0]) + ';';
+    if (l.length > 1 && l[1].length > 0) s += 'margin-left: ' + withPx(l[1]) + ';';
   }
   return s + props.customStyle;
 });
 const contentClass = computed<string>(() => 't-message__content t-message__content--' + props.align + (props.marquee ? ' t-message__content--marquee' : ''));
-function onLinkClick(): void { emit('link-click'); }
-function onClose(): void { shown.value = false; emit('close'); emit('close-btn-click'); }
+function onLinkClick(): void { const linkCtx: UTSJSONObject = { e: 'link' }; emit('link-click', linkCtx); }
+function onClose(): void { shown.value = false; emit('close'); const btnCtx: UTSJSONObject = { e: 'close-btn' }; emit('close-btn-click', btnCtx); }
 onUnmounted(() => { clearTimeout(timer); });
 </script>
 

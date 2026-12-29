@@ -11,7 +11,7 @@
         <t-popover custom-style="margin-right: 16px" content="上方气泡" :visible="popVisible"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="点我" @click="togglePop"></t-button></t-popover>
         <t-popover custom-style="margin-right: 16px" content="下方气泡" placement="bottom"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="点我"></t-button></t-popover>
       </view>
-      <text class="page__group">02 组件状态</text>
+      <text class="page__group">02 组件样式</text>
       <text class="page__sub">主题：light / brand / success</text>
       <view class="page__row">
         <t-popover custom-style="margin-right: 16px" content="浅色气泡" theme="light"><t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="浅色"></t-button></t-popover>

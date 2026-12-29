@@ -6,12 +6,12 @@
     <view class="page__section">
       <text class="page__label">Indexes 索引</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">点击右侧索引切换</text>
+      <text class="page__sub">基础索引类型</text>
       <t-indexes custom-style="margin-right: 16px" index-list="A,B,C,D,E" @change="onChange">
         <view class="page__dark"><text class="page__vtext">内容区</text></view>
       </t-indexes>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">指定激活项</text>
+      <text class="page__group">02 组件样式</text>
+      <text class="page__sub">其他索引样式</text>
       <t-indexes custom-style="margin-right: 16px" index-list="A,B,C,D,E" current="C" :sticky-offset="20">
         <view class="page__dark"><text class="page__vtext">内容区</text></view>
       </t-indexes>
@@ -23,7 +23,7 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const status = ref<string>('ready');
-function onChange(v: string): void { status.value = 'change: ' + v; }
+function onChange(o: UTSJSONObject): void { const v = o.getString('index') ?? ''; status.value = 'change: ' + v; }
 </script>
 
 <style>

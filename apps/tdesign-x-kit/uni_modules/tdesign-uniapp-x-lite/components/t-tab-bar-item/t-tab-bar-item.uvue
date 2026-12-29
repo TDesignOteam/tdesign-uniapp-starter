@@ -11,6 +11,7 @@
 <script setup lang="uts">
 /** TDesign TabBarItem — 官方 relations 子项 + subTabBar 二级菜单；UTS 下独立形态，父组件派发 active 并接 change。 */
 import { computed } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   icon: { type: String, default: '' },
@@ -23,7 +24,7 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const emit = defineEmits(['click', 'change']);
-const subList = computed<Array<string>>(() => props.subTabBar.length === 0 ? [] : props.subTabBar.split(','));
+const subList = computed<Array<string>>(() => splitComma(props.subTabBar));
 const subText = computed<string>(() => subList.value.join(' / '));
 const badgeCount = computed<string>(() => { const v = props.badgeProps.getString('count'); return v == null ? '' : v; });
 const badgeDot = computed<boolean>(() => props.badgeProps.getBoolean('dot') == true);

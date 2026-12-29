@@ -8,6 +8,7 @@
 <script setup lang="uts">
 /** TDesign ConfigProvider — globalConfig / themeVars 对象透传，写入模块级全局单例。 */
 import { computed, watch } from 'vue';
+import { propStr } from '../../common/x-kit.uts';
 import { applyGlobalConfig } from './config-store.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
@@ -18,14 +19,8 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const emit = defineEmits(['change']);
-const brandColor = computed<string>(() => {
-  const v = props.themeVars.getString('brandColor');
-  return v == null || v.length === 0 ? (props.theme === 'dark' ? '#4b4b4b' : '#0052d9') : v;
-});
-const configText = computed<string>(() => {
-  const v = props.globalConfig.getString('locale');
-  return v == null || v.length === 0 ? 'zh-CN' : v;
-});
+const brandColor = computed<string>(() => propStr(props.themeVars as UTSJSONObject, 'brandColor', props.theme === 'dark' ? '#4b4b4b' : '#0052d9'));
+const configText = computed<string>(() => propStr(props.globalConfig as UTSJSONObject, 'locale', 'zh-CN'));
 const labelText = computed<string>(() => props.label.length > 0 ? props.label : configText.value + ' · ' + props.theme);
 const rootStyle = computed<string>(() => 'background-color: ' + (props.theme === 'dark' ? '#f3f3f3' : '#ffffff') + ';' + props.customStyle);
 const rootClass = computed<string>(() => 't-config-provider t-config-provider--' + props.theme + (props.customClass.length > 0 ? ' ' + props.customClass : ''));

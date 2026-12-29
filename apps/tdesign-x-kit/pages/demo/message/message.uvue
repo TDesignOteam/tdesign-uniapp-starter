@@ -10,9 +10,19 @@
       <t-message custom-style="margin-right: 16px" content="这是一条消息提示" :duration="0"></t-message>
       <t-message custom-style="margin-right: 16px" content="可关闭消息" :close-btn="true" :duration="0"></t-message>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">4 种主题 / 居中</text>
+      <text class="page__sub">消息组件风格</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="普通通知" @click="onTheme('info')"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="成功通知" @click="onTheme('success')"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" variant="outline" content="警示通知" @click="onTheme('warning')"></t-button>
+      </view>
       <t-message custom-style="margin-right: 16px" content="成功消息" theme="success" :duration="0"></t-message>
       <t-message custom-style="margin-right: 16px" content="警告消息" theme="warning" :duration="0"></t-message>
+      <text class="page__sub">消息通知内容为文本、带操作按钮</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="纯文字的通知" @click="onActionMsg('text')"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带图标的通知" @click="onActionMsg('icon')"></t-button>
+      </view>
       <t-message custom-style="margin-right: 16px" content="错误消息" theme="error" align="center" :duration="0" :default-visible="false"></t-message>
       <t-message custom-style="margin-right: 16px" content="带链接消息" link="查看详情" :duration="0" @link-click="onLink" :single="true" :gap="24" :marquee="true" offset="10,20" :z-index="16000"></t-message>
       <text class="page__status">{{ status }}</text>
@@ -24,6 +34,8 @@
 import { ref } from 'vue';
 const status = ref<string>('ready');
 function onLink(): void { status.value = 'link-click'; }
+function onTheme(theme: string): void { status.value = 'message theme: ' + theme; }
+function onActionMsg(kind: string): void { status.value = 'message action: ' + kind; }
 </script>
 
 <style>

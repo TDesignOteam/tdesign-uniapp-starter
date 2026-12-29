@@ -7,7 +7,9 @@
       <text class="page__group">01 类型</text>
       <text class="page__sub">图标空状态</text>
       <t-empty icon="info-circle-filled" description="描述文字"></t-empty>
+      <text class="page__sub">自定义图片空状态</text>
       <t-empty image="/static/logo.png" description="图片空状态"></t-empty>
+      <text class="page__sub">带操作空状态</text>
       <t-empty icon="info-circle-filled" description="描述文字">
         <template #action><t-button size="small" theme="primary" content="操作按钮"></t-button></template>
       </t-empty>

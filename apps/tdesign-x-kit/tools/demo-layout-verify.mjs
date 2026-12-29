@@ -54,21 +54,26 @@ for (const p of pages) {
   for (let i = 1; i < groupIdx.length; i++) {
     if (groupIdx[i] - groupIdx[i - 1] <= 1) issues.push(`${rel}: 分组标题堆叠于第 ${groupIdx[i] + 1} 行`);
   }
-  // page__row 内组件实例的 16px 间距覆盖率
-  let inside = false, total = 0, spaced = 0;
+  // page__row 内组件实例的 16px 间距覆盖率（<template #slot> 内是组件内部内容，不计为行内兄弟实例）
+  let inside = false, slotDepth = 0, total = 0, spaced = 0;
   for (const l of lines) {
     if (l.includes('<view class="page__row')) inside = true;
-    if (inside && /<t-[a-z-]+\b/.test(l)) {
-      for (const m of l.matchAll(/<t-[a-z-]+([^>]*)>/g)) {
-        total++;
-        if (/custom-style="[^"]*margin-right/.test(m[1])) spaced++;
+    if (inside && /<template\s+#|<\/template>|<t-[a-z-]+\b/.test(l)) {
+      for (const m of l.matchAll(/<template\s+#[^>]*>|<\/template>|<t-[a-z-]+[^>]*>/g)) {
+        const tok = m[0];
+        if (tok.startsWith('<template')) { slotDepth++; continue; }
+        if (tok.startsWith('</template')) { slotDepth = Math.max(0, slotDepth - 1); continue; }
+        if (slotDepth === 0) {
+          total++;
+          if (/custom-style="[^"]*margin-right/.test(tok)) spaced++;
+        }
       }
     }
     if (inside && l.trim() === '</view>') inside = false;
   }
   const cov = total ? +(spaced / total).toFixed(3) : 1;
   pageStats.push({ page: rel, instances: total, spaced, coverage: cov });
-  if (total && cov < 0.9) issues.push(`${rel}: 实例间距覆盖率 ${cov} < 0.9（${spaced}/${total}）`);
+  if (total && cov < 1) issues.push(`${rel}: 实例间距覆盖率 ${cov} < 1（${spaced}/${total}）`);
   // 禁止蒸汽模式不支持的 gap 混入
   if (/\b(column-gap|row-gap|gap)\s*:/.test(css)) issues.push(`${rel}: 使用了蒸汽模式非标准的 gap 属性`);
 }
@@ -98,17 +103,17 @@ for (const p of pages) {
   const key = rel.replace(/\.uvue$/, '');
   if (AGGREGATE.has(key) || !nav.has(key)) continue;
   const m = read(p).match(/<text class="page__title">([^<]+)<\/text>/);
-  if (m && nav.get(key) !== m[1].trim()) issues.push(`${rel}: navbar「${nav.get(key)}」与页面标题「${m[1].trim()}」不一致`);
+  if (m && nav.get(key) !== m[1].trim()) issues.push(`navbar: ${rel}「${nav.get(key)}」与页面标题「${m[1].trim()}」不一致`);
 }
 
 const CHECKS = [
   { id: 'demo.layout.title-consistency', desc: 'navbar 标题与页面大标题一致（官方聚合页名除外）',
-    pass: !issues.some(i => i.includes('navbar')), got: issues.filter(i => i.includes('navbar')).length + ' 处不一致' },
+    pass: !issues.some(i => i.startsWith('navbar: ')), got: issues.filter(i => i.startsWith('navbar: ')).length + ' 处不一致' },
   { id: 'demo.layout.rules', desc: `${pages.length} 页 × ${EXPECT.length} 类公共样式全部符合官方间距令牌`,
     pass: !issues.some(i => /缺少|gap 属性/.test(i)), got: issues.filter(i => /缺少|gap 属性/.test(i)).length + ' 处不符' },
   { id: 'demo.layout.group-structure', desc: '分组标题不与相邻标题堆叠', pass: !issues.some(i => i.includes('堆叠')),
     got: issues.filter(i => i.includes('堆叠')).length + ' 处堆叠' },
-  { id: 'demo.layout.instance-gap', desc: '每页 page__row 内组件实例间距覆盖率 ≥ 0.9',
+  { id: 'demo.layout.instance-gap', desc: '每页 page__row 内组件实例间距覆盖率 = 100%（棘轮满额）',
     pass: !issues.some(i => i.includes('覆盖率')),
     got: `${pageStats.reduce((a, b) => a + b.spaced, 0)}/${pageStats.reduce((a, b) => a + b.instances, 0)} 实例` },
   { id: 'demo.layout.custom-style', desc: `${comps.length} 个组件根节点均绑定 customStyle`,

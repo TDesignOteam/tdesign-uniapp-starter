@@ -6,7 +6,7 @@
     <view class="page__section">
       <text class="page__label">Popup 弹出层</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础弹出层：顶部 / 左侧 / 中间 / 底部 / 右侧</text>
+      <text class="page__sub">基础弹出层</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="顶部弹出" @click="openPlace('top')"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="左侧弹出" @click="openPlace('left')"></t-button>
@@ -15,7 +15,7 @@
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="右侧弹出" @click="openPlace('right')"></t-button>
       </view>
       <text class="page__group">02 组件示例</text>
-      <text class="page__sub">带标题及操作 / 自定义关闭按钮</text>
+      <text class="page__sub">应用示例</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="底部弹出-带标题" @click="openTitle"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="居中弹出-自定义关闭" @click="openCustom"></t-button>
@@ -52,11 +52,14 @@ function openPlace(p: string): void {
   visible.value = true;
   status.value = 'open: ' + p;
 }
-function onPlaceChange(v: boolean): void { visible.value = v; }
+function onPlaceChange(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;visible.value = v; }
 function openTitle(): void { titleVisible.value = true; status.value = 'open: with-title'; }
-function onTitleChange(v: boolean): void { titleVisible.value = v; }
+function onTitleChange(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;titleVisible.value = v; }
 function openCustom(): void { customVisible.value = true; status.value = 'open: custom-close'; }
-function onCustomChange(v: boolean): void { customVisible.value = v; }
+function onCustomChange(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;customVisible.value = v; }
 </script>
 
 <style>

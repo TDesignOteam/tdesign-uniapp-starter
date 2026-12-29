@@ -48,7 +48,8 @@ function valueFor(i: number): string {
   const l = values.value.split(';');
   return i < l.length ? l[i] : '#0052d9';
 }
-function onChange(v: string): void {
+function onChange(o: UTSJSONObject): void {
+  const v: string = o.getString('value') ?? '';
   if (active.value >= 0) {
     const l = values.value.split(';');
     if (active.value < l.length) { l[active.value] = v; values.value = l.join(';'); }

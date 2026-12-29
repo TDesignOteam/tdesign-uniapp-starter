@@ -6,21 +6,28 @@
     <view class="page__section">
       <text class="page__label">Checkbox 多选框</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础多选框</text>
+      <text class="page__sub">纵向多选框</text>
       <t-checkbox custom-style="margin-right: 16px" label="多选" :checked="c1" @change="setC1"></t-checkbox>
       <t-checkbox custom-style="margin-right: 16px" label="带描述" content="这是一段描述文字" :checked="c2" @change="setC2"></t-checkbox>
+      <text class="page__sub">横向多选框</text>
+      <view class="page__row"><t-checkbox :block="false" custom-style="margin-right: 16px" label="多选一" :checked="true"></t-checkbox><t-checkbox :block="false" custom-style="margin-right: 16px" label="多选二"></t-checkbox><t-checkbox :block="false" custom-style="margin-right: 16px" label="多选三"></t-checkbox></view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">半选 / 禁用 / 右对齐</text>
+      <text class="page__sub">多选框状态</text>
       <t-checkbox custom-style="margin-right: 16px" label="半选状态" :indeterminate="true"></t-checkbox>
       <t-checkbox custom-style="margin-right: 16px" label="禁用态" :disabled="true"></t-checkbox>
+      <text class="page__sub">勾选样式</text>
+      <t-checkbox custom-style="margin-right: 16px" label="半选状态" :indeterminate="true"></t-checkbox>
+      <text class="page__sub">勾选显示位置</text>
       <t-checkbox custom-style="margin-right: 16px" label="右对齐" placement="right" :checked="c3" @change="setC3"></t-checkbox>
+      <text class="page__group">03 组件样式</text>
+      <text class="page__sub">非通栏多选样式</text>
+      <view class="page__row"><t-checkbox custom-style="margin-right: 16px" label="无边框" :borderless="true" :checked="true" :readonly="true"></t-checkbox></view>
+      <text class="page__sub">带全选多选框</text>
+      <view class="page__row"><t-checkbox custom-style="margin-right: 16px" label="全选与只读" placement="right" :checked="false" :check-all="true" :content-disabled="true" :max-content-row="2" :max-label-row="1" content="说明文案"></t-checkbox></view>
       <text class="page__group">04 组件规格</text>
       <text class="page__sub">多选框尺寸规格</text>
       <view class="page__row"><t-checkbox custom-style="margin-right: 16px" label="大尺寸" size="large" :checked="true"></t-checkbox><t-checkbox custom-style="margin-right: 16px" label="小尺寸" size="small"></t-checkbox></view>
       <text class="page__status">{{ status }}</text>
-      <text class="page__group">03 组件样式</text>
-      <text class="page__sub">无边框 / 右对齐再例</text>
-      <view class="page__row"><t-checkbox custom-style="margin-right: 16px" label="无边框" :borderless="true" :checked="true" :readonly="true"></t-checkbox><t-checkbox custom-style="margin-right: 16px" label="全选与只读" placement="right" :checked="false" :check-all="true" :content-disabled="true" :max-content-row="2" :max-label-row="1" content="说明文案"></t-checkbox></view>
     </view>
   </scroll-view>
 </template>
@@ -31,9 +38,9 @@ const c1 = ref<boolean>(true);
 const c2 = ref<boolean>(false);
 const c3 = ref<boolean>(false);
 const status = ref<string>('ready');
-function setC1(v: boolean): void { c1.value = v; status.value = 'change: ' + v.toString(); }
-function setC2(v: boolean): void { c2.value = v; status.value = 'change: ' + v.toString(); }
-function setC3(v: boolean): void { c3.value = v; status.value = 'change: ' + v.toString(); }
+function setC1(o: UTSJSONObject): void { const v = o.getBoolean('checked') == true; c1.value = v; status.value = 'change: ' + v.toString(); }
+function setC2(o: UTSJSONObject): void { const v = o.getBoolean('checked') == true; c2.value = v; status.value = 'change: ' + v.toString(); }
+function setC3(o: UTSJSONObject): void { const v = o.getBoolean('checked') == true; c3.value = v; status.value = 'change: ' + v.toString(); }
 </script>
 
 <style>

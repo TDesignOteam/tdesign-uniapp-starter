@@ -24,6 +24,7 @@
 <script setup lang="uts">
 /** TDesign Cascader — 复用 t-popup + 父子联动列选择；分级用分号、项用逗号承载官方树形 options。 */
 import { computed, ref } from 'vue';
+import { propNum, splitComma, splitSemi } from '../../common/x-kit.uts';
 const props = defineProps({
   defaultValue: { type: String, default: '' },
   theme: { type: String, default: 'step' },
@@ -44,8 +45,7 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const popupZ = computed<number>(() => {
-  const z = props.popupProps.getNumber('zIndex');
-  return z == null ? 11500 : z;
+  return propNum(props.popupProps as UTSJSONObject, 'zIndex', 11500);
 });
 const emit = defineEmits(['change', 'close', 'update:value', 'update:visible', 'pick']);
 const active = ref<number>(0);
@@ -53,7 +53,7 @@ const filterText = ref<string>('');
 function initialSelections(): string {
   if (props.value.length > 0) return props.value;
   if (props.defaultValue.length > 0) {
-    const groups: string[] = props.options.length > 0 ? props.options.split(';') : [];
+    const groups: string[] = splitSemi(props.options);
     if (groups.length > 0) {
       const first: string[] = groups[0].split(',');
       const k: number = first.indexOf(props.defaultValue);
@@ -67,7 +67,7 @@ const searchPlaceholder = computed<string>(() => props.filterPlaceholder.length 
 function onSearch(e: InputEvent): void { filterText.value = e.detail.value; }
 const levels = computed<Array<Array<string>>>(() => {
   const l: Array<Array<string>> = [];
-  const groups: string[] = props.options.length > 0 ? props.options.split(';') : [];
+  const groups: string[] = splitSemi(props.options);
   for (let i = 0; i < groups.length; i++) l.push(groups[i].split(','));
   return l;
 });
@@ -86,11 +86,11 @@ const tabs = computed<Array<string>>(() => {
 const customLabel = computed<string>(() => { const k = props.keys.getString('label'); return k == null ? '' : k; });
 const rootClass = computed<string>(() => 't-cascader' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 function selectedOf(level: number): number {
-  const parts: string[] = selections.value.length > 0 ? selections.value.split(',') : [];
+  const parts: string[] = splitComma(selections.value);
   return level < parts.length ? parseInt(parts[level]) : -1;
 }
 const tabsClass = computed<string>(() => 't-cascader__tabs t-cascader__tabs--' + props.theme);
-const subTitles = computed<Array<string>>(() => props.subTitles.length > 0 ? props.subTitles.split(',') : []);
+const subTitles = computed<Array<string>>(() => splitComma(props.subTitles));
 function subTitleOf(i: number): string { return i < subTitles.value.length ? subTitles.value[i] : ''; }
 function tabClass(i: number): string { return 't-cascader__tab' + (i === active.value ? ' t-cascader__tab--active' : ''); }
 function optionClass(i: number): string { return 't-cascader__option' + (i === selectedOf(active.value) ? ' t-cascader__option--active' : ''); }
@@ -99,17 +99,20 @@ function setLevel(i: number): void { active.value = i; }
 function onOption(i: number): void {
   const real: number = props.filterable && filterText.value.length > 0 && active.value < levels.value.length
     ? levels.value[active.value].indexOf(levelOptions.value[i]) : i;
-  const parts: string[] = selections.value.length > 0 ? selections.value.split(',') : [];
+  const parts: string[] = splitComma(selections.value);
   while (parts.length <= active.value) parts.push('0');
   parts[active.value] = real.toString();
   selections.value = parts.join(',');
+  const changeCtx: UTSJSONObject = { value: selections.value };
+  const pickCtx: UTSJSONObject = { value: i, label: subTitleOf(active.value) };
   emit('update:value', selections.value);
-  emit('change', selections.value);
-  emit('pick', i);
+  emit('change', changeCtx);
+  emit('pick', pickCtx);
   if (!props.checkStrictly && active.value < levels.value.length - 1) active.value = active.value + 1;
 }
-function onClose(): void { emit('close'); emit('update:visible', false); }
-function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('close'); }
+function onClose(): void { const closeCtx: UTSJSONObject = { trigger: 'close-btn' }; emit('close', closeCtx); emit('update:visible', false); }
+function onVisible(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;emit('update:visible', v); if (!v) { const vcCtx: UTSJSONObject = { trigger: 'overlay' }; emit('close', vcCtx); } }
 </script>
 
 <style>

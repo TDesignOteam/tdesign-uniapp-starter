@@ -1,12 +1,14 @@
 <template>
   <view v-if="visible && !isHiddenInSpecialScene" :class="rootClass" :style="rootStyle">
     <view class="t-navbar__left" @click="back">
-      <t-icon v-if="leftArrow" class="t-navbar__arrow" name="chevron-left" size="48rpx" @click="back"></t-icon>
-      <text v-if="leftText.length > 0" class="t-navbar__left-text">{{ leftText }}</text>
+      <slot v-if="leftSlot" name="left"></slot>
+      <t-icon v-if="!leftSlot && leftArrow" class="t-navbar__arrow" name="chevron-left" size="48rpx" @click="back"></t-icon>
+      <text v-if="!leftSlot && leftText.length > 0" class="t-navbar__left-text">{{ leftText }}</text>
     </view>
     <text class="t-navbar__title">{{ titleText }}</text>
     <view class="t-navbar__right" @click="rightClick">
-      <t-icon v-if="rightIcon.length > 0" class="t-navbar__right-icon" :name="rightIcon" size="44rpx" @click="rightClick"></t-icon>
+      <slot v-if="rightSlot" name="right"></slot>
+      <t-icon v-if="!rightSlot && rightIcon.length > 0" class="t-navbar__right-icon" :name="rightIcon" size="44rpx" @click="rightClick"></t-icon>
     </view>
     <view v-if="placeholder" class="t-navbar__placeholder" :style="placeholderStyle"></view>
   </view>
@@ -22,6 +24,8 @@ const props = defineProps({
   leftArrow: { type: Boolean, default: true },
   leftText: { type: String, default: '' },
   rightIcon: { type: String, default: '' },
+  leftSlot: { type: Boolean, default: false },
+  rightSlot: { type: Boolean, default: false },
   fixed: { type: Boolean, default: false },
   placeholder: { type: Boolean, default: false },
   safeAreaInsetTop: { type: Boolean, default: true },

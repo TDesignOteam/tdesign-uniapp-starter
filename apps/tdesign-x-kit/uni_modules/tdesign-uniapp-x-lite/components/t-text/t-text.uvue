@@ -21,7 +21,7 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   customClass: { type: String, default: '' },
 });
-const emit = defineEmits(['click']);
+const emit = defineEmits(['click', 'copy', 'expand']);
 const rootClass = computed<string>(() => {
   const list: string[] = ['t-text'];
   if (props.theme.length > 0) list.push('t-text--' + props.theme);
@@ -40,7 +40,16 @@ const rootClass = computed<string>(() => {
   if (props.customClass.length > 0) list.push(props.customClass);
   return list.join(' ');
 });
-function handleTap(): void { if (!props.disabled) emit('click'); }
+function handleTap(): void {
+  if (props.disabled) return;
+  if (props.copyable) {
+    uni.setClipboardData({ data: props.content });
+    emit('copy', { text: props.content } as UTSJSONObject);
+  } else if (props.ellipsis) {
+    emit('expand', { expanded: true } as UTSJSONObject);
+  }
+  emit('click');
+}
 </script>
 
 <style>

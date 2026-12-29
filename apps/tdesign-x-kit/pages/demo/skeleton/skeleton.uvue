@@ -5,13 +5,19 @@
     <text class="page__notice">Skeleton · 渲染框架支持情况：Skyline、WebView</text>
     <view class="page__section">
       <text class="page__label">Skeleton 骨架屏</text>
-      <text class="page__group">01 组件类型</text>
+      <text class="page__group">01 骨架屏类型</text>
       <text class="page__sub">文本 / 段落 / 头像 / 图片</text>
       <t-skeleton custom-style="margin-right: 16px" theme="text"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" theme="paragraph" row-col="1,2,1"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" theme="avatar" row-col="1,1"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" theme="image"></t-skeleton>
-      <text class="page__group">02 组件状态</text>
+      <text class="page__sub">单元格骨架屏</text>
+      <t-skeleton custom-style="margin-right: 16px" theme="avatar" row-col="1,1,1"></t-skeleton>
+      <text class="page__sub">宫格骨架屏</text>
+      <t-skeleton custom-style="margin-right: 16px" row-col="3,3"></t-skeleton>
+      <text class="page__sub">图文组合骨架屏</text>
+      <t-skeleton custom-style="margin-right: 16px" theme="image" row-col="1,1,1"></t-skeleton>
+      <text class="page__group">02 组件动效</text>
       <text class="page__sub">渐变动画 / 闪烁动画 / 加载完成</text>
       <t-skeleton custom-style="margin-right: 16px" animation="gradient"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" animation="flashed" :delay="1500"></t-skeleton>

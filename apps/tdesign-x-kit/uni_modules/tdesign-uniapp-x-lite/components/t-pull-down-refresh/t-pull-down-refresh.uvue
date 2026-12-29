@@ -1,15 +1,22 @@
 <template>
-  <view :class="rootClass" :style="rootStyle" @touchstart="onStart" @touchmove="onMove" @touchend="onEnd" @click="onTap">
+  <scroll-view :class="rootClass" :style="rootStyle" scroll-y="true"
+    :enable-back-to-top="enableBackToTop" :enable-passive="enablePassive"
+    :lower-threshold="lowerThreshold" :upper-threshold="upperThreshold"
+    :scroll-into-view="scrollIntoView" :show-scrollbar="showScrollbar"
+    @touchstart="onStart" @touchmove="onMove" @touchend="onEnd" @click="onTap"
+    @scroll="onScroll" @scrolltoupper="onScrollToTop" @scrolltolower="onScrollToBottom">
     <view class="t-pull-down-refresh__track" :style="trackStyle">
       <text class="t-pull-down-refresh__text">{{ tip }}</text>
     </view>
     <slot></slot>
-  </view>
+  </scroll-view>
 </template>
 
 <script setup lang="uts">
-/** TDesign PullDownRefresh — 按 pull-down-refresh.less 重写；UTS TouchEvent 下拉距离驱动 4 段提示语。 */
+/** TDesign PullDownRefresh — 按 pull-down-refresh.vue/.less 重写；官方根容器即 scroll-view，
+ *  UTS TouchEvent 下拉距离驱动 4 段提示语，@scroll 透传 { scrollTop } context。 */
 import { computed, ref, onUnmounted } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   value: { type: Boolean, default: false },
@@ -30,10 +37,11 @@ const props = defineProps({
   usingCustomNavbar: { type: Boolean, default: false },
   customClass: { type: String, default: '' },
 });
-const emit = defineEmits(['change', 'refresh', 'update:value', 'dragend', 'dragging', 'dragstart', 'scrolltolower', 'timeout']);
+const emit = defineEmits(['change', 'refresh', 'update:value', 'dragend', 'dragging', 'dragstart', 'scroll', 'scrolltolower', 'timeout']);
 const offset = ref<number>(props.defaultValue ? props.loadingBarHeight : 0);
 const phase = ref<string>(props.defaultValue ? 'loading' : 'normal');
 let startY: number = 0;
+let enableToRefresh: boolean = true;
 let timer: number = 0;
 let lastTouch: number = 0;
 const texts = computed<Array<string>>(() => props.loadingTexts.length > 0 ? props.loadingTexts.split(',') : ['下拉刷新', '松手刷新', '正在刷新', '刷新完成']);
@@ -58,19 +66,27 @@ const rootStyle = computed<string>(() => {
   if (props.scrollIntoView.length > 0) s += 'scroll-margin-top: ' + props.upperThreshold.toString() + 'px;';
   return s + props.customStyle;
 });
+// 官方 onScroll / onScrollToTop / onScrollToBottom：滚动容器事件透传 + 仅在顶部允许下拉
+function onScroll(e: UniScrollEvent): void {
+  const scrollTop: number = e.detail.scrollTop;
+  enableToRefresh = scrollTop === 0;
+  const scrollCtx: UTSJSONObject = { scrollTop: scrollTop };
+  emit('scroll', scrollCtx);
+}
+function onScrollToTop(): void { enableToRefresh = true; }
+function onScrollToBottom(): void { emit('scrolltolower'); }
 function onStart(e: TouchEvent): void {
   lastTouch = Date.now();
   emit('dragstart');
-  if (props.disabled) return;
-  startY = e.touches[0].clientY;
+  if (props.disabled || !enableToRefresh) return;
+  startY = touchY(e);
 }
 function onMove(e: TouchEvent): void {
   emit('dragging');
   if (props.disabled || startY === 0) return;
-  const dy: number = e.touches[0].clientY - startY;
+  const dy: number = touchY(e) - startY;
   if (dy <= props.upperThreshold * 0.1) return;
   const d: number = dy * 0.5 > props.maxBarHeight ? props.maxBarHeight : dy * 0.5;
-  if (d >= props.maxBarHeight - props.lowerThreshold) emit('scrolltolower');
   offset.value = d;
   phase.value = d >= props.loadingBarHeight ? 'loosing' : 'normal';
 }
@@ -95,7 +111,7 @@ function doRefresh(): void {
   emit('refresh');
   emit('timeout');
   emit('update:value', true);
-  emit('change', true);
+  emit('change', { value: true } as UTSJSONObject);
   clearTimeout(timer);
   timer = setTimeout(() => {
     phase.value = 'success';
@@ -103,7 +119,7 @@ function doRefresh(): void {
       phase.value = 'normal';
       offset.value = 0;
       emit('update:value', false);
-      emit('change', false);
+      emit('change', { value: false } as UTSJSONObject);
     }, props.successDuration);
   }, props.refreshTimeout);
 }

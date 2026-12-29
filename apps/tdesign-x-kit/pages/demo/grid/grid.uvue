@@ -6,10 +6,10 @@
     <view class="page__section">
       <text class="page__label">Grid 宫格</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础宫格（4 列，父派发宽度与对齐）</text>
+      <text class="page__sub">通栏宫格</text>
       <t-grid custom-style="margin-right: 16px" :options="options" :icons="icons" @click="onGridClick"></t-grid>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">3 列 / 左对齐 / 卡片主题 / 边框</text>
+      <text class="page__group">02 组件样式</text>
+      <text class="page__sub">卡片宫格</text>
       <t-grid custom-style="margin-right: 16px" :options="options" :icons="icons" :column="3"></t-grid>
       <t-grid custom-style="margin-right: 16px" :options="options" :icons="icons" align="left" :border="true"></t-grid>
       <t-grid custom-style="margin-right: 16px" :options="options" :icons="icons" theme="card"></t-grid>

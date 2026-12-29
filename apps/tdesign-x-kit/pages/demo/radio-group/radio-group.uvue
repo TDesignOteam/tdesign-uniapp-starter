@@ -26,8 +26,10 @@ const value2 = ref<string>('');
 const status = ref<string>('ready');
 function setValue(v: string): void { value.value = v; }
 function setValue2(v: string): void { value2.value = v; }
-function onChange(v: string): void { status.value = 'change: ' + v; }
-function onChange2(v: string): void { status.value = 'change2: ' + v; }
+function onChange(o: UTSJSONObject): void {
+  const v = o.getString('value') ?? '';status.value = 'change: ' + v; }
+function onChange2(o: UTSJSONObject): void {
+  const v = o.getString('value') ?? '';status.value = 'change2: ' + v; }
 </script>
 
 <style>

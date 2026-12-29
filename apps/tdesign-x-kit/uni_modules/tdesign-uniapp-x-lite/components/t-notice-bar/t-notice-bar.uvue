@@ -1,7 +1,10 @@
 <template>
   <view v-if="shown" :class="rootClass" :style="customStyle" @click="handleTap">
     <t-icon v-if="prefixIcon.length > 0" class="t-notice-bar__prefix" :name="prefixIcon" size="44rpx" :color="themeColor" @click="handleTap"></t-icon>
-    <view class="t-notice-bar__content-wrap"><text :class="contentClass">{{ displayContent }}</text></view>
+    <view class="t-notice-bar__content-wrap">
+      <slot v-if="contentSlot" name="content"></slot>
+      <text v-else :class="contentClass">{{ displayContent }}</text>
+    </view>
     <text v-if="operation.length > 0" class="t-notice-bar__operation">{{ operation }}</text>
     <t-icon v-if="suffixIcon.length > 0" class="t-notice-bar__suffix" :name="suffixIcon" size="44rpx" color="#00000066"></t-icon>
   </view>
@@ -10,9 +13,11 @@
 <script setup lang="uts">
 /** TDesign NoticeBar — 按 notice-bar.less 的 4 主题色矩阵重写；marquee 走 Web 条件编译关键帧，App 静态展示。 */
 import { computed, ref, watch, onUnmounted } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   content: { type: String, default: '' },
+  contentSlot: { type: Boolean, default: false },
   direction: { type: String, default: 'horizontal' },
   interval: { type: Number, default: 2000 },
   marquee: { type: Boolean, default: false },
@@ -27,7 +32,7 @@ const props = defineProps({
 const emit = defineEmits(['click', 'change']);
 const shown = ref<boolean>(props.visible && props.defaultVisible);
 watch(() => props.visible, (v: boolean) => { shown.value = v; });
-const contentList = computed<Array<string>>(() => props.content.length > 0 ? props.content.split(',') : []);
+const contentList = computed<Array<string>>(() => splitComma(props.content));
 const verticalIndex = ref<number>(0);
 let timer: number = 0;
 const displayContent = computed<string>(() => props.direction === 'vertical' && contentList.value.length > 0 ? contentList.value[verticalIndex.value] : props.content);
@@ -36,7 +41,7 @@ function startVertical(): void {
   if (props.direction === 'vertical' && contentList.value.length > 1) {
     timer = setInterval(() => {
       verticalIndex.value = (verticalIndex.value + 1) % contentList.value.length;
-      emit('change', verticalIndex.value);
+      emit('change', { current: verticalIndex.value, source: 'autoplay' } as UTSJSONObject);
     }, props.interval);
   }
 }
@@ -55,7 +60,7 @@ const rootClass = computed<string>(() => {
   return l.join(' ');
 });
 const contentClass = computed<string>(() => 't-notice-bar__content t-notice-bar__content--' + props.direction + (props.marquee ? ' t-notice-bar__content--marquee' : ''));
-function handleTap(): void { emit('click'); }
+function handleTap(): void { emit('click', { trigger: 'content' } as UTSJSONObject); }
 </script>
 
 <style>

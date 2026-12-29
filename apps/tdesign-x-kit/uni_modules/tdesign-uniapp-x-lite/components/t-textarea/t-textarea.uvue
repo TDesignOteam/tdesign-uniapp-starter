@@ -2,7 +2,7 @@
   <view :class="rootClass" :style="customStyle">
     <text v-if="label.length > 0" class="t-textarea__label">{{ label }}</text>
     <textarea :class="areaClass" :value="inner" :placeholder="placeholder" :disabled="disabled || readonly"
-      :maxlength="allowInputOverMax ? -1 : maxlength" :focus="focus" :auto-height="autosize" :confirm-type="confirmType" @input="onInput" @focus="onFocus" @blur="onBlur" @confirm="emit('enter')" @linechange="emit('line-change')"></textarea>
+      :maxlength="allowInputOverMax ? -1 : maxlength" :focus="focus" :auto-height="autosize" :confirm-type="confirmType" @input="onInput" @focus="onFocus" @blur="onBlur" @confirm="onEnter" @linechange="onLineChange"></textarea>
     <text v-if="indicator" class="t-textarea__indicator">{{ countText }}</text>
   </view>
 </template>
@@ -10,6 +10,7 @@
 <script setup lang="uts">
 /** TDesign Textarea — 按 textarea.vue/textarea.less 重写，复用 UTS 原生 <textarea> 的 InputEvent 范式。 */
 import { computed, ref, watch } from 'vue';
+import { trimByCharacter } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   value: { type: String, default: '' },
@@ -34,27 +35,18 @@ const emit = defineEmits(['change', 'update:value', 'focus', 'blur', 'enter', 'l
 const inner = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
 watch(() => props.value, (v: string) => { inner.value = v; });
 const countText = computed<string>(() => inner.value.length.toString() + '/' + props.maxlength.toString());
+function onEnter(): void { const enterCtx: UTSJSONObject = { value: inner.value }; emit('enter', enterCtx); }
+function onLineChange(): void { const lineCtx: UTSJSONObject = { value: inner.value }; emit('line-change', lineCtx); }
 const rootClass = computed<string>(() => 't-textarea' + (props.disabled ? ' t-textarea--disabled' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 const areaClass = computed<string>(() => 't-textarea__control' + (props.bordered ? ' t-textarea__control--bordered' : ''));
-function trimByCharacter(v: string): string {
-  if (props.maxcharacter <= 0 || props.allowInputOverMax) return v;
-  let used: number = 0; let out: string = '';
-  for (let i = 0; i < v.length; i++) {
-    const c: string = v.charAt(i);
-    const w: number = c.charCodeAt(0) > 127 ? 2 : 1;
-    if (used + w > props.maxcharacter) break;
-    used = used + w; out = out + c;
-  }
-  return out;
-}
 function onInput(e: InputEvent): void {
-  inner.value = trimByCharacter(e.detail.value);
+  inner.value = trimByCharacter(e.detail.value, props.maxcharacter, props.allowInputOverMax);
   if (!props.allowInputOverMax && props.maxlength > 0 && inner.value.length > props.maxlength) inner.value = inner.value.substring(0, props.maxlength);
   emit('update:value', inner.value);
   emit('change', inner.value);
 }
-function onFocus(): void { emit('focus'); }
-function onBlur(): void { emit('blur'); }
+function onFocus(): void { const focusCtx: UTSJSONObject = { value: inner.value }; emit('focus', focusCtx); }
+function onBlur(): void { const blurCtx: UTSJSONObject = { value: inner.value }; emit('blur', blurCtx); }
 </script>
 
 <style>

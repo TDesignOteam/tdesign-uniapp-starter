@@ -17,7 +17,7 @@ const ALLOW = {
   't-message': { 'action-btn-click': '官方 README 标注已废弃，无对应操作按钮属性' },
   't-navbar': { fail: '依赖小程序原生导航栏能力' },
   't-tabs': { scroll: '蒸汽模式无 scroll 事件容器语义' },
-  't-upload': { drop: '无拖拽文件事件', fail: '依赖真实上传请求', success: '依赖真实上传请求', 'select-change': '依赖系统文件选择器' },
+  't-upload': { fail: '依赖真实上传请求' },
 };
 const rows = [];
 for (const c of fs.readdirSync(C)) {
@@ -39,11 +39,11 @@ const stale = Object.entries(ALLOW).flatMap(([c, m]) => {
   return Object.keys(m).filter(e => !r || !r.dead.includes(e)).map(e => `${c}.${e}`);
 });
 const CHECKS = [
-  { id: 'emit.components', desc: '扫描 ≥ 70 个带 defineEmits 的组件', pass: rows.length >= 70, got: rows.length },
+  { id: 'emit.components', desc: '扫描 ≥ 72 个带 defineEmits 的组件', pass: rows.length >= 72, got: rows.length },
   { id: 'emit.liveness', desc: '声明但未触发且无原因白名单的事件 = 0', pass: allMissing.length === 0,
     got: allMissing.map(r => `${r.comp}:${r.missing.join(',')}`).join(' / ') || '0' },
   { id: 'emit.allowlist', desc: '白名单条目均对应真实未触发事件（无过期项）', pass: stale.length === 0, got: stale.join(', ') || '0' },
-  { id: 'emit.budget', desc: '白名单总数 ≤ 12（防止用白名单掩盖缺口）', pass: Object.values(ALLOW).reduce((n, m) => n + Object.keys(m).length, 0) <= 12,
+  { id: 'emit.budget', desc: '白名单总数 ≤ 6（防止用白名单掩盖缺口）', pass: Object.values(ALLOW).reduce((n, m) => n + Object.keys(m).length, 0) <= 6,
     got: Object.values(ALLOW).reduce((n, m) => n + Object.keys(m).length, 0) },
 ];
 const pass = CHECKS.every(c => c.pass);

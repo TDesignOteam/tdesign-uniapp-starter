@@ -8,10 +8,24 @@
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础轮播 / 自动播放</text>
       <t-swiper custom-style="margin-right: 16px" :list="images" :autoplay="false" :height="160" @change="onChange" @click="onSwiperClick"></t-swiper>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">纵向 / 无导航</text>
-      <t-swiper custom-style="margin-right: 16px" :list="images" direction="vertical" :autoplay="false" :height="120"></t-swiper>
-      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="false" :autoplay="false" :height="100" next-margin="20px" previous-margin="10px" easing-function="easeInCubic" :snap-to-edge="true" :image-props="imageCfg"></t-swiper>
+      <text class="page__sub">点状（dots）</text>
+      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="navDots" :autoplay="false" :height="120"></t-swiper>
+      <text class="page__sub">点条状（dots-bar）</text>
+      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="navDotsBar" :autoplay="false" :height="120"></t-swiper>
+      <text class="page__sub">分式（fraction）</text>
+      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="navFraction" pagination-position="bottom-right" :autoplay="false" :height="120"></t-swiper>
+      <text class="page__sub">切换按钮（controls）</text>
+      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="navControls" :loop="false" :autoplay="false" :height="120"></t-swiper>
+      <text class="page__sub">卡片式（cards）</text>
+      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="navDots" :image-props="cardImageCfg" next-margin="34px" previous-margin="34px" :autoplay="false" :height="140"></t-swiper>
+      <text class="page__group">02 组件样式</text>
+      <text class="page__sub">垂直模式</text>
+      <view class="page__row">
+        <t-switch custom-style="margin-right: 16px" :value="verticalAutoplay" @change="onVerticalAutoplay"></t-switch>
+        <t-slider custom-style="margin-right: 16px" :value="verticalInterval" :min="1000" :max="5000" :step="500" label="${value}" @change="onVerticalInterval"></t-slider>
+      </view>
+      <t-swiper custom-style="margin-right: 16px" :list="images" direction="vertical" :autoplay="verticalAutoplay" :interval="verticalInterval" :height="120"></t-swiper>
+      <t-swiper custom-style="margin-right: 16px" :list="images" :navigation="navNone" :autoplay="false" :height="100" next-margin="20px" previous-margin="10px" easing-function="easeInCubic" :snap-to-edge="true" :image-props="imageCfg"></t-swiper>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -20,10 +34,26 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const imageCfg: UTSJSONObject = { mode: 'aspectFit' };
+const cardImageCfg: UTSJSONObject = { shape: 'round' };
+const navDots: UTSJSONObject = { type: 'dots' };
+const navDotsBar: UTSJSONObject = { type: 'dots-bar' };
+const navFraction: UTSJSONObject = { type: 'fraction' };
+const navControls: UTSJSONObject = { type: 'dots', showControls: true };
+const navNone: UTSJSONObject = { type: 'none' };
 const images: string = '/static/icon1.png,/static/icon2.png';
 const status = ref<string>('ready');
-function onChange(v: number): void { status.value = 'change: ' + v.toString(); }
-function onSwiperClick(v: number): void { status.value = 'click: ' + v.toString(); }
+const verticalAutoplay = ref<boolean>(false);
+const verticalInterval = ref<number>(3000);
+function onVerticalAutoplay(o: UTSJSONObject): void {
+  verticalAutoplay.value = o.getBoolean('value') == true;
+  status.value = 'vertical autoplay: ' + (verticalAutoplay.value ? 'on' : 'off');
+}
+function onVerticalInterval(o: UTSJSONObject): void {
+  verticalInterval.value = Math.round(o.getNumber('value') ?? 3000);
+  status.value = 'vertical interval: ' + verticalInterval.value.toString();
+}
+function onChange(o: UTSJSONObject): void { const v = o.getNumber('current') ?? 0; status.value = 'change: ' + v.toString(); }
+function onSwiperClick(o: UTSJSONObject): void { const v = o.getNumber('index') ?? 0; status.value = 'click: ' + v.toString(); }
 </script>
 
 <style>

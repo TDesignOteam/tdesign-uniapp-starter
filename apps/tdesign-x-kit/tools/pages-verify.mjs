@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TOOLS, '..');
+const WORKSPACE = path.resolve(ROOT, '..');
 const OUT = path.join(TOOLS, 'out');
 const CLI = '/Applications/HBuilderX.app/Contents/MacOS/cli';
 const VERIFY = path.join(TOOLS, 'ui-verify.mjs');
@@ -90,7 +91,7 @@ const md = `# 多页面 Demo 结构与逐页验证报告
 
 ## 结构
 
-- \`pages/index/index.uvue\`：入口索引页，列出 ${pages.length - 2} 个组件卡片 + 1 个总览入口，点击 \`uni.navigateTo\` 跳转。
+- \`pages/index/index.uvue\`：对齐官方 tdesign-uniapp example 首页，TDesign logo + 7 个官方分类卡片（AI Chat 对话 / 基础 / 导航 / 输入 / 数据展示 / 反馈 / 其他）+ 官方图标与页脚声明；卡片展开后按官方子项名称跳转本工程 demo 页。
 - \`pages/demo/<component>/<component>.uvue\`：每个组件一个独立 demo 页（共 ${pages.length - 2} 页），统一外壳（标题/说明/分区）+ 该组件官方示例内容。
 - \`pages/showcase/showcase.uvue\`：${pages.length - 2} 个组件全量总览页，继续作为视觉回归/规范断言/交互闭环的基线。
 - \`pages.json\`：共注册 **${pages.length} 个页面**（入口 1 + 总览 1 + demo ${pages.length - 2}）。
@@ -117,5 +118,5 @@ node tools/ui-loop.mjs --reset --acceptance      # 总览页基线 + 93 项规�
 node tools/ui-loop.mjs --reset --seed --rounds 5 # 回归闭环
 \`\`\`
 `;
-fs.writeFileSync(path.join(OUT, 'PAGES-REPORT.md'), md);
+fs.writeFileSync(path.join(WORKSPACE, 'PAGES-REPORT.md'), md);
 console.log(`\n合计 ${report.passed}/${report.pages} 页通过 → PAGES-REPORT.md`);

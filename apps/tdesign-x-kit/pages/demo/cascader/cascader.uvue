@@ -60,7 +60,7 @@ const active = ref<number>(-1);
 const value = ref<string>('0,0,0');
 const status = ref<string>('ready');
 function open(i: number): void { active.value = i; }
-function onChange(v: string): void { value.value = v; status.value = 'change: ' + v; }
+function onChange(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; value.value = v; status.value = 'change: ' + v; }
 function onVisible(v: boolean): void { if (!v) active.value = -1; }
 </script>
 

@@ -1,6 +1,6 @@
 <template>
   <view :class="rootClass" :style="customStyle">
-    <t-avatar v-for="(a, i) in shown" :key="i" :icon="a" :size="size" :shape="shape" :style="avatarStyle(i)"></t-avatar>
+    <t-avatar v-for="(a, i) in shown" :key="i" :image="isPicture(i) ? a : ''" :icon="isPicture(i) || a.length <= 1 ? '' : a" :alt="isPicture(i) || a.length > 1 ? '' : a" :size="size" :shape="shape" :style="avatarStyle(i)"></t-avatar>
     <view v-if="hasCollapse" :class="collapseClass" @click="onCollapse">
       <text class="t-avatar-group__collapse-text">{{ collapseText }}</text>
     </view>
@@ -10,9 +10,11 @@
 <script setup lang="uts">
 /** TDesign AvatarGroup — 官方用 CSS 变量 + .generate-z-index 循环生成层叠；UTS 下用内联 z-index/margin 计算。 */
 import { computed } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   avatars: { type: String, default: '' },
+  images: { type: String, default: '' },
   cascading: { type: String, default: 'left-up' },
   collapseAvatar: { type: String, default: '' },
   max: { type: Number, default: 0 },
@@ -21,8 +23,10 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const emit = defineEmits(['collapsedItemClick', 'change']);
-const all = computed<Array<string>>(() => props.avatars.length === 0 ? [] : props.avatars.split(','));
+const all = computed<Array<string>>(() => splitComma(props.images.length > 0 ? props.images : props.avatars));
 const shown = computed<Array<string>>(() => props.max > 0 && all.value.length > props.max ? all.value.slice(0, props.max) : all.value);
+const picList = computed<Array<string>>(() => splitComma(props.images));
+function isPicture(i: number): boolean { return picList.value.length > 0 && i < picList.value.length; }
 const hasCollapse = computed<boolean>(() => props.max > 0 && all.value.length > props.max);
 const collapseText = computed<string>(() => props.collapseAvatar.length > 0 ? props.collapseAvatar : '+' + (all.value.length - props.max).toString());
 const rootClass = computed<string>(() => 't-avatar-group t-avatar-group--' + props.cascading + (props.customClass.length > 0 ? ' ' + props.customClass : ''));

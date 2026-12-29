@@ -35,7 +35,7 @@ function onItem(item: string): void {
   const v: string = (props.allowUncheck && current.value === item) ? '' : item;
   current.value = v;
   emit('update:value', v);
-  emit('change', v);
+  emit('change', { value: v } as UTSJSONObject);
 }
 </script>
 

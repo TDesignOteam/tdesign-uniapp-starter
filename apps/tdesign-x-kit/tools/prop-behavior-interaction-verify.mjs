@@ -152,7 +152,7 @@ async fn({ evaluate, click, clickAt, type, waitPage, sleep, check }) {
   const sk0 = await evaluate(`document.querySelectorAll('.t-skeleton').length`);
   await sleep(1900);
   const sk1 = await evaluate(`document.querySelectorAll('.t-skeleton').length`);
-  check('prop.skeleton.delay', sk0 === 5 && sk1 === 6, `${sk0} → ${sk1}`, 'delay=1500 延迟出现骨架');
+  check('prop.skeleton.delay', sk0 >= 5 && sk1 === sk0 + 1, `${sk0} → ${sk1}`, 'delay=1500 延迟出现骨架');
   await waitPage(U('navbar'));
   const np = await evaluate(`document.querySelectorAll('.t-navbar__placeholder').length`);
   check('prop.navbar.placeholder', np === 1, np, 'placeholder 生成占位节点');
@@ -239,31 +239,34 @@ async fn({ evaluate, click, clickAt, type, waitPage, sleep, check }) {
 
   // ---- 第 70 轮补的属性 ----
   await waitPage(U('checkbox'));
-  const cb0 = await evaluate(`(() => { const l=[...document.querySelectorAll('.t-checkbox')]; const e=l[l.length-1]; return {
+  // 按特征定位而非硬编码索引：demo 分组顺序对齐官方后索引会随示例排布变化
+  const cbIdx = await evaluate(`[...document.querySelectorAll('.t-checkbox')].findIndex(x=>x.className.includes('--check-all'))`);
+  const cb0 = await evaluate(`(() => { const l=[...document.querySelectorAll('.t-checkbox')]; const e=l[${cbIdx}]; return {
     cls: e.className, label: e.querySelector('.t-checkbox__title')?.getAttribute('style')||'',
     content: e.querySelector('.t-checkbox__description')?.getAttribute('style')||'',
-    readonly: l[l.length-2]?.className || '' }; })()`);
+    readonly: l.find(x=>x.className.includes('--readonly'))?.className || '' }; })()`);
   check('prop.checkbox.checkAll', cb0.cls.includes('--check-all'), cb0.cls, 'checkAll 修饰类');
   check('prop.checkbox.readonly', cb0.readonly.includes('--readonly'), cb0.readonly, 'readonly 修饰类');
   check('prop.checkbox.maxRows', cb0.label.includes('max-height: 24px') && cb0.content.includes('max-height: 40px'), `${cb0.label} / ${cb0.content}`, 'maxLabelRow/maxContentRow 限制行数');
-  const cbChecked = () => evaluate(`document.querySelectorAll('.t-checkbox')[8].className.includes('--checked')`);
-  await clickEl(`document.querySelectorAll('.t-checkbox')[8].querySelector('.t-checkbox__content')`);
+  const cbChecked = () => evaluate(`document.querySelectorAll('.t-checkbox')[${cbIdx}].className.includes('--checked')`);
+  await clickEl(`document.querySelectorAll('.t-checkbox')[${cbIdx}].querySelector('.t-checkbox__content')`);
   const cbAfterContent = await cbChecked();
-  await clickEl(`document.querySelectorAll('.t-checkbox')[8].querySelector('.t-checkbox__icon')`);
+  await clickEl(`document.querySelectorAll('.t-checkbox')[${cbIdx}].querySelector('.t-checkbox__icon')`);
   const cbAfterIcon = await cbChecked();
   check('prop.checkbox.contentDisabled', !cbAfterContent && cbAfterIcon, `content=${cbAfterContent} icon=${cbAfterIcon}`, '内容区禁用点击但图标可切换');
   await waitPage(U('radio'));
-  const rd0 = await evaluate(`(() => { const l=[...document.querySelectorAll('.t-radio')]; return {
-    readonly: l[l.length-2]?.className || '', label: l[l.length-2]?.querySelector('.t-radio__title')?.getAttribute('style')||'' }; })()`);
+  const rdIdx = await evaluate(`[...document.querySelectorAll('.t-radio')].findIndex(x=>x.textContent.includes('可取消选中'))`);
+  const rd0 = await evaluate(`(() => { const l=[...document.querySelectorAll('.t-radio')]; const e=l.find(x=>x.className.includes('--readonly')); return {
+    readonly: e?.className || '', label: e?.querySelector('.t-radio__title')?.getAttribute('style')||'' }; })()`);
   check('prop.radio.readonly', rd0.readonly.includes('--readonly'), rd0.readonly, 'readonly 修饰类');
   check('prop.radio.maxRows', rd0.label.includes('max-height: 24px'), rd0.label, 'maxLabelRow 限制行数');
-  const rdChecked = () => evaluate(`document.querySelectorAll('.t-radio')[6].className.includes('--checked')`);
-  await clickEl(`document.querySelectorAll('.t-radio')[6].querySelector('.t-radio__icon')`);
+  const rdChecked = () => evaluate(`document.querySelectorAll('.t-radio')[${rdIdx}].className.includes('--checked')`);
+  await clickEl(`document.querySelectorAll('.t-radio')[${rdIdx}].querySelector('.t-radio__icon')`);
   const rd1 = await rdChecked();
-  await clickEl(`document.querySelectorAll('.t-radio')[6].querySelector('.t-radio__icon')`);
+  await clickEl(`document.querySelectorAll('.t-radio')[${rdIdx}].querySelector('.t-radio__icon')`);
   const rd2 = await rdChecked();
   check('prop.radio.allowUncheck', rd1 && !rd2, `${rd1} → ${rd2}`, 'allowUncheck 允许再次点击取消');
-  await clickEl(`document.querySelectorAll('.t-radio')[6].querySelector('.t-radio__content')`);
+  await clickEl(`document.querySelectorAll('.t-radio')[${rdIdx}].querySelector('.t-radio__content')`);
   check('prop.radio.contentDisabled', !(await rdChecked()), await rdChecked(), '内容区禁用点击');
   await waitPage(U('swiper'));
   const sw = await evaluate(`(() => { const l=[...document.querySelectorAll('.t-swiper')]; const e=l[l.length-1]; const h=e.querySelector('swiper, uni-swiper'); return {
@@ -287,14 +290,14 @@ async fn({ evaluate, click, clickAt, type, waitPage, sleep, check }) {
   if (pkBtn > 0) await click('.t-button', pkBtn - 1);
   check('prop.obj.pickerPopup', (await popupZ()) === '12002', `${pkBtn} / ${await popupZ()}`, 'picker popupProps.zIndex 透传');
   await waitPage(U('date-time-picker'));
-  await click('.t-button', 1);
-  const dt = await evaluate(`(() => { const cols=[...document.querySelectorAll('.t-picker__column')]; return { z: document.querySelector('.t-popup') ? getComputedStyle(document.querySelector('.t-popup')).zIndex : '', minute: cols.length > 0 ? cols[cols.length-1].querySelectorAll('.t-picker__option').length : 0 }; })()`);
+  await click('.t-button', 0, '选择时间');
+  const dt = await evaluate(`(() => { const cols=[...document.querySelectorAll('.t-popup .t-picker__column')]; return { z: document.querySelector('.t-popup') ? getComputedStyle(document.querySelector('.t-popup')).zIndex : '', minute: cols.length > 0 ? cols[cols.length-1].querySelectorAll('.t-picker__option').length : 0 }; })()`);
   check('prop.obj.dateTimePopup', dt.z === '12003', dt.z, 'date-time-picker popupProps.zIndex 透传');
   check('prop.obj.dateTimeSteps', dt.minute === 12, dt.minute, 'steps.minute=5 生成 12 个分钟选项');
   await waitPage(U('drawer'));
   await click('.t-button', 0);
   const dz = await evaluate(`(() => { const e=document.querySelector('.t-overlay'); return e ? getComputedStyle(e).zIndex : ''; })()`);
-  check('prop.obj.drawerOverlay', dz === '12004', dz, 'drawer overlayProps 透传遮罩层级');
+  check('prop.obj.drawerOverlay', dz === '11499', dz, 'drawer overlayProps 透传且钳制在 popup 之下');
   await waitPage(U('avatar'));
   const am = await evaluate(`[...document.querySelectorAll('.t-avatar')].pop()?.querySelector('.t-avatar__image > div')?.getAttribute('style') || ''`);
   check('prop.obj.avatarMode', am.includes('background-size: contain'), am.slice(0, 160), 'avatar imageProps.mode 透传');
@@ -345,7 +348,7 @@ async fn({ evaluate, click, clickAt, type, waitPage, sleep, check }) {
   const dtf = await evaluate(`(() => { const l=[...document.querySelectorAll('.t-date-time-picker')]; return { format: l[l.length-1]?.querySelector('.t-date-time-picker__format')?.textContent.trim()||'' }; })()`);
   check('prop.final.dateTimeFormat', dtf.format === 'YYYY-MM-DD', dtf.format, 'format 展示格式');
   await click('.t-button', 0);
-  const dtl = await evaluate(`(() => { return { cancel: document.querySelector('.t-picker__cancel')?.textContent.trim()||'', confirm: document.querySelector('.t-picker__confirm')?.textContent.trim()||'', cols: document.querySelectorAll('.t-picker__column').length }; })()`);
+  const dtl = await evaluate(`(() => { const p = document.querySelector('.t-popup'); return { cancel: p?.querySelector('.t-picker__cancel')?.textContent.trim()||'', confirm: p?.querySelector('.t-picker__confirm')?.textContent.trim()||'', cols: document.querySelectorAll('.t-popup .t-picker__column').length }; })()`);
   check('prop.final.dateTimeLocale', dtl.cancel === 'Cancel' && dtl.confirm === 'Confirm', `${dtl.cancel}/${dtl.confirm}`, 'customLocale=en 覆盖按钮文案');
   check('prop.final.dateTimeShowWeek', dtl.cols === 4, dtl.cols, 'showWeek 增加星期列');
   await waitPage(U('form'));

@@ -6,14 +6,28 @@
     <view class="page__section">
       <text class="page__label">DateTimePicker 时间选择器</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">日期选择 / 点击打开</text>
+      <text class="page__sub">年月日选择器</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选择日期" @click="open"></t-button>
       </view>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">带时分列</text>
-      <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选择时间" @click="openFull"></t-button>
+      <text class="page__sub">年月选择器</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选择年月" @click="openMonth"></t-button>
+      </view>
+      <text class="page__sub">年月日时分秒选择器</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选择时间" @click="openFull"></t-button>
+      </view>
+      <text class="page__group">01 组件用法</text>
+      <text class="page__sub">调整步数</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="15 分钟步长" @click="openStep"></t-button>
+      </view>
+      <text class="page__sub">不使用 Popup</text>
+      <t-date-time-picker :visible="stepVisible" :mode="stepMode" :steps="objCfg3" @confirm="onStepConfirm" @update:visible="onStepVisible" custom-style="margin-right: 16px"></t-date-time-picker>
       <t-date-time-picker :visible="visible" :mode="mode" :value="value" @confirm="onConfirm" @pick="onPick" @cancel="onCancel" @update:visible="onVisible" :popup-props="objCfg" :steps="objCfg2" default-value="1,0" :show-week="true" format="YYYY-MM-DD" custom-locale="en"></t-date-time-picker>
+      <!-- 内联实例排在末尾，避免其常驻 .t-picker__* 节点污染弹出层的全局选择器 -->
+      <t-date-time-picker :use-popup="false" :visible="true" mode="date" value="6,11,0" format="YYYY-MM-DD" custom-style="margin-right: 16px"></t-date-time-picker>
       <text class="page__status">{{ status }}</text>
     </view>
   </scroll-view>
@@ -22,15 +36,22 @@
 <script setup lang="uts">
 const objCfg: UTSJSONObject = { zIndex: 12003 };
 const objCfg2: UTSJSONObject = { minute: 5 };
+const objCfg3: UTSJSONObject = { minute: 15 };
 import { ref } from 'vue';
 const visible = ref<boolean>(false);
+const stepVisible = ref<boolean>(false);
+const stepMode = ref<string>('minute');
 const mode = ref<string>('date');
 const value = ref<string>('6,11,0');
 const status = ref<string>('ready');
 function open(): void { mode.value = 'date'; visible.value = true; }
+function openMonth(): void { mode.value = 'month'; visible.value = true; }
 function openFull(): void { mode.value = 'minute'; visible.value = true; }
-function onConfirm(v: string): void { value.value = v; status.value = 'confirm: ' + v; }
-function onPick(v: string): void { status.value = 'pick: ' + v; }
+function openStep(): void { stepVisible.value = true; }
+function onStepConfirm(o: UTSJSONObject): void { status.value = 'step: ' + (o.getString('value') ?? ''); stepVisible.value = false; }
+function onStepVisible(v: boolean): void { stepVisible.value = v; }
+function onConfirm(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; value.value = v; status.value = 'confirm: ' + v; }
+function onPick(o: UTSJSONObject): void { const v = o.getString('value') ?? ''; status.value = 'pick: ' + v; }
 function onCancel(): void { status.value = 'cancel'; }
 function onVisible(v: boolean): void { visible.value = v; }
 </script>

@@ -48,7 +48,7 @@ const textClass = computed<string>(() => {
 function handleTap(): void {
   if (props.disabled) return;
   inner.value = !inner.value;
-  emit('change', inner.value);
+  emit('change', { checked: inner.value } as UTSJSONObject);
   emit('click');
 }
 function handleClose(): void { if (!props.disabled) emit('close'); }

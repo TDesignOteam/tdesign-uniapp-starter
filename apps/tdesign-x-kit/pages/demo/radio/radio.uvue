@@ -6,20 +6,25 @@
     <view class="page__section">
       <text class="page__label">Radio 单选框</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础单选框</text>
+      <text class="page__sub">纵向单选框</text>
       <t-radio custom-style="margin-right: 16px" label="单选" :checked="r1" @change="setR1"></t-radio>
       <t-radio custom-style="margin-right: 16px" label="带描述" content="这是一段描述文字" :checked="r2" @change="setR2"></t-radio>
+      <text class="page__sub">横向单选框</text>
+      <view class="page__row"><t-radio :block="false" custom-style="margin-right: 16px" label="单选一" :checked="true"></t-radio><t-radio :block="false" custom-style="margin-right: 16px" label="单选二"></t-radio><t-radio :block="false" custom-style="margin-right: 16px" label="单选三"></t-radio></view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">禁用 / 右对齐</text>
+      <text class="page__sub">单选框状态</text>
       <t-radio custom-style="margin-right: 16px" label="禁用态" :disabled="true"></t-radio>
+      <text class="page__sub">勾选显示位置</text>
       <t-radio custom-style="margin-right: 16px" label="右对齐" placement="right" :checked="r3" @change="setR3"></t-radio>
+      <text class="page__group">03 组件样式</text>
+      <text class="page__sub">勾选样式</text>
+      <view class="page__row"><t-radio custom-style="margin-right: 16px" label="无边框" :borderless="true" :checked="true" :max-content-row="2" :max-label-row="1" :readonly="true"></t-radio></view>
+      <text class="page__sub">非通栏单选样式</text>
+      <view class="page__row"><t-radio custom-style="margin-right: 16px" label="可取消选中" placement="right" :checked="false" :allow-uncheck="true" :content-disabled="true" content="说明文案"></t-radio></view>
       <text class="page__group">04 特殊样式</text>
       <text class="page__sub">纵向卡片单选框</text>
       <view class="page__row"><t-radio custom-style="margin-right: 16px" label="卡片单选" :borderless="true" :checked="true"></t-radio></view>
       <text class="page__status">{{ status }}</text>
-      <text class="page__group">03 组件样式</text>
-      <text class="page__sub">无边框 / 右对齐再例</text>
-      <view class="page__row"><t-radio custom-style="margin-right: 16px" label="无边框" :borderless="true" :checked="true" :max-content-row="2" :max-label-row="1" :readonly="true"></t-radio><t-radio custom-style="margin-right: 16px" label="可取消选中" placement="right" :checked="false" :allow-uncheck="true" :content-disabled="true" content="说明文案"></t-radio></view>
     </view>
   </scroll-view>
 </template>

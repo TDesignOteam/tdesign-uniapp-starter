@@ -22,6 +22,7 @@
  * 蒸汽模式无 DOM 查询，用分段索引与 props.trackWidth 换算数值。
  */
 import { computed, ref, watch, onUnmounted } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   value: { type: Number, default: 0 },
@@ -54,7 +55,7 @@ const tapList = computed<Array<number>>(() => {
   for (let i = 0; i < 10; i++) l.push(i);
   return l;
 });
-const markList = computed<Array<string>>(() => props.marks.length === 0 ? [] : props.marks.split(','));
+const markList = computed<Array<string>>(() => splitComma(props.marks));
 function pct(v: number): number {
   const span: number = props.max - props.min;
   if (span <= 0) return 0;
@@ -95,8 +96,8 @@ function clampStep(v: number): number {
   return n;
 }
 function emitChange(): void {
-  if (props.range) emit('change', Math.round(current.value).toString() + ',' + Math.round(endValue.value).toString());
-  else emit('change', current.value);
+  if (props.range) { const rp: UTSJSONObject = { value: Math.round(current.value).toString() + ',' + Math.round(endValue.value).toString() }; emit('change', rp); }
+  else { const cp: UTSJSONObject = { value: current.value }; emit('change', cp); }
 }
 // 分段点击：Web 鼠标与预览环境可用（不依赖 DOM 查询）
 function onTap(i: number): void {
@@ -109,19 +110,19 @@ function onTap(i: number): void {
     if (dHead <= dEnd) current.value = Math.min(v, endValue.value);
     else endValue.value = Math.max(v, current.value);
   } else current.value = v;
-  emit('dragstart');
+  emit('dragstart', { e: 'drag' } as UTSJSONObject);
   emitChange();
-  emit('dragend');
+  emit('dragend', { e: 'drag', value: current.value } as UTSJSONObject);
 }
 function onStart(e: TouchEvent): void {
   if (props.disabled) return;
-  startX = e.touches[0].clientX;
+  startX = touchX(e);
   startValue = current.value;
-  emit('dragstart');
+  emit('dragstart', { e: 'drag' } as UTSJSONObject);
 }
 function onMove(e: TouchEvent): void {
   if (props.disabled || startX === 0) return;
-  const dx: number = e.touches[0].clientX - startX;
+  const dx: number = touchX(e) - startX;
   const span: number = props.max - props.min;
   const next: number = clampStep(startValue + dx / props.trackWidth * span);
   current.value = props.range ? Math.min(next, endValue.value) : next;
@@ -130,7 +131,7 @@ function onMove(e: TouchEvent): void {
 function onEnd(): void {
   if (props.disabled) return;
   startX = 0;
-  emit('dragend');
+  emit('dragend', { e: 'drag', value: current.value } as UTSJSONObject);
 }
 onUnmounted(() => { startX = 0; });
 </script>

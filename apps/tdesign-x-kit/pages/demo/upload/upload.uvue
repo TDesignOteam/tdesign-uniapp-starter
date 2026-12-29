@@ -16,12 +16,12 @@
       </view>
       <text class="page__sub">长按拖拽排序图片</text>
       <view class="page__row">
-        <t-upload custom-style="margin-right: 16px" :draggable="true" default-files="/static/icon1.png,/static/icon2.png" @add="onAdd"></t-upload>
+        <t-upload custom-style="margin-right: 16px" :draggable="true" default-files="/static/icon1.png,/static/icon2.png" @add="onAdd" @drop="onDrop"></t-upload>
       </view>
       <text class="page__group">02 组件状态</text>
       <text class="page__sub">加载状态</text>
       <view class="page__row">
-        <t-upload custom-style="margin-right: 16px" statuses="上传中,失败" default-files="/static/icon1.png,/static/icon2.png" @add="onAdd"></t-upload>
+        <t-upload custom-style="margin-right: 16px" statuses="上传中,失败" default-files="/static/icon1.png,/static/icon2.png" @add="onAdd" @success="onSuccess"></t-upload>
       </view>
       <text class="page__sub">从聊天记录上选</text>
       <view class="page__row">
@@ -43,11 +43,13 @@ const objCfg: UTSJSONObject = { mode: 'aspectFit' };
 import { ref } from 'vue';
 const status = ref<string>('ready');
 function onAdd(): void { status.value = 'add'; }
+function onDrop(o: UTSJSONObject): void { status.value = 'drop: ' + (o.getString('files') ?? ''); }
+function onSuccess(o: UTSJSONObject): void { status.value = 'success: ' + (o.getString('files') ?? ''); }
 
 const files = ref<string>('/static/icon1.png,/static/icon2.png');
 function addFile(): void { const n = files.value.split(',').length + 1; files.value = files.value + ',/static/icon' + n.toString() + '.png'; }
 function onRequest(v: string): void { status.value = 'request: ' + v; }
-function onRemove(v: number): void { const l: string[] = files.value.split(','); const n: string[] = []; for (let k = 0; k < l.length; k++) { if (k !== v) n.push(l[k]); } files.value = n.join(','); status.value = 'remove: ' + v.toString(); }
+function onRemove(o: UTSJSONObject): void { const v = o.getNumber('index') ?? 0; const l: string[] = files.value.split(','); const n: string[] = []; for (let k = 0; k < l.length; k++) { if (k !== v) n.push(l[k]); } files.value = n.join(','); status.value = 'remove: ' + v.toString(); }
 </script>
 
 <style>

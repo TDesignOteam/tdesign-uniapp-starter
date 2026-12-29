@@ -6,12 +6,24 @@
     <view class="page__section">
       <text class="page__label">SwipeCell 滑动单元格</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">点击内容展开/收起操作项（手势档待底层验证）</text>
+      <text class="page__sub">左右滑操作</text>
       <t-swipe-cell custom-style="margin-right: 16px" left="收藏" right="删除" @click="onAction" @dragend="onDragend">
         <view class="page__dark"><text class="page__vtext">左滑或点击展开操作项</text></view>
       </t-swipe-cell>
-      <text class="page__group">02 组件状态</text>
-      <text class="page__sub">禁用 / 默认展开</text>
+      <text class="page__sub">左滑单操作</text>
+      <t-swipe-cell custom-style="margin-right: 16px" right="删除" @click="onAction">
+        <view class="page__dark"><text class="page__vtext">左滑单操作</text></view>
+      </t-swipe-cell>
+      <text class="page__sub">右滑单操作</text>
+      <t-swipe-cell custom-style="margin-right: 16px" left="选择" @click="onAction">
+        <view class="page__dark"><text class="page__vtext">右滑单操作</text></view>
+      </t-swipe-cell>
+      <text class="page__sub">带图标的滑动操作</text>
+      <t-swipe-cell custom-style="margin-right: 16px" right="收藏,删除" right-icons="star,delete" @click="onAction">
+        <view class="page__dark"><text class="page__vtext">带图标的滑动操作</text></view>
+      </t-swipe-cell>
+      <text class="page__group">02 滑动到底</text>
+      <text class="page__sub">滑动到底自动执行操作</text>
       <t-swipe-cell custom-style="margin-right: 16px" right="删除" :disabled="true" :full-swipe="true">
         <view class="page__dark"><text class="page__vtext">禁用态</text></view>
       </t-swipe-cell>

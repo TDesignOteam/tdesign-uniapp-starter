@@ -6,9 +6,12 @@
     <view class="page__section">
       <text class="page__label">Fab 悬浮按钮</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础悬浮按钮：图标 / 图标加文字</text>
+      <text class="page__sub">纯图标悬浮按钮</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="图标按钮" @click="setIcon"></t-button>
+      </view>
+      <text class="page__sub">图标加文字悬浮按钮</text>
+      <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带文字" @click="setText"></t-button>
       </view>
       <text class="page__group">02 组件样式</text>
@@ -16,9 +19,19 @@
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="自定义图标" @click="setOther"></t-button>
       </view>
+      <text class="page__sub">可移动悬浮按钮</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="开启拖拽" @click="enableDrag"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="关闭拖拽" @click="disableDrag"></t-button>
+      </view>
+      <text class="page__sub">带自动收缩功能</text>
+      <view class="page__row">
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="收缩" @click="shrinkFab"></t-button>
+        <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="展开" @click="expandFab"></t-button>
+      </view>
       <text class="page__status">{{ status }}</text>
     </view>
-    <t-fab :icon="icon" :text="text" @click="onFabClick"></t-fab>
+    <t-fab :icon="icon" :text="text" :draggable="dragMode" :button-props="shrunk ? shrinkBtn : expandBtn" @click="onFabClick"></t-fab>
   </scroll-view>
 </template>
 
@@ -27,6 +40,14 @@ import { ref } from 'vue';
 const icon = ref<string>('add');
 const text = ref<string>('');
 const status = ref<string>('ready');
+const dragMode = ref<string>('');
+const shrunk = ref<boolean>(false);
+const shrinkBtn: UTSJSONObject = { size: 'small' };
+const expandBtn: UTSJSONObject = { size: 'large' };
+function enableDrag(): void { dragMode.value = 'all'; status.value = 'fab: draggable'; }
+function disableDrag(): void { dragMode.value = ''; status.value = 'fab: static'; }
+function shrinkFab(): void { shrunk.value = true; status.value = 'fab: shrink'; }
+function expandFab(): void { shrunk.value = false; status.value = 'fab: expand'; }
 function setIcon(): void { icon.value = 'add'; text.value = ''; status.value = 'fab: icon'; }
 function setText(): void { icon.value = 'add'; text.value = '新建'; status.value = 'fab: text'; }
 function onFabClick(): void { status.value = 'fab: click'; }

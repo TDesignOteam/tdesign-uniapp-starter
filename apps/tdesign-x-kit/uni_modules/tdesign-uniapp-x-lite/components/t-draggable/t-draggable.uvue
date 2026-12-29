@@ -7,6 +7,7 @@
 <script setup lang="uts">
 /** TDesign Draggable — 官方 draggable.vue 的 UTS 等价实现：TouchEvent 位移 + px 内联 transform。 */
 import { computed, ref } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   direction: { type: String, default: 'all' },
@@ -24,26 +25,31 @@ const rootClass = computed<string>(() => 't-draggable' + (props.customClass.leng
 const itemStyle = computed<string>(() => props.customStyle + '; transform: translate(' + x.value.toString() + 'px, ' + y.value.toString() + 'px)');
 function onStart(e: TouchEvent): void {
   lastTouch = Date.now();
-  startX = e.touches[0].clientX;
-  startY = e.touches[0].clientY;
+  startX = touchX(e);
+  startY = touchY(e);
   baseX = x.value;
   baseY = y.value;
-  emit('start');
+  const startCtx: UTSJSONObject = { startX: x.value, startY: y.value };
+  emit('start', startCtx);
 }
 function onMove(e: TouchEvent): void {
-  if (props.direction !== 'vertical') x.value = baseX + e.touches[0].clientX - startX;
-  if (props.direction !== 'horizontal') y.value = baseY + e.touches[0].clientY - startY;
-  emit('move', x.value);
+  if (props.direction !== 'vertical') x.value = baseX + touchX(e) - startX;
+  if (props.direction !== 'horizontal') y.value = baseY + touchY(e) - startY;
+  const moveCtx: UTSJSONObject = { x: x.value, y: y.value };
+  emit('move', moveCtx);
 }
-function onEnd(): void { emit('end', x.value); }
+function onEnd(): void { const endCtx: UTSJSONObject = { x: x.value, y: y.value }; emit('end', endCtx); }
 // 鼠标/预览路径：点击一次产生可见位移
 function onTap(): void {
   if (Date.now() - lastTouch < 500) return;
-  emit('start');
+  const startCtx: UTSJSONObject = { startX: x.value, startY: y.value };
+  emit('start', startCtx);
   if (props.direction !== 'vertical') x.value = x.value + 12;
   if (props.direction !== 'horizontal') y.value = y.value + 12;
-  emit('move', x.value);
-  emit('end', x.value);
+  const moveCtx: UTSJSONObject = { x: x.value, y: y.value };
+  emit('move', moveCtx);
+  const tapEndCtx: UTSJSONObject = { x: x.value, y: y.value };
+  emit('end', tapEndCtx);
 }
 </script>
 

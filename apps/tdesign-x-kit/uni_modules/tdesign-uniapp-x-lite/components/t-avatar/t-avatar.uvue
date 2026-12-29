@@ -10,6 +10,7 @@
 <script setup lang="uts">
 /** TDesign Avatar — 按 avatar.less 的 3 尺寸 / 2 形状徽标矩阵重写。 */
 import { computed, ref } from 'vue';
+import { joinClasses } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   image: { type: String, default: '' },
@@ -41,12 +42,10 @@ const iconSize = computed<string>(() => {
   if (props.size === 'large') return '64rpx';
   return '48rpx';
 });
-const rootClass = computed<string>(() => {
-  const l: string[] = ['t-avatar', 't-avatar--' + props.size, 't-avatar--' + props.shape];
-  if (props.bordered) l.push('t-avatar--bordered');
-  if (props.customClass.length > 0) l.push(props.customClass);
-  return l.join(' ');
-});
+const rootClass = computed<string>(() => joinClasses('t-avatar', [
+  't-avatar--' + props.size, 't-avatar--' + props.shape,
+  props.bordered ? 't-avatar--bordered' : '', props.customClass
+]));
 const imageClass = computed<string>(() => 't-avatar__image t-avatar__image--' + props.size + ' t-avatar__image--' + props.shape);
 const iconClass = computed<string>(() => 't-avatar__icon t-avatar__icon--' + props.size);
 const textClass = computed<string>(() => 't-avatar__text t-avatar__text--' + props.size);

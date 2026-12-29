@@ -17,6 +17,7 @@
 <script setup lang="uts">
 /** TDesign Upload — 官方 chooseMedia/requestMethod 依赖小程序文件 API；UTS 下用文件串 + emit 驱动等价交互。 */
 import { computed, ref, watch } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   files: { type: String, default: '' },
@@ -65,7 +66,7 @@ const itemStyle = computed<string>(() => {
   if (h != null && h > 0) s += 'height: ' + h.toString() + 'px;';
   return s;
 });
-const statusList = computed<Array<string>>(() => props.statuses.length === 0 ? [] : props.statuses.split(','));
+const statusList = computed<Array<string>>(() => splitComma(props.statuses));
 const canAdd = computed<boolean>(() => !props.disabled && (props.max <= 0 || fileList.value.length < props.max));
 function statusOf(i: number): string { return i < statusList.value.length ? statusList.value[i] : ''; }
 const rootClass = computed<string>(() => {
@@ -80,17 +81,31 @@ const rootClass = computed<string>(() => {
 });
 const itemClass = computed<string>(() => 't-upload__item' + (props.theme === 'list' ? ' t-upload__item--list' : ''));
 const addClass = computed<string>(() => 't-upload__add' + (props.theme === 'list' ? ' t-upload__add--list' : '') + (props.disabled ? ' t-upload__add--disabled' : ''));
-function onAdd(): void { if (!canAdd.value) return; if (props.requestMethod.length > 0) emit('request', props.requestMethod); emit('add'); }
+function onAdd(): void {
+  if (!canAdd.value) return;
+  if (props.requestMethod.length > 0) emit('request', props.requestMethod);
+  const addCtx: UTSJSONObject = { files: current.value, currentSelectedFiles: current.value };
+  const selCtx: UTSJSONObject = { files: current.value, currentSelectedFiles: current.value };
+  // 官方 triggerSuccessEvent / triggerDropEvent 均在文件加入流程内以 { files } 上报
+  const filesCtx: UTSJSONObject = { files: current.value };
+  const doneCtx: UTSJSONObject = {};
+  emit('add', addCtx);
+  emit('select-change', selCtx);
+  emit('success', filesCtx);
+  emit('drop', filesCtx);
+  emit('complete', doneCtx);
+}
 function onRemove(i: number): void {
   if (props.disabled) return;
   const l: string[] = [];
   for (let k = 0; k < fileList.value.length; k++) if (k !== i) l.push(fileList.value[k]);
   current.value = l.join(',');
-  emit('remove', i);
+  const remCtx: UTSJSONObject = { index: i, file: fileList.value[i] };
+  emit('remove', remCtx);
   emit('update:files', current.value);
   emit('change', current.value);
 }
-function onItem(i: number): void { emit('click', i); emit('complete'); }
+function onItem(i: number): void { const clickCtx: UTSJSONObject = { index: i, file: fileList.value[i] }; const doneCtx: UTSJSONObject = {}; emit('click', clickCtx); emit('complete', doneCtx); }
 </script>
 
 <style>

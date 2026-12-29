@@ -25,10 +25,10 @@ for (const f of files) {
   }
 }
 const CHECKS = [
-  { id: 'geometry.pages', desc: '逐页指纹文件 ≥ 88', pass: files.length >= 88, got: files.length },
-  { id: 'geometry.nodes', desc: '统计 ≥ 1500 个根组件节点', pass: nodes >= 1500, got: nodes },
+  { id: 'geometry.pages', desc: '逐页指纹文件 ≥ 90', pass: files.length >= 90, got: files.length },
+  { id: 'geometry.nodes', desc: '统计 ≥ 2100 个根组件节点', pass: nodes >= 2100, got: nodes },
   { id: 'geometry.zero', desc: '排除弹层/分割线后零尺寸根组件 = 0', pass: zero.length === 0, got: zero.slice(0, 8).map(z => `${z.cls}@${z.page}`).join(', ') || '0' },
-  { id: 'geometry.allowed', desc: '白名单零尺寸不超过 20 个', pass: allowed.length <= 20, got: allowed.length },
+  { id: 'geometry.allowed', desc: '白名单零尺寸不超过 18 个', pass: allowed.length <= 18, got: allowed.length },
 ];
 const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'geometry.json'), JSON.stringify({ at: new Date().toISOString(), pass, pages: files.length, nodes, checks: CHECKS, zero, allowed }, null, 2));

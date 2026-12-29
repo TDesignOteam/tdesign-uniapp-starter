@@ -12,11 +12,15 @@
       </view>
       <text class="page__sub">带搜索的导航栏</text>
       <view class="page__row">
-        <t-navbar custom-style="margin-right: 16px" title="搜索页" right-icon="search" @rightclick="onRight"></t-navbar>
+        <t-navbar custom-style="margin-right: 16px" title="搜索页" right-icon="search" :left-slot="true" @rightclick="onRight">
+          <template #left><t-search custom-style="margin-right: 16px" shape="round" placeholder="搜索内容"></t-search></template>
+        </t-navbar>
       </view>
       <text class="page__sub">带图片的导航栏</text>
       <view class="page__row">
-        <t-navbar custom-style="margin-right: 16px" title="图片导航" left-text="返回" right-icon="ellipsis" @rightclick="onRight"></t-navbar>
+        <t-navbar custom-style="margin-right: 16px" title="图片导航" right-icon="ellipsis" :left-slot="true" @rightclick="onRight">
+          <template #left><t-image custom-style="width: 87px; height: 24px; margin-right: 16px;" src="/static/logo.png"></t-image></template>
+        </t-navbar>
       </view>
       <text class="page__group">02 组件样式</text>
       <text class="page__sub">标题对齐</text>
@@ -25,7 +29,9 @@
       </view>
       <text class="page__sub">自定义颜色</text>
       <view class="page__row">
-        <t-navbar custom-style="margin-right: 16px" title="自定义色" :safe-area-inset-top="false" right-icon="setting" @rightclick="onRight" :placeholder="true" :fixed="true"></t-navbar>
+        <t-navbar custom-style="background-color: #0052d9; margin-right: 16px" title="自定义色" :safe-area-inset-top="false" :right-slot="true" :placeholder="true" :fixed="true">
+          <template #right><t-icon custom-style="color: #ffffff; margin-right: 16px" name="ellipsis" size="44rpx"></t-icon></template>
+        </t-navbar>
       </view>
       <text class="page__status">{{ status }}</text>
     </view>

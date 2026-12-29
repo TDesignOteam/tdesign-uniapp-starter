@@ -19,6 +19,8 @@
         <t-link custom-style="margin-right: 16px" size="large" theme="primary" content="L号链接" suffixIcon="jump"></t-link>
       </view>
       <text class="page__sub">前置图标文字链接</text>
+      <view class="page__row"><t-link custom-style="margin-right: 16px" size="small" theme="primary" content="前置图标" prefixIcon="link"></t-link></view>
+      <text class="page__sub">不同主题</text>
       <view class="page__row">
         <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接"></t-link>
         <t-link custom-style="margin-right: 16px" size="small" theme="danger" content="跳转链接"></t-link>
@@ -32,7 +34,7 @@
         <t-link custom-style="margin-right: 16px" size="small" theme="danger" content="跳转链接" :disabled="true"></t-link>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">禁用 / 自定义颜色</text>
+      <text class="page__sub">禁用状态</text>
       <view class="page__row"><t-link custom-style="margin-right: 16px" theme="primary" content="禁用链接" :disabled="true"></t-link><t-link custom-style="margin-right: 16px" content="自定义颜色" color="#d54941"></t-link></view>
       <text class="page__group">03 组件样式</text>
       <text class="page__sub">链接尺寸</text>

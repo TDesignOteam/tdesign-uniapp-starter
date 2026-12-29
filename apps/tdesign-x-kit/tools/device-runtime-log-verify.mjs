@@ -17,6 +17,9 @@ const BASE = 'io.dcloud.uniappx';
 const DEFAULT = [
   'pages/demo/icon/icon', 'pages/demo/loading/loading', 'pages/demo/picker/picker',
   'pages/demo/slider/slider', 'pages/demo/input/input', 'pages/demo/cascader/cascader',
+  'pages/demo/progress/progress', 'pages/demo/badge/badge',
+  'pages/demo/form/form', 'pages/demo/swiper/swiper', 'pages/demo/tabs/tabs', 'pages/demo/avatar/avatar',
+  'pages/demo/popup/popup', 'pages/demo/dialog/dialog', 'pages/demo/date-time-picker/date-time-picker', 'pages/demo/action-sheet/action-sheet',
 ];
 const BAD = /Can't find variable|\[Vue warn\]|Invalid prop|\[plugin:uts\]|ReferenceError|TypeError|Uncaught|is not a function|undefined is not/i;
 

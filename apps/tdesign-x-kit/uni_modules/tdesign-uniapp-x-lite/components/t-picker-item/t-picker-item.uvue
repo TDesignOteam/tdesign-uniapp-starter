@@ -9,6 +9,7 @@
 <script setup lang="uts">
 /** TDesign PickerItem — 单列选项形态（options/format），配合 t-picker 使用。 */
 import { computed, ref } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   options: { type: String, default: '' },
@@ -17,7 +18,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['change']);
 const current = ref<number>(0);
-const optionList = computed<Array<string>>(() => props.options.length > 0 ? props.options.split(',') : []);
+const optionList = computed<Array<string>>(() => splitComma(props.options));
 const rootClass = computed<string>(() => 't-picker-item' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 function optionClass(i: number): string { return 't-picker-item__option' + (i === current.value ? ' t-picker-item__option--active' : ''); }
 function optionTextClass(i: number): string { return 't-picker-item__option-text' + (i === current.value ? ' t-picker-item__option-text--active' : ''); }

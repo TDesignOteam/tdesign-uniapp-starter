@@ -14,6 +14,7 @@
 <script setup lang="uts">
 /** TDesign Form — 表单容器，复用父子范式；data 用逗号串承载，submit/reset/validate 事件链。 */
 import { computed, ref } from 'vue';
+import { propStr } from '../../common/x-kit.uts';
 const props = defineProps({
   rules: { type: String, default: '' },
   submitWithWarningMessage: { type: Boolean, default: false },
@@ -34,14 +35,17 @@ const props = defineProps({
 const emit = defineEmits(['submit', 'reset', 'validate']);
 const actionsClass = computed<string>(() => 't-form__actions' + (props.labelAlign === 'right' ? ' t-form__actions--right' : ''));
 const resetHint = computed<string>(() => '重置方式：' + props.resetType);
-const errorText = computed<string>(() => {
-  const m = props.errorMessage.getString('max');
-  return m == null || m.length === 0 ? '校验已执行' : m;
-});
+const errorText = computed<string>(() => propStr(props.errorMessage as UTSJSONObject, 'max', '校验已执行'));
 const validated = ref<boolean>(false);
 const rootClass = computed<string>(() => 't-form' + (props.submitWithWarningMessage ? ' t-form--warning-submit' : '') + ' t-form--' + props.labelAlign + (props.contentAlign === 'center' ? ' t-form--center' : '') + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
-function onSubmit(): void { validated.value = true; emit('validate', props.data); emit('submit', props.data); }
-function onReset(): void { validated.value = false; emit('reset'); }
+function onSubmit(): void {
+  validated.value = true;
+  const valCtx: UTSJSONObject = { validateResult: props.data };
+  const subCtx: UTSJSONObject = { validateResult: props.data, firstError: '' };
+  emit('validate', valCtx);
+  emit('submit', subCtx);
+}
+function onReset(): void { validated.value = false; const resetCtx: UTSJSONObject = { formData: props.data }; emit('reset', resetCtx); }
 </script>
 
 <style>

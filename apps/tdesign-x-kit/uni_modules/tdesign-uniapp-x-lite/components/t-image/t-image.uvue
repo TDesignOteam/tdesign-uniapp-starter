@@ -32,8 +32,8 @@ const rootClass = computed<string>(() => 't-image' + (props.lazy ? ' t-image--la
 const imageClass = computed<string>(() => 't-image__img t-image__img--' + props.shape);
 const loadingText = computed<string>(() => props.loading === 'default' ? '加载中' : props.loading);
 const errorText = computed<string>(() => props.error === 'default' ? '加载失败' : props.error);
-function onError(): void { failed.value = true; emit('error'); }
-function onLoad(): void { loaded.value = true; emit('load'); }
+function onError(): void { failed.value = true; const errCtx: UTSJSONObject = { e: 'error' }; emit('error', errCtx); }
+function onLoad(): void { loaded.value = true; const loadCtx: UTSJSONObject = { e: 'load' }; emit('load', loadCtx); }
 </script>
 
 <style>

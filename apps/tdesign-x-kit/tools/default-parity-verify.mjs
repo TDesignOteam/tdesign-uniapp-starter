@@ -107,7 +107,7 @@ const eq = rows.filter(r => r.kind === 'equivalent').length;
 const explained = rows.filter(r => r.kind === 'explained').length;
 const acts = rows.filter(r => r.kind === 'actionable');
 const CHECKS = [
-  { id: 'default.comparable', desc: '可比标量默认值样本 ≥ 400', pass: comparable >= 400, got: comparable },
+  { id: 'default.comparable', desc: '可比标量默认值样本 ≥ 406', pass: comparable >= 406, got: comparable },
   { id: 'default.coverage', desc: '同值 + 类型承载等价 + 带原因解释 = 全量', pass: same + eq + explained === comparable, got: `${same} 同值 / ${eq} 等价 / ${explained} 已解释` },
   { id: 'default.actionable', desc: '未解释的可直接修项 = 0', pass: acts.length === 0, got: acts.map(a => `${a.comp}.${a.key}(${a.official}→${a.mine})`).join(', ') || '0' },
 ];

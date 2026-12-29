@@ -22,6 +22,7 @@
 <script setup lang="uts">
 /** TDesign ColorPicker — 系统预设色板形态，复用 t-popup；饱和度色盘在蒸汽模式的等价降级。 */
 import { computed, ref, watch } from 'vue';
+import { propNum } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   value: { type: String, default: '' },
@@ -38,8 +39,7 @@ const props = defineProps({
   customClass: { type: String, default: '' },
 });
 const popupZ = computed<number>(() => {
-  const z = props.popupProps.getNumber('zIndex');
-  return z == null ? 11500 : z;
+  return propNum(props.popupProps as UTSJSONObject, 'zIndex', 11500);
 });
 const emit = defineEmits(['change', 'confirm', 'update:value', 'update:visible', 'close', 'palette-bar-change']);
 const current = ref<string>(props.value.length > 0 ? props.value : props.defaultValue);
@@ -72,13 +72,17 @@ const valueText = computed<string>(() => {
 function swatchClass(i: number): string { return 't-color-picker__swatch' + (swatches.value[i] === current.value ? ' t-color-picker__swatch--active' : ''); }
 function onPick(i: number): void {
   current.value = swatches.value[i];
+  // 官方 35400937d：change/close/palette-bar-change 的 payload 统一为 context 对象
+  const changeCtx: UTSJSONObject = { color: current.value, trigger: 'preset' };
+  const changePayload: UTSJSONObject = { value: current.value, context: changeCtx };
   emit('update:value', current.value);
-  emit('change', current.value);
-  emit('confirm', current.value);
-  emit('palette-bar-change', i);
+  emit('change', changePayload);
+  emit('confirm', changePayload);
+  emit('palette-bar-change', changeCtx);
   if (props.autoClose) emit('update:visible', false);
 }
-function onVisible(v: boolean): void { emit('update:visible', v); if (!v) emit('close'); }
+function onVisible(o: UTSJSONObject): void {
+  const v = o.getBoolean('visible') == true;emit('update:visible', v); if (!v) { const p: UTSJSONObject = { trigger: 'overlay' }; emit('close', p); } }
 </script>
 
 <style>

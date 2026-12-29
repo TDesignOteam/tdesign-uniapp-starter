@@ -26,7 +26,10 @@ function judge(text) {
   const lines = clean(text).split('\n');
   const bad = lines.filter(l => /\[plugin:uts\]|\[plugin:uni:app-uvue-css\]|Invalid selector|Unexpected token|代码编译报错|编译失败|error TS\d+|Cannot find name|is not assignable|has no exported member|Nested type literal|\[vite\].*error/i.test(l));
   const success = /编译成功|已从 uni-app x 项目编译生成鸿蒙项目/.test(clean(text));
-  return { pass: success && bad.length === 0, success, errors: [...new Set(bad)].slice(0, 40) };
+  // 环境缺失（DevEco Studio 未安装 / HBuilderX GUI 退出）与代码错误分开：SKIP 并带原因，不伪造 PASS
+  const miss = clean(text).match(/未检测到鸿蒙工具链[^\n]*|未检测到已打开的HBuilder[^\n]*/);
+  const skip = !success && bad.length === 0 && !!miss;
+  return { pass: success && bad.length === 0, success, skip, reason: skip ? miss[0].trim() : '', errors: [...new Set(bad)].slice(0, 40) };
 }
 
 async function runPlatform(name) {
@@ -80,9 +83,10 @@ for (const name of targets) {
   if (name === 'web') results.push(await runWeb());
   else if (PLATFORMS[name]) results.push(await runPlatform(name));
   const r = results.at(-1);
-  console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.platform.padEnd(13)} ${(r.ms / 1000).toFixed(1)}s  ${r.compiler}  errors=${r.errors.length}${r.timeout ? ' (timeout)' : ''}`);
+  console.log(`${r.skip ? 'SKIP' : (r.pass ? 'PASS' : 'FAIL')} ${r.platform.padEnd(13)} ${(r.ms / 1000).toFixed(1)}s  ${r.compiler}  errors=${r.errors.length}${r.timeout ? ' (timeout)' : ''}${r.reason ? ' | ' + r.reason.slice(0, 90) : ''}`);
   if (r.errors.length) r.errors.slice(0, 6).forEach(e => console.log('   ', e.trim().slice(0, 180)));
 }
-const report = { at: new Date().toISOString(), project: ROOT, results, pass: results.every(r => r.pass) };
+const report = { at: new Date().toISOString(), project: ROOT, results, skipped: results.filter(r => r.skip).map(r => ({ platform: r.platform, reason: r.reason })), pass: results.every(r => r.pass || r.skip) };
 fs.writeFileSync(path.join(OUT, 'multiend.json'), JSON.stringify(report, null, 2));
-console.log(`\n合计 ${results.filter(r => r.pass).length}/${results.length} 端通过 → ${path.join(OUT, 'multiend.json')}`);
+console.log(`\n合计 ${results.filter(r => r.pass).length}/${results.length} 端通过${report.skipped.length ? '，' + report.skipped.length + ' 端跳过（环境缺失）' : ''} → ${path.join(OUT, 'multiend.json')}`);
+process.exit(report.pass ? 0 : 1);

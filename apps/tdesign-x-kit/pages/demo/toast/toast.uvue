@@ -6,14 +6,14 @@
     <view class="page__section">
       <text class="page__label">Toast 轻提示</text>
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础提示：纯文字 / 带图标 / 加载</text>
+      <text class="page__sub">基础提示</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="纯文字提示" @click="showBase"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带图标提示" @click="showColumn"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="加载提示" @click="showLoading"></t-button>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">内置主题：成功 / 警告 / 错误</text>
+      <text class="page__sub">内置主题</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="成功提示" @click="showSuccess"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="警告提示" @click="showWarning"></t-button>
@@ -26,7 +26,7 @@
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="顶部提示" @click="showTop"></t-button>
       </view>
       <text class="page__group">04 手动关闭</text>
-      <text class="page__sub">duration = 0 时常驻，调用 hideToast 关闭</text>
+      <text class="page__sub">手动关闭轻提示</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="常驻提示" @click="showSticky"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="手动关闭" @click="hide"></t-button>

@@ -1,7 +1,7 @@
 <template>
   <view :class="rootClass" :style="rootStyle + '; ' + customStyle" @click.stop="handleTap">
     <image v-if="isImage" class="t-icon__image" :src="name" mode="aspectFit"></image>
-    <text v-else class="t-icon-base" :style="glyphStyle">{{ glyph }}</text>
+    <text v-else-if="glyph.length > 0" class="t-icon-base" :style="glyphStyle">{{ glyph }}</text>
   </view>
 </template>
 

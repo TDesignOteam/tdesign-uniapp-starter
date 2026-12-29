@@ -3,8 +3,8 @@
     <view v-if="showHeader" class="t-table__header">
       <text v-for="(col, i) in columnList" :key="i" :class="headerCellClass(i)">{{ col }}</text>
     </view>
-    <view v-for="(row, r) in rowList" :key="rowKeyOf(r)" :class="rowClass(r)">
-      <text v-for="(cell, c) in row" :key="c" :class="cellClass(r, c)" :style="cellStyle(r, c)">{{ cellText(r, c) }}</text>
+    <view v-for="(row, r) in rowList" :key="rowKeyOf(r)" :class="rowClass(r)" @click="onRowClick(r)">
+      <text v-for="(cell, c) in row" :key="c" :class="cellClass(r, c)" :style="cellStyle(r, c)" @click="onCellClick(r, c)">{{ cellText(r, c) }}</text>
     </view>
     <text v-if="summaryText.length > 0" class="t-table__footer">{{ summaryText }}</text>
     <text v-if="rowList.length === 0" class="t-table__empty">{{ emptyText }}</text>
@@ -15,6 +15,7 @@
 <script setup lang="uts">
 /** TDesign Table — 官方 columns/data 为对象数组 + 虚拟滚动；UTS 下用逗号/分号串承载并逐格渲染。 */
 import { computed } from 'vue';
+import { splitComma, splitSemi, touchX, touchY, touchChangedX, propStr } from '../../common/x-kit.uts';
 const props = defineProps({
   customStyle: { type: String, default: '' },
   columns: { type: String, default: '' },
@@ -37,7 +38,16 @@ const props = defineProps({
   loadingProps: { type: Object, default: (): UTSJSONObject => ({}) },
   customClass: { type: String, default: '' },
 });
-const columnList = computed<Array<string>>(() => props.columns.length === 0 ? [] : props.columns.split(','));
+const emit = defineEmits(['row-click', 'cell-click']);
+function onRowClick(r: number): void {
+  const rowCtx: UTSJSONObject = { row: rowList.value[r].join(','), index: r };
+  emit('row-click', rowCtx);
+}
+function onCellClick(r: number, c: number): void {
+  const cellCtx: UTSJSONObject = { row: rowList.value[r].join(','), col: c < columnList.value.length ? columnList.value[c] : '', rowIndex: r, colIndex: c };
+  emit('cell-click', cellCtx);
+}
+const columnList = computed<Array<string>>(() => splitComma(props.columns));
 const rowList = computed<Array<Array<string>>>(() => {
   const out: Array<Array<string>> = [];
   if (props.data.length === 0) return out;
@@ -49,10 +59,7 @@ const rowList = computed<Array<Array<string>>>(() => {
   return out;
 });
 const emptyText = computed<string>(() => props.empty.length > 0 ? props.empty : '暂无数据');
-const loadingText = computed<string>(() => {
-  const t = props.loadingProps.getString('text');
-  return t == null || t.length === 0 ? '加载中' : t;
-});
+const loadingText = computed<string>(() => propStr(props.loadingProps as UTSJSONObject, 'text', '加载中'));
 function rowKeyOf(r: number): string { return props.rowKey + '-' + r.toString(); }
 function isFixedRow(r: number): boolean {
   if (props.fixedRows.length === 0) return false;
