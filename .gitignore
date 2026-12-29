@@ -9,3 +9,7 @@ apps/*/node_modules
 apps/*/dist/
 apps/*/unpackage/
 apps/*/.DS_Store
+
+# x-kit 验收脚本写入上级目录的本地报告与工作副本
+apps/PAGES-REPORT.md
+apps/ui-loop-work/
