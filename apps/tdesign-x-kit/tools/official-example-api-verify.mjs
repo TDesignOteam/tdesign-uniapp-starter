@@ -3,7 +3,7 @@
 import { runCdp } from './cdp-harness.mjs';
 const U = k => `http://localhost:5173/#/pages/demo/${k}/${k}`;
 await runCdp({ url: U('swiper'), port: 9551, title: '官方示例 API 行为门禁', file: 'official-example-api.json',
-async fn({ evaluate, click, waitPage, sleep, check }) {
+async fn({ evaluate, click, waitPage, sleep, check, send }) {
   const status = () => evaluate(`(document.querySelector('.page__status')?.textContent || '').trim()`);
 
   // swiper: navigation 对象形态（dots / dots-bar / fraction / controls / none）
@@ -93,6 +93,17 @@ async fn({ evaluate, click, waitPage, sleep, check }) {
   await click('.t-button', 0, '可移动悬浮按钮');
   const fd = await evaluate(`document.querySelectorAll('.t-draggable').length`);
   check('officialApi.fab.draggable', fd === 1, fd, 'draggable=all 启用悬浮按钮拖拽包裹');
+  // 真实手势：fixed 包裹必须有尺寸且 touchmove 能产生位移（防双重定位导致拖不动）
+  const fr = await evaluate(`(() => { const e=document.querySelector('.t-draggable--fab'); if(!e)return null; const r=e.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),w:+r.width.toFixed(1),h:+r.height.toFixed(1)}; })()`);
+  if (fr) {
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: fr.x, y: fr.y, id: 1 }] });
+    for (let k = 1; k <= 5; k++) { await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: fr.x + k * 12, y: fr.y + k * 8, id: 1 }] }); await sleep(60); }
+    await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(250);
+  }
+  const ft = await evaluate(`(() => { const e=document.querySelector('.t-draggable--fab'); return e ? getComputedStyle(e).transform : ''; })()`);
+  check('officialApi.fab.dragMove', !!fr && fr.w > 0 && fr.h > 0 && /matrix\(1, 0, 0, 1, 60, 40\)/.test(ft),
+    `${fr ? fr.w + 'x' + fr.h : 'null'} / ${ft}`, 'touchmove 手势让固定悬浮按钮产生真实位移');
 
   // skeleton: rowCol 宫格骨架
   await waitPage(U('skeleton'));

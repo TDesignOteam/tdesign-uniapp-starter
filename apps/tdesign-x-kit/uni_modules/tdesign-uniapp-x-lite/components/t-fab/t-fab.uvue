@@ -1,6 +1,6 @@
 <template>
-  <t-draggable v-if="draggable.length > 0" :custom-style="rootStyle" :direction="dragDirection" @start="onDragStart" @end="onDragEnd">
-    <view class="t-fab" @click="handleTap">
+  <t-draggable v-if="draggable.length > 0" custom-class="t-draggable--fab" :custom-style="rootStyle" :direction="dragDirection" @start="onDragStart" @end="onDragEnd">
+    <view class="t-fab t-fab--draggable" @click="handleTap">
       <t-button :class="buttonClass" theme="primary" shape="circle" size="large" :icon="icon" :content="text" custom-style="color: #ffffff;" @click="handleTap"></t-button>
     </view>
   </t-draggable>
@@ -12,7 +12,7 @@
 <script setup lang="uts">
 /**
  * TDesign Fab — 按 fab.vue / fab.less 与 _example/base 重写基础悬浮按钮形态。
- * 官方 draggable/yBounds 依赖手势与 movable-view，UTS 严格模式下单独演进；
+ * 官方 draggable/yBounds 由 t-draggable 的 TouchEvent 位移等价承载；
  * 本版保留 fixed 定位（默认 right:16px;bottom:32px）、icon/text、buttonProps 透传的主要字段与 click。
  */
 import { computed } from 'vue';
@@ -34,13 +34,16 @@ const dragDirection = computed<string>(() => {
   return 'all';
 });
 function onDragStart(): void { emit('drag-start'); }
-function onDragEnd(v: number): void { emit('drag-end', v); }
+function onDragEnd(o: UTSJSONObject): void { emit('drag-end', o); }
 const buttonClass = computed<string>(() => 't-fab__button' + (props.customClass.length > 0 ? ' ' + props.customClass : ''));
 function handleTap(): void { emit('click', { e: 'click' } as UTSJSONObject); }
 </script>
 
 <style>
+/* 拖拽模式下外层 t-draggable--fab 负责 fixed 定位，内层不能再用 fixed（否则双重定位到视口外） */
+.t-draggable--fab { position: fixed; }
 .t-fab { position: fixed; }
+.t-fab--draggable { position: relative; }
 .t-fab__button { width: 96rpx; height: 96rpx; }
 /* #ifdef WEB */
 .t-fab__button { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); }

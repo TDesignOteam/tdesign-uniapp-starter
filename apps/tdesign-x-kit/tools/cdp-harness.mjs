@@ -69,7 +69,7 @@ export async function runCdp({ url, port = 9500, title, file, fn }) {
     await send('Page.enable'); await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await waitPage(url);
-    await fn({ evaluate, clickAt, click, type, setViewport, waitPage, sleep, check });
+    await fn({ evaluate, clickAt, click, type, setViewport, waitPage, sleep, check, send });
   } catch (e) {
     check('cdp.runtime', false, String(e.message || e), 'CDP 执行无异常');
   } finally { try { chrome.kill('SIGTERM'); } catch { /* ignore */ } }

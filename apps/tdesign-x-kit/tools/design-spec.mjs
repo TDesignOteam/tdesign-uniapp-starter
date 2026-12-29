@@ -61,7 +61,7 @@ export const SPEC = [
   { id: 'input.control', sel: '.t-input__control', prop: 'font-size', want: '32rpx', token: '@input-placeholder-text-font = @font-body-large', optional: true },
   { id: 'textarea.control', sel: '.t-textarea__control', prop: 'font-size', want: '32rpx', token: '@textarea-text-font = @font-body-large', optional: true },
   { id: 'swiper.radius', sel: '.t-swiper', prop: 'border-radius', want: '18rpx', token: '@swiper-radius = @radius-large', optional: true },
-  { id: 'draggable.relative', sel: '.t-draggable', prop: 'position', want: 'relative', token: 'draggable.less position: relative', optional: true },
+  { id: 'draggable.relative', sel: '.t-draggable:not(.t-draggable--fab)', prop: 'position', want: 'relative', token: 'draggable.less position: relative', optional: true },
   { id: 'slider.bar', sel: '.t-slider__bar', prop: 'height', want: '8rpx', token: '@slider-bar-height', optional: true },
   { id: 'slider.dot', sel: '.t-slider__dot', prop: 'width', want: '40rpx', token: '@slider-dot-size', optional: true },
   { id: 'pull.text', sel: '.t-pull-down-refresh__text', prop: 'font-size', want: '24rpx', token: 'pull-down-refresh.less &__text', optional: true },

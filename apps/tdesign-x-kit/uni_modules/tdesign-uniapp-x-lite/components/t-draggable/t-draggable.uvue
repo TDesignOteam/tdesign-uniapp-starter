@@ -1,5 +1,5 @@
 <template>
-  <view :class="rootClass" :style="itemStyle" @touchstart="onStart" @touchmove="onMove" @touchend="onEnd" @click="onTap">
+  <view :class="rootClass" :style="itemStyle" @touchstart="onStart" @touchmove.stop="onMove" @touchend="onEnd" @click="onTap">
     <slot></slot>
   </view>
 </template>
@@ -39,13 +39,11 @@ function onMove(e: TouchEvent): void {
   emit('move', moveCtx);
 }
 function onEnd(): void { const endCtx: UTSJSONObject = { x: x.value, y: y.value }; emit('end', endCtx); }
-// 鼠标/预览路径：点击一次产生可见位移
+// 鼠标/预览路径：只走事件闭环，不制造假位移（真实位移由 touchmove 提供）
 function onTap(): void {
   if (Date.now() - lastTouch < 500) return;
   const startCtx: UTSJSONObject = { startX: x.value, startY: y.value };
   emit('start', startCtx);
-  if (props.direction !== 'vertical') x.value = x.value + 12;
-  if (props.direction !== 'horizontal') y.value = y.value + 12;
   const moveCtx: UTSJSONObject = { x: x.value, y: y.value };
   emit('move', moveCtx);
   const tapEndCtx: UTSJSONObject = { x: x.value, y: y.value };
