@@ -1,5 +1,5 @@
 <template>
-  <t-demo-page title="Popover 气泡" desc="用于点击触发元素后展示简短说明。" :section="false">
+  <t-demo-page title="Popover 弹出气泡" desc="用于点击触发元素后展示简短说明。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础气泡 / 不同方向</text>

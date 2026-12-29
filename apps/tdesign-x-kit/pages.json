@@ -15,236 +15,236 @@
 		{
 			"path": "pages/demo/button/button",
 			"style": {
-				"navigationBarTitleText": "Button 按钮"
+				"navigationBarTitleText": "Button"
 			}
 		},
 		{
 			"path": "pages/demo/tag/tag",
 			"style": {
-				"navigationBarTitleText": "Tag 标签"
+				"navigationBarTitleText": "Tag"
 			}
 		},
 		{
 			"path": "pages/demo/badge/badge",
 			"style": {
-				"navigationBarTitleText": "Badge 徽标"
+				"navigationBarTitleText": "Badge"
 			}
 		},
 		{
 			"path": "pages/demo/divider/divider",
 			"style": {
-				"navigationBarTitleText": "Divider 分割线"
+				"navigationBarTitleText": "Divider"
 			}
 		},
 		{
 			"path": "pages/demo/cell/cell",
 			"style": {
-				"navigationBarTitleText": "Cell 单元格"
+				"navigationBarTitleText": "Cell"
 			}
 		},
 		{
 			"path": "pages/demo/switch/switch",
 			"style": {
-				"navigationBarTitleText": "Switch 开关"
+				"navigationBarTitleText": "Switch"
 			}
 		},
 		{
 			"path": "pages/demo/title/title",
 			"style": {
-				"navigationBarTitleText": "Title 标题"
+				"navigationBarTitleText": "Typography"
 			}
 		},
 		{
 			"path": "pages/demo/text/text",
 			"style": {
-				"navigationBarTitleText": "Text 文本"
+				"navigationBarTitleText": "Typography"
 			}
 		},
 		{
 			"path": "pages/demo/progress/progress",
 			"style": {
-				"navigationBarTitleText": "Progress 进度条"
+				"navigationBarTitleText": "Progress"
 			}
 		},
 		{
 			"path": "pages/demo/link/link",
 			"style": {
-				"navigationBarTitleText": "Link 链接"
+				"navigationBarTitleText": "Link"
 			}
 		},
 		{
 			"path": "pages/demo/loading/loading",
 			"style": {
-				"navigationBarTitleText": "Loading 加载"
+				"navigationBarTitleText": "Loading"
 			}
 		},
 		{
 			"path": "pages/demo/check-tag/check-tag",
 			"style": {
-				"navigationBarTitleText": "CheckTag 可选标签"
+				"navigationBarTitleText": "CheckTag"
 			}
 		},
 		{
 			"path": "pages/demo/overlay/overlay",
 			"style": {
-				"navigationBarTitleText": "Overlay 遮罩层"
+				"navigationBarTitleText": "Overlay"
 			}
 		},
 		{
 			"path": "pages/demo/row/row",
 			"style": {
-				"navigationBarTitleText": "Row 行布局"
+				"navigationBarTitleText": "Layout"
 			}
 		},
 		{
 			"path": "pages/demo/col/col",
 			"style": {
-				"navigationBarTitleText": "Col 列布局"
+				"navigationBarTitleText": "Layout"
 			}
 		},
 		{
 			"path": "pages/demo/cell-group/cell-group",
 			"style": {
-				"navigationBarTitleText": "CellGroup 分组"
+				"navigationBarTitleText": "cell-group 组合单元格"
 			}
 		},
 		{
 			"path": "pages/demo/empty/empty",
 			"style": {
-				"navigationBarTitleText": "Empty 空状态"
+				"navigationBarTitleText": "Empty"
 			}
 		},
 		{
 			"path": "pages/demo/footer/footer",
 			"style": {
-				"navigationBarTitleText": "Footer 页脚"
+				"navigationBarTitleText": "Footer"
 			}
 		},
 		{
 			"path": "pages/demo/result/result",
 			"style": {
-				"navigationBarTitleText": "Result 结果"
+				"navigationBarTitleText": "Result"
 			}
 		},
 		{
 			"path": "pages/demo/icon/icon",
 			"style": {
-				"navigationBarTitleText": "Icon 图标"
+				"navigationBarTitleText": "Icon"
 			}
 		},
 		{
 			"path": "pages/demo/segmented/segmented",
 			"style": {
-				"navigationBarTitleText": "Segmented 分段控制器"
+				"navigationBarTitleText": "Segmented"
 			}
 		},
 		{
 			"path": "pages/demo/transition/transition",
 			"style": {
-				"navigationBarTitleText": "Transition 过渡"
+				"navigationBarTitleText": "Transition"
 			}
 		},
 		{
 			"path": "pages/demo/popup/popup",
 			"style": {
-				"navigationBarTitleText": "Popup 弹出层"
+				"navigationBarTitleText": "Popup"
 			}
 		},
 		{
 			"path": "pages/demo/toast/toast",
 			"style": {
-				"navigationBarTitleText": "Toast 轻提示"
+				"navigationBarTitleText": "Toast"
 			}
 		},
 		{
 			"path": "pages/demo/stepper/stepper",
 			"style": {
-				"navigationBarTitleText": "Stepper 步进器"
+				"navigationBarTitleText": "Stepper"
 			}
 		},
 		{
 			"path": "pages/demo/back-top/back-top",
 			"style": {
-				"navigationBarTitleText": "BackTop 返回顶部"
+				"navigationBarTitleText": "BackTop"
 			}
 		},
 		{
 			"path": "pages/demo/fab/fab",
 			"style": {
-				"navigationBarTitleText": "Fab 悬浮按钮"
+				"navigationBarTitleText": "Fab"
 			}
 		},
 		{
 			"path": "pages/demo/action-sheet/action-sheet",
 			"style": {
-				"navigationBarTitleText": "ActionSheet 动作面板"
+				"navigationBarTitleText": "ActionSheet"
 			}
 		},
 		{
 			"path": "pages/demo/rate/rate",
 			"style": {
-				"navigationBarTitleText": "Rate 评分"
+				"navigationBarTitleText": "Rate"
 			}
 		},
-		{ "path": "pages/demo/checkbox/checkbox", "style": { "navigationBarTitleText": "Checkbox 多选框" } },
-		{ "path": "pages/demo/checkbox-group/checkbox-group", "style": { "navigationBarTitleText": "CheckboxGroup 多选框组" } },
-		{ "path": "pages/demo/radio/radio", "style": { "navigationBarTitleText": "Radio 单选框" } },
-		{ "path": "pages/demo/radio-group/radio-group", "style": { "navigationBarTitleText": "RadioGroup 单选框组" } },
-		{ "path": "pages/demo/steps/steps", "style": { "navigationBarTitleText": "Steps 步骤条" } },
-		{ "path": "pages/demo/step-item/step-item", "style": { "navigationBarTitleText": "StepItem 步骤项" } },
-		{ "path": "pages/demo/grid/grid", "style": { "navigationBarTitleText": "Grid 宫格" } },
-		{ "path": "pages/demo/grid-item/grid-item", "style": { "navigationBarTitleText": "GridItem 宫格项" } },
-		{ "path": "pages/demo/drawer/drawer", "style": { "navigationBarTitleText": "Drawer 抽屉" } },
-		{ "path": "pages/demo/popover/popover", "style": { "navigationBarTitleText": "Popover 气泡" } },
-		{ "path": "pages/demo/skeleton/skeleton", "style": { "navigationBarTitleText": "Skeleton 骨架屏" } },
-		{ "path": "pages/demo/count-down/count-down", "style": { "navigationBarTitleText": "CountDown 倒计时" } },
-		{ "path": "pages/demo/notice-bar/notice-bar", "style": { "navigationBarTitleText": "NoticeBar 公告栏" } },
-		{ "path": "pages/demo/avatar/avatar", "style": { "navigationBarTitleText": "Avatar 头像" } },
-		{ "path": "pages/demo/swipe-cell/swipe-cell", "style": { "navigationBarTitleText": "SwipeCell 滑动单元格" } },
-		{ "path": "pages/demo/slider/slider", "style": { "navigationBarTitleText": "Slider 滑块" } },
-		{ "path": "pages/demo/pull-down-refresh/pull-down-refresh", "style": { "navigationBarTitleText": "PullDownRefresh 下拉刷新" } },
-		{ "path": "pages/demo/swiper/swiper", "style": { "navigationBarTitleText": "Swiper 轮播" } },
-		{ "path": "pages/demo/draggable/draggable", "style": { "navigationBarTitleText": "Draggable 拖拽" } },
-		{ "path": "pages/demo/search/search", "style": { "navigationBarTitleText": "Search 搜索框" } },
-		{ "path": "pages/demo/input/input", "style": { "navigationBarTitleText": "Input 输入框" } },
-		{ "path": "pages/demo/textarea/textarea", "style": { "navigationBarTitleText": "Textarea 多行输入框" } },
-		{ "path": "pages/demo/tabs/tabs", "style": { "navigationBarTitleText": "Tabs 选项卡" } },
-		{ "path": "pages/demo/tab-panel/tab-panel", "style": { "navigationBarTitleText": "TabPanel 选项卡面板" } },
-		{ "path": "pages/demo/dropdown-menu/dropdown-menu", "style": { "navigationBarTitleText": "DropdownMenu 下拉菜单" } },
-		{ "path": "pages/demo/dropdown-item/dropdown-item", "style": { "navigationBarTitleText": "DropdownItem 下拉菜单项" } },
-		{ "path": "pages/demo/side-bar/side-bar", "style": { "navigationBarTitleText": "SideBar 侧边栏" } },
-		{ "path": "pages/demo/side-bar-item/side-bar-item", "style": { "navigationBarTitleText": "SideBarItem 侧边栏项" } },
-		{ "path": "pages/demo/calendar/calendar", "style": { "navigationBarTitleText": "Calendar 日历" } },
-		{ "path": "pages/demo/image/image", "style": { "navigationBarTitleText": "Image 图片" } },
-		{ "path": "pages/demo/message/message", "style": { "navigationBarTitleText": "Message 消息通知" } },
-		{ "path": "pages/demo/comment/comment", "style": { "navigationBarTitleText": "Comment 评论" } },
-		{ "path": "pages/demo/form/form", "style": { "navigationBarTitleText": "Form 表单" } },
-		{ "path": "pages/demo/form-item/form-item", "style": { "navigationBarTitleText": "FormItem 表单项" } },
-		{ "path": "pages/demo/picker/picker", "style": { "navigationBarTitleText": "Picker 选择器" } },
-		{ "path": "pages/demo/picker-item/picker-item", "style": { "navigationBarTitleText": "PickerItem 选择器列" } },
-		{ "path": "pages/demo/date-time-picker/date-time-picker", "style": { "navigationBarTitleText": "DateTimePicker 时间选择器" } },
-		{ "path": "pages/demo/qrcode/qrcode", "style": { "navigationBarTitleText": "QRCode 二维码" } },
-		{ "path": "pages/demo/watermark/watermark", "style": { "navigationBarTitleText": "Watermark 水印" } },
-		{ "path": "pages/demo/indexes/indexes", "style": { "navigationBarTitleText": "Indexes 索引" } },
-		{ "path": "pages/demo/cascader/cascader", "style": { "navigationBarTitleText": "Cascader 级联选择器" } },
-		{ "path": "pages/demo/tree-select/tree-select", "style": { "navigationBarTitleText": "TreeSelect 树形选择" } },
-		{ "path": "pages/demo/color-picker/color-picker", "style": { "navigationBarTitleText": "ColorPicker 颜色选择器" } },
-		{ "path": "pages/demo/image-viewer/image-viewer", "style": { "navigationBarTitleText": "ImageViewer 图片预览" } },
-		{ "path": "pages/demo/indexes-anchor/indexes-anchor", "style": { "navigationBarTitleText": "IndexesAnchor 索引锚点" } },
-		{ "path": "pages/demo/paragraph/paragraph", "style": { "navigationBarTitleText": "Typography 排版" } },
-		{ "path": "pages/demo/config-provider/config-provider", "style": { "navigationBarTitleText": "ConfigProvider 全局特性配置" } },
-		{ "path": "pages/demo/sticky/sticky", "style": { "navigationBarTitleText": "Sticky 吸顶容器" } },
-		{ "path": "pages/demo/collapse/collapse", "style": { "navigationBarTitleText": "Collapse 折叠面板" } },
-		{ "path": "pages/demo/tab-bar/tab-bar", "style": { "navigationBarTitleText": "TabBar 标签栏" } },
-		{ "path": "pages/demo/navbar/navbar", "style": { "navigationBarTitleText": "NavBar 导航栏" } },
-		{ "path": "pages/demo/table/table", "style": { "navigationBarTitleText": "Table 表格" } },
-		{ "path": "pages/demo/dialog/dialog", "style": { "navigationBarTitleText": "Dialog 对话框" } },
-		{ "path": "pages/demo/guide/guide", "style": { "navigationBarTitleText": "Guide 引导" } },
-		{ "path": "pages/demo/upload/upload", "style": { "navigationBarTitleText": "Upload 上传" } },
-		{ "path": "pages/demo/avatar-group/avatar-group", "style": { "navigationBarTitleText": "AvatarGroup 头像组" } },
-		{ "path": "pages/demo/collapse-panel/collapse-panel", "style": { "navigationBarTitleText": "CollapsePanel 折叠面板项" } },
-		{ "path": "pages/demo/swiper-nav/swiper-nav", "style": { "navigationBarTitleText": "SwiperNav 轮播导航" } },
-		{ "path": "pages/demo/tab-bar-item/tab-bar-item", "style": { "navigationBarTitleText": "TabBarItem 标签栏项" } }
+		{ "path": "pages/demo/checkbox/checkbox", "style": { "navigationBarTitleText": "Checkbox" } },
+		{ "path": "pages/demo/checkbox-group/checkbox-group", "style": { "navigationBarTitleText": "CheckboxGroup" } },
+		{ "path": "pages/demo/radio/radio", "style": { "navigationBarTitleText": "Radio" } },
+		{ "path": "pages/demo/radio-group/radio-group", "style": { "navigationBarTitleText": "RadioGroup" } },
+		{ "path": "pages/demo/steps/steps", "style": { "navigationBarTitleText": "Steps" } },
+		{ "path": "pages/demo/step-item/step-item", "style": { "navigationBarTitleText": "StepItem" } },
+		{ "path": "pages/demo/grid/grid", "style": { "navigationBarTitleText": "Grid" } },
+		{ "path": "pages/demo/grid-item/grid-item", "style": { "navigationBarTitleText": "GridItem" } },
+		{ "path": "pages/demo/drawer/drawer", "style": { "navigationBarTitleText": "Drawer" } },
+		{ "path": "pages/demo/popover/popover", "style": { "navigationBarTitleText": "Popover" } },
+		{ "path": "pages/demo/skeleton/skeleton", "style": { "navigationBarTitleText": "Skeleton" } },
+		{ "path": "pages/demo/count-down/count-down", "style": { "navigationBarTitleText": "CountDown" } },
+		{ "path": "pages/demo/notice-bar/notice-bar", "style": { "navigationBarTitleText": "NoticeBar" } },
+		{ "path": "pages/demo/avatar/avatar", "style": { "navigationBarTitleText": "Avatar" } },
+		{ "path": "pages/demo/swipe-cell/swipe-cell", "style": { "navigationBarTitleText": "SwipeCell" } },
+		{ "path": "pages/demo/slider/slider", "style": { "navigationBarTitleText": "Slider" } },
+		{ "path": "pages/demo/pull-down-refresh/pull-down-refresh", "style": { "navigationBarTitleText": "PullDownRefresh" } },
+		{ "path": "pages/demo/swiper/swiper", "style": { "navigationBarTitleText": "Swiper" } },
+		{ "path": "pages/demo/draggable/draggable", "style": { "navigationBarTitleText": "Draggable" } },
+		{ "path": "pages/demo/search/search", "style": { "navigationBarTitleText": "Search" } },
+		{ "path": "pages/demo/input/input", "style": { "navigationBarTitleText": "Input" } },
+		{ "path": "pages/demo/textarea/textarea", "style": { "navigationBarTitleText": "Textarea" } },
+		{ "path": "pages/demo/tabs/tabs", "style": { "navigationBarTitleText": "Tabs" } },
+		{ "path": "pages/demo/tab-panel/tab-panel", "style": { "navigationBarTitleText": "TabPanel" } },
+		{ "path": "pages/demo/dropdown-menu/dropdown-menu", "style": { "navigationBarTitleText": "DropdownMenu" } },
+		{ "path": "pages/demo/dropdown-item/dropdown-item", "style": { "navigationBarTitleText": "DropdownItem" } },
+		{ "path": "pages/demo/side-bar/side-bar", "style": { "navigationBarTitleText": "SideBar" } },
+		{ "path": "pages/demo/side-bar-item/side-bar-item", "style": { "navigationBarTitleText": "SideBarItem" } },
+		{ "path": "pages/demo/calendar/calendar", "style": { "navigationBarTitleText": "Calendar" } },
+		{ "path": "pages/demo/image/image", "style": { "navigationBarTitleText": "Image" } },
+		{ "path": "pages/demo/message/message", "style": { "navigationBarTitleText": "Message" } },
+		{ "path": "pages/demo/comment/comment", "style": { "navigationBarTitleText": "Comment" } },
+		{ "path": "pages/demo/form/form", "style": { "navigationBarTitleText": "Form" } },
+		{ "path": "pages/demo/form-item/form-item", "style": { "navigationBarTitleText": "FormItem" } },
+		{ "path": "pages/demo/picker/picker", "style": { "navigationBarTitleText": "Picker" } },
+		{ "path": "pages/demo/picker-item/picker-item", "style": { "navigationBarTitleText": "PickerItem" } },
+		{ "path": "pages/demo/date-time-picker/date-time-picker", "style": { "navigationBarTitleText": "DateTimePicker" } },
+		{ "path": "pages/demo/qrcode/qrcode", "style": { "navigationBarTitleText": "QRCode" } },
+		{ "path": "pages/demo/watermark/watermark", "style": { "navigationBarTitleText": "Watermark" } },
+		{ "path": "pages/demo/indexes/indexes", "style": { "navigationBarTitleText": "Indexes" } },
+		{ "path": "pages/demo/cascader/cascader", "style": { "navigationBarTitleText": "Cascader" } },
+		{ "path": "pages/demo/tree-select/tree-select", "style": { "navigationBarTitleText": "TreeSelect" } },
+		{ "path": "pages/demo/color-picker/color-picker", "style": { "navigationBarTitleText": "ColorPicker" } },
+		{ "path": "pages/demo/image-viewer/image-viewer", "style": { "navigationBarTitleText": "ImageViewer" } },
+		{ "path": "pages/demo/indexes-anchor/indexes-anchor", "style": { "navigationBarTitleText": "IndexesAnchor" } },
+		{ "path": "pages/demo/paragraph/paragraph", "style": { "navigationBarTitleText": "Typography" } },
+		{ "path": "pages/demo/config-provider/config-provider", "style": { "navigationBarTitleText": "ConfigProvider" } },
+		{ "path": "pages/demo/sticky/sticky", "style": { "navigationBarTitleText": "Sticky" } },
+		{ "path": "pages/demo/collapse/collapse", "style": { "navigationBarTitleText": "Collapse" } },
+		{ "path": "pages/demo/tab-bar/tab-bar", "style": { "navigationBarTitleText": "TabBar" } },
+		{ "path": "pages/demo/navbar/navbar", "style": { "navigationBarTitleText": "NavBar" } },
+		{ "path": "pages/demo/table/table", "style": { "navigationBarTitleText": "Table" } },
+		{ "path": "pages/demo/dialog/dialog", "style": { "navigationBarTitleText": "Dialog" } },
+		{ "path": "pages/demo/guide/guide", "style": { "navigationBarTitleText": "Guide" } },
+		{ "path": "pages/demo/upload/upload", "style": { "navigationBarTitleText": "Upload" } },
+		{ "path": "pages/demo/avatar-group/avatar-group", "style": { "navigationBarTitleText": "AvatarGroup" } },
+		{ "path": "pages/demo/collapse-panel/collapse-panel", "style": { "navigationBarTitleText": "CollapsePanel" } },
+		{ "path": "pages/demo/swiper-nav/swiper-nav", "style": { "navigationBarTitleText": "SwiperNav" } },
+		{ "path": "pages/demo/tab-bar-item/tab-bar-item", "style": { "navigationBarTitleText": "TabBarItem" } }
 		],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

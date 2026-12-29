@@ -1,5 +1,5 @@
 <template>
-  <t-demo-page title="SwipeCell 滑动单元格" desc="用于展示可左右滑动露出操作项的列表项。" :section="false">
+  <t-demo-page title="SwipeCell 滑动操作" desc="用于展示可左右滑动露出操作项的列表项。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">左右滑操作</text>

@@ -94,21 +94,22 @@ for (const p of comps) {
   else issues.push(`${path.relative(ROOT, p)}: 模板未绑定 customStyle`);
 }
 
-// navbar 标题与页面大标题一致性（row/col 用官方 "Layout 布局"、text/title 用 "Typography 排版" 聚合页名，属合理例外）
-const pj = JSON.parse(fs.readFileSync(path.join(ROOT, 'pages.json'), 'utf8'));
-const nav = new Map(pj.pages.map(p => [p.path, (p.style && p.style.navigationBarTitleText) || '']));
-const AGGREGATE = new Set(['pages/demo/row/row', 'pages/demo/col/col', 'pages/demo/text/text', 'pages/demo/title/title', 'pages/showcase/showcase']);
+// 页面大标题与官方 t-demo-header title 对账（navbar 英文组件名由 demo-shell-verify 单独对账）
+const OFF = '/Users/guowangyang/Documents/github/1.tdesign/tdesign-miniprogram/packages/uniapp-components';
 for (const p of pages) {
   const rel = path.relative(ROOT, p).replace(/\\/g, '/');
-  const key = rel.replace(/\.uvue$/, '');
-  if (AGGREGATE.has(key) || !nav.has(key)) continue;
+  const c = path.basename(path.dirname(p));
+  const of = path.join(OFF, c, '_example', c + '.vue');
+  if (!fs.existsSync(of)) continue; // 附属/聚合页无官方示例，跳过
+  const om = fs.readFileSync(of, 'utf8').match(/<t-demo-header[^>]*\btitle="([^"]+)"/);
+  if (!om) continue;
   const s = read(p);
   const m = s.match(/<t-demo-page[^>]*\btitle="([^"]+)"/) || s.match(/<text class="page__title">([^<]+)<\/text>/);
-  if (m && nav.get(key) !== m[1].trim()) issues.push(`navbar: ${rel}「${nav.get(key)}」与页面标题「${m[1].trim()}」不一致`);
+  if (m && om[1] !== m[1].trim()) issues.push(`navbar: ${rel}官方 header「${om[1]}」与页面标题「${m[1].trim()}」不一致`);
 }
 
 const CHECKS = [
-  { id: 'demo.layout.title-consistency', desc: 'navbar 标题与页面大标题一致（官方聚合页名除外）',
+  { id: 'demo.layout.title-consistency', desc: '页面大标题与官方 t-demo-header title 一致（附属页跳过）',
     pass: !issues.some(i => i.startsWith('navbar: ')), got: issues.filter(i => i.startsWith('navbar: ')).length + ' 处不一致' },
   { id: 'demo.layout.rules', desc: `${pages.length} 页 × ${EXPECT.length} 类公共样式全部符合官方间距令牌`,
     pass: !issues.some(i => /缺少|gap 属性/.test(i)), got: issues.filter(i => /缺少|gap 属性/.test(i)).length + ' 处不符' },

@@ -1,5 +1,5 @@
 <template>
-  <t-demo-page title="Swiper 轮播" desc="用于循环展示一组图片或内容。" :section="false">
+  <t-demo-page title="Swiper 轮播图" desc="用于循环展示一组图片或内容。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础轮播 / 自动播放</text>
