@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">PullDownRefresh 下拉刷新</text>
-    <text class="page__desc">用于页面顶部的下拉刷新交互。</text>
-    <text class="page__notice">PullDownRefresh · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">PullDownRefresh 下拉刷新</text>
+  <t-demo-page title="PullDownRefresh 下拉刷新" desc="用于页面顶部的下拉刷新交互。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">下拉内容区查看 4 段提示语</text>
       <t-pull-down-refresh custom-style="margin-right: 16px; height: 120px;" @refresh="onRefresh" @scroll="onScroll" loading-texts="下拉刷新,松手刷新,正在刷新,刷新完成" :default-value="true" :loading-props="loadingCfg">
@@ -18,7 +14,7 @@
       </t-pull-down-refresh>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

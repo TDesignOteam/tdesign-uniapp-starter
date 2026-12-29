@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">DropdownItem 下拉菜单项</text>
-    <text class="page__desc">下拉菜单中的单个选项分组。</text>
-    <text class="page__notice">DropdownItem · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">DropdownItem 下拉菜单项</text>
+  <t-demo-page title="DropdownItem 下拉菜单项" desc="下拉菜单中的单个选项分组。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">单选项 / 默认值</text>
       <t-dropdown-item custom-style="margin-right: 16px" label="排序方式" options="综合,销量,价格" @change="onChange"></t-dropdown-item>
@@ -14,7 +10,7 @@
       <t-dropdown-item custom-style="margin-right: 16px" label="禁用项" options="不可选一,不可选二" :disabled="true"></t-dropdown-item>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

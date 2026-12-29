@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">ConfigProvider 全局特性配置</text>
-    <text class="page__desc">全局特性配置包含各个组件的文本语言配置及其他通用配置。</text>
-    <text class="page__notice">ConfigProvider · 渲染框架支持情况：WebView、Skyline</text>
-    <view class="page__section">
-      <text class="page__label">ConfigProvider 全局特性配置</text>
+  <t-demo-page title="ConfigProvider 全局特性配置" desc="全局特性配置包含各个组件的文本语言配置及其他通用配置。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 配置示例</text>
       <text class="page__sub">Upload</text>
       <view class="page__row">
@@ -20,7 +16,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

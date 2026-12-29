@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Layout 布局</text>
-    <text class="page__desc">以规则的网格阵列来指导和规范页面中的版面布局以及信息分布，提高界面内布局的一致性，节约成本。</text>
-    <text class="page__notice">Layout · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Layout 布局</text>
+  <t-demo-page title="Layout 布局" desc="以规则的网格阵列来指导和规范页面中的版面布局以及信息分布，提高界面内布局的一致性，节约成本。" :section="false">
+    <view class="page__content">
     <t-row>
       <t-col :span="8"><view class="page__col-dark">col-8</view></t-col>
       <t-col :span="8" :offset="4"><view class="page__col-light">col-8 offset-4</view></t-col>
@@ -15,7 +11,7 @@
       <text class="page__sub">在列元素之间增加间距</text>
       <t-row><t-col :span="8" :gutter="16"><view class="page__col-dark">gutter-16</view></t-col><t-col :span="8" :gutter="16"><view class="page__col-light">gutter-16</view></t-col><t-col :span="8" :gutter="16"><view class="page__col-box">gutter-16</view></t-col></t-row>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

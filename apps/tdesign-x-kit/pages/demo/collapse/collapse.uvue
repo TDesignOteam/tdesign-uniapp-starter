@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Collapse 折叠面板</text>
-    <text class="page__desc">可以折叠/展开的内容区域。</text>
-    <text class="page__notice">Collapse · 渲染框架支持情况：WebView、Skyline</text>
-    <view class="page__section">
-      <text class="page__label">Collapse 折叠面板</text>
+  <t-demo-page title="Collapse 折叠面板" desc="可以折叠/展开的内容区域。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础折叠面板</text>
       <view class="page__row">
@@ -29,7 +25,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

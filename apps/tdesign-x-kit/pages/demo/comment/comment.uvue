@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Comment 评论</text>
-    <text class="page__desc">用于展示用户评论与回复。</text>
-    <text class="page__notice">Comment · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Comment 评论</text>
+  <t-demo-page title="Comment 评论" desc="用于展示用户评论与回复。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础评论 / 操作项</text>
       <t-comment custom-style="margin-right: 16px" author="用户A" avatar="user" content="这是一条评论内容" datetime="2026-12-21" actions="回复,点赞" @actions="onActions"></t-comment>
@@ -19,7 +15,7 @@
       <t-comment custom-style="margin-right: 16px" author="用户E" content="文字加图片评论" datetime="今天16:38·广东" images="/static/icon1.png,/static/icon2.png" actions="回复,点赞" @actions="onActions"></t-comment>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

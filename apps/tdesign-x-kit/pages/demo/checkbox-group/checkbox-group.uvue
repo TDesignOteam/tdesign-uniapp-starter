@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">CheckboxGroup 多选框组</text>
-    <text class="page__desc">用于统一管理一组多选项的选中状态。</text>
-    <text class="page__notice">CheckboxGroup · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">CheckboxGroup 多选框组</text>
+  <t-demo-page title="CheckboxGroup 多选框组" desc="用于统一管理一组多选项的选中状态。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础多选组（父派发 checked，子 emit change）</text>
       <t-checkbox-group custom-style="margin-right: 16px" :options="options" :value="value" @change="onChange" @update:value="setValue"></t-checkbox-group>
@@ -15,7 +11,7 @@
       <t-checkbox-group custom-style="margin-right: 16px" :options="options" value="北京" placement="right"></t-checkbox-group>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Guide 引导</text>
-    <text class="page__desc">用于引导用户了解页面功能与操作流程。</text>
-    <text class="page__notice">Guide · 渲染框架支持情况：WebView</text>
-    <view class="page__section">
-      <text class="page__label">Guide 引导</text>
+  <t-demo-page title="Guide 引导" desc="用于引导用户了解页面功能与操作流程。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础引导</text>
       <view class="page__row">
@@ -29,7 +25,7 @@
       <text class="page__status">{{ status }}</text>
     </view>
     <t-guide v-if="visible" :mode="mode" :show-overlay="showMask" :next-button-props="nextBtnCfg" counter="第 ${current} 步 / 共 ${total} 步" steps="欢迎使用,功能说明,完成引导" contents="这里是第一步的说明文案,第二步介绍核心能力,现在可以开始使用了" @change="onChange" @finish="onFinish" @skip="onSkip"></t-guide>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

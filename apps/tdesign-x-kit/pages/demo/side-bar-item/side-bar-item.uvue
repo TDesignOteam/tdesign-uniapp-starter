@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">SideBarItem 侧边栏项</text>
-    <text class="page__desc">侧边栏中的单个分类项。</text>
-    <text class="page__notice">SideBarItem · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">SideBarItem 侧边栏项</text>
+  <t-demo-page title="SideBarItem 侧边栏项" desc="侧边栏中的单个分类项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">普通 / 激活 / 禁用 / 图标</text>
       <t-side-bar-item custom-style="margin-right: 16px" label="普通项"></t-side-bar-item>
@@ -13,7 +9,7 @@
       <t-side-bar-item custom-style="margin-right: 16px" label="带图标" icon="home"></t-side-bar-item>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

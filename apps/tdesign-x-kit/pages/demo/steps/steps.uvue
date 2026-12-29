@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Steps 步骤条</text>
-    <text class="page__desc">用于展示一项任务的操作进度或流程节点。</text>
-    <text class="page__notice">Steps · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Steps 步骤条</text>
+  <t-demo-page title="Steps 步骤条" desc="用于展示一项任务的操作进度或流程节点。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">横向步骤条（父派发 status，点击切换 current）</text>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="current" :contents="contents" @change="onChange"></t-steps>
@@ -21,7 +17,7 @@
       <t-steps custom-style="margin-right: 16px" :options="options" :current="1" layout="vertical" :contents="contents"></t-steps>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

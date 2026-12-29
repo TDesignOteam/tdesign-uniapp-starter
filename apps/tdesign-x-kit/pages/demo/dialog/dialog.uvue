@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Dialog 对话框</text>
-    <text class="page__desc">用于重要信息的确认与反馈。</text>
-    <text class="page__notice">Dialog · 渲染框架支持情况：WebView、Skyline</text>
-    <view class="page__section">
-      <text class="page__label">Dialog 对话框</text>
+  <t-demo-page title="Dialog 对话框" desc="用于重要信息的确认与反馈。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">反馈类对话框</text>
       <view class="page__row">
@@ -39,7 +35,7 @@
       <text class="page__status">{{ status }}</text>
     </view>
     <t-dialog :overlay-props="overlayCfg" :visible="visible" :title="dlgTitle" :content="dlgContent" :confirm-btn="dlgConfirm" :cancel-btn="dlgCancel" :actions="dlgActions" :close-btn="dlgCloseBtn" :close-on-overlay-click="true" @confirm="onClose" @cancel="onClose" @action="onClose" @close="onClose"></t-dialog>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

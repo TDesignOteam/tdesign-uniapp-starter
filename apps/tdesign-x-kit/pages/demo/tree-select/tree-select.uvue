@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">TreeSelect 树形选择</text>
-    <text class="page__desc">用于左右两栏的层级选择。</text>
-    <text class="page__notice">TreeSelect · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">TreeSelect 树形选择</text>
+  <t-demo-page title="TreeSelect 树形选择" desc="用于左右两栏的层级选择。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">点击左栏切换 / 右栏选中</text>
       <t-tree-select custom-style="margin-right: 16px" options="省份:北京,上海,广东;城市:朝阳,海淀,浦东" @change="onChange"></t-tree-select>
@@ -23,7 +19,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

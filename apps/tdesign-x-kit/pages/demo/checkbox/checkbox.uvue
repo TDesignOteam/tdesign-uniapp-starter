@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Checkbox 多选框</text>
-    <text class="page__desc">用于在多个选项中进行多选。</text>
-    <text class="page__notice">Checkbox · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Checkbox 多选框</text>
+  <t-demo-page title="Checkbox 多选框" desc="用于在多个选项中进行多选。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纵向多选框</text>
       <t-checkbox custom-style="margin-right: 16px" label="多选" :checked="c1" @change="setC1"></t-checkbox>
@@ -29,7 +25,7 @@
       <view class="page__row"><t-checkbox custom-style="margin-right: 16px" label="大尺寸" size="large" :checked="true"></t-checkbox><t-checkbox custom-style="margin-right: 16px" label="小尺寸" size="small"></t-checkbox></view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

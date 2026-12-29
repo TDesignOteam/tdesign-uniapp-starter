@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">ActionSheet 动作面板</text>
-    <text class="page__desc">用于展示一组与当前上下文相关的操作选项。</text>
-    <text class="page__notice">ActionSheet · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">ActionSheet 动作面板</text>
+  <t-demo-page title="ActionSheet 动作面板" desc="用于展示一组与当前上下文相关的操作选项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">列表型动作面板</text>
       <view class="page__row">
@@ -31,7 +27,7 @@
       <text class="page__status">{{ status }}</text>
     </view>
     <t-action-sheet :visible="visible" :items="items" :disabled-indexes="disabledIndexes" :item-colors="itemColors" :description="description" :align="align" :theme="theme" :count="count" :show-cancel="showCancel" @selected="onSelected" @cancel="onCancel" @update:visible="onVisible"></t-action-sheet>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

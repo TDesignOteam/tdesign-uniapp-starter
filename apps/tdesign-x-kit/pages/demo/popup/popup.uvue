@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Popup 弹出层</text>
-    <text class="page__desc">由其他控件触发，屏幕滑出或弹出一块自定义内容区域。</text>
-    <text class="page__notice">Popup · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Popup 弹出层</text>
+  <t-demo-page title="Popup 弹出层" desc="由其他控件触发，屏幕滑出或弹出一块自定义内容区域。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础弹出层</text>
       <view class="page__row">
@@ -35,7 +31,7 @@
     <t-popup :visible="customVisible" placement="center" :overlay-props="overlayCfg" :close-btn="true" @visible-change="onCustomChange">
       <view class="popup__center"><t-icon name="close-circle" size="64rpx" color="#0052d9"></t-icon></view>
     </t-popup>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

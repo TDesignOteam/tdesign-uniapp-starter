@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Overlay 遮罩层</text>
-    <text class="page__desc">通过遮罩层，可以强调部分内容。</text>
-    <text class="page__notice">Overlay · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Overlay 遮罩层</text>
+  <t-demo-page title="Overlay 遮罩层" desc="通过遮罩层，可以强调部分内容。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础遮罩层</text>
       <view class="page__row">
@@ -12,7 +8,7 @@
       </view>
       <t-overlay :visible="overlayVisible" :duration="500" @click="toggleOverlay" :prevent-scroll-through="true"></t-overlay>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

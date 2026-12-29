@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">SwiperNav 轮播导航</text>
-    <text class="page__desc">轮播组件的页码指示器与两侧控制按钮。</text>
-    <text class="page__notice">SwiperNav · 官方附属子组件，UTS 下独立形态</text>
-    <view class="page__section">
-      <text class="page__label">SwiperNav 轮播导航</text>
+  <t-demo-page title="SwiperNav 轮播导航" desc="轮播组件的页码指示器与两侧控制按钮。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">点状指示器</text>
       <view class="page__row">
@@ -33,7 +29,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

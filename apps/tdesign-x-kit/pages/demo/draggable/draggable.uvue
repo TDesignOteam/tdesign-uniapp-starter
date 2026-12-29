@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Draggable 拖拽</text>
-    <text class="page__desc">用于让内容跟随手势拖动。</text>
-    <text class="page__notice">Draggable · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Draggable 拖拽</text>
+  <t-demo-page title="Draggable 拖拽" desc="用于让内容跟随手势拖动。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">自由拖拽 / 仅垂直</text>
       <t-draggable custom-style="margin-right: 16px" direction="all" @start="onStart" @end="onEnd">
@@ -15,7 +11,7 @@
       </t-draggable>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

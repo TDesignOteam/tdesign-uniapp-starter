@@ -1,9 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Loading 加载</text>
-    <text class="page__desc">文用于表示页面或操作的加载状态，给予用户反馈的同时减缓等待的焦虑感，由一个或一组反馈动效组成。</text>
-    <view class="page__section">
-      <text class="page__label">Loading 加载</text>
+  <t-demo-page title="Loading 加载" desc="文用于表示页面或操作的加载状态，给予用户反馈的同时减缓等待的焦虑感，由一个或一组反馈动效组成。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纯图标</text>
       <view class="page__row">
@@ -41,7 +38,7 @@
         <t-slider custom-style="margin-right: 16px" :value="durationVal" :min="100" :max="1500" :step="100" label="${value}" @change="onDurationChange"></t-slider>
       </view>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

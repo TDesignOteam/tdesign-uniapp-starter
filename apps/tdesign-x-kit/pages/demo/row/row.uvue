@@ -1,9 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Layout 布局</text>
-    <text class="page__desc">以规则的网格阵列来指导和规范页面中的版面布局以及信息分布，提高界面内布局的一致性，节约成本。</text>
-    <view class="page__section">
-      <text class="page__label">Layout 布局 · 基础用法</text>
+  <t-demo-page title="Layout 布局" desc="以规则的网格阵列来指导和规范页面中的版面布局以及信息分布，提高界面内布局的一致性，节约成本。" :section="false">
+    <view class="page__content">
       <text class="page__sub">01 基础栅格</text>
       <t-row>
         <t-col :span="8"><view class="page__col-dark">col-8</view></t-col>
@@ -16,7 +13,7 @@
         <t-col :span="8" :offset="2"><view class="page__col-dark">col-8 offset-2</view></t-col>
       </t-row>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

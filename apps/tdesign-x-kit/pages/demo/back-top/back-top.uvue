@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">BackTop 返回顶部</text>
-    <text class="page__desc">用于当页面滚动到一定高度时，提供快速返回顶部的操作。</text>
-    <text class="page__notice">BackTop · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">BackTop 返回顶部</text>
+  <t-demo-page title="BackTop 返回顶部" desc="用于当页面滚动到一定高度时，提供快速返回顶部的操作。" :section="false">
+    <view class="page__content">
       <text class="page__group">组件类型</text>
       <text class="page__sub">圆形返回顶部</text>
       <view class="page__row">
@@ -21,7 +17,7 @@
       <text class="page__status">{{ status }}</text>
     </view>
     <t-back-top :scroll-top="scrollTop" :theme="theme" text="顶部" @to-top="onToTop"></t-back-top>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Skeleton 骨架屏</text>
-    <text class="page__desc">用于在内容加载完成前展示占位结构。</text>
-    <text class="page__notice">Skeleton · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Skeleton 骨架屏</text>
+  <t-demo-page title="Skeleton 骨架屏" desc="用于在内容加载完成前展示占位结构。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 骨架屏类型</text>
       <text class="page__sub">文本 / 段落 / 头像 / 图片</text>
       <t-skeleton custom-style="margin-right: 16px" theme="text"></t-skeleton>
@@ -24,7 +20,7 @@
       <t-skeleton custom-style="margin-right: 16px" :loading="false"><text class="page__vtext">加载完成的内容</text></t-skeleton>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

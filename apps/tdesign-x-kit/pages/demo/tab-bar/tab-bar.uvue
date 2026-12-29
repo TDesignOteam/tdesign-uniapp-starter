@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">TabBar 标签栏</text>
-    <text class="page__desc">用于在不同功能模块之间进行快速切换，位于页面底部。</text>
-    <text class="page__notice">TabBar · 渲染框架支持情况：WebView、Skyline</text>
-    <view class="page__section">
-      <text class="page__label">TabBar 标签栏</text>
+  <t-demo-page title="TabBar 标签栏" desc="用于在不同功能模块之间进行快速切换，位于页面底部。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纯文本标签栏</text>
       <view class="page__row">
@@ -38,7 +34,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

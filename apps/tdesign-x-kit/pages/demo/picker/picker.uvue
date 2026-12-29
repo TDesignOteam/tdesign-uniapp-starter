@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Picker 选择器</text>
-    <text class="page__desc">用于从一组选项中选择值。</text>
-    <text class="page__notice">Picker · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Picker 选择器</text>
+  <t-demo-page title="Picker 选择器" desc="用于从一组选项中选择值。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础选择器</text>
       <view class="page__row">
@@ -16,7 +12,7 @@
       <t-picker :visible="visible" :options="options" :value="value" title="请选择" @confirm="onConfirm" @update:visible="onVisible" :popup-props="objCfg" default-value="1,0" :visible-item-count="4" :item-height="50" :keys="keyCfg"></t-picker>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

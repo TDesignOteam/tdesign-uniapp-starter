@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Search 搜索框</text>
-    <text class="page__desc">用于输入关键词进行搜索。</text>
-    <text class="page__notice">Search · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Search 搜索框</text>
+  <t-demo-page title="Search 搜索框" desc="用于输入关键词进行搜索。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础搜索框</text>
       <t-search custom-style="margin-right: 16px" :value="value" @change="onChange" @submit="onSubmit" @clear="onClear"></t-search>
@@ -22,7 +18,7 @@
       <t-search custom-style="margin-right: 16px" :center="true" placeholder="居中对齐搜索"></t-search>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">DropdownMenu 下拉菜单</text>
-    <text class="page__desc">用于展示一组可筛选的下拉选项。</text>
-    <text class="page__notice">DropdownMenu · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">DropdownMenu 下拉菜单</text>
+  <t-demo-page title="DropdownMenu 下拉菜单" desc="用于展示一组可筛选的下拉选项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">单选下拉菜单</text>
       <t-dropdown-menu custom-style="margin-right: 16px" labels="价格,排序" options="全部,低价,高价,推荐" @change="onChange" @open="onOpen"></t-dropdown-menu>
@@ -17,7 +13,7 @@
       <t-dropdown-menu custom-style="margin-right: 16px" labels="筛选" options="选项一,选项二" :show-overlay="false" arrow-icon="chevron-down" :close-on-click-overlay="false" :duration="500" :z-index="12000"></t-dropdown-menu>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

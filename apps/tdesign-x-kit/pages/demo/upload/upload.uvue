@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Upload 上传</text>
-    <text class="page__desc">用于将本地图片或文件上传到服务器。</text>
-    <text class="page__notice">Upload · 渲染框架支持情况：WebView</text>
-    <view class="page__section">
-      <text class="page__label">Upload 上传</text>
+  <t-demo-page title="Upload 上传" desc="用于将本地图片或文件上传到服务器。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">单选上传图片</text>
       <view class="page__row">
@@ -34,7 +30,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

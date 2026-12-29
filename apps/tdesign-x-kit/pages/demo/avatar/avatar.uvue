@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Avatar 头像</text>
-    <text class="page__desc">用于展示用户或实体的头像。</text>
-    <text class="page__notice">Avatar · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Avatar 头像</text>
+  <t-demo-page title="Avatar 头像" desc="用于展示用户或实体的头像。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">图标 / 文字 / 图片</text>
       <view class="page__row">
@@ -56,7 +52,7 @@
       </view>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">FormItem 表单项</text>
-    <text class="page__desc">表单中的单个字段项。</text>
-    <text class="page__notice">FormItem · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">FormItem 表单项</text>
+  <t-demo-page title="FormItem 表单项" desc="表单中的单个字段项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础项 / 必填 / 辅助说明</text>
       <t-form-item custom-style="margin-right: 16px" label="用户名"><text class="page__vtext">内容</text></t-form-item>
@@ -15,7 +11,7 @@
       <t-form-item custom-style="margin-right: 16px" label="左对齐" label-align="left"><text class="page__vtext">内容</text></t-form-item>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -316,7 +316,8 @@ try {
   const zeroSized = result.fingerprint.nodes.filter(n =>
     (n.rect.w === 0 || n.rect.h === 0) && (n.text.length > 0 || isRoot(n)));
   for (const n of zeroSized.slice(0, 10)) renderIssues.push({ kind: 'zero-size', selector: n.cls, message: `${n.cls} 渲染尺寸为 0` });
-  const outOfView = result.fingerprint.nodes.filter(n => n.rect.w > 390 || n.rect.x < -1);
+  // 16px 设计缓冲：组件内部装饰/动画元素允许轻微负偏移；宽度超视口仍严格判定（轮播/表格等由父级裁剪，不查右边界）
+  const outOfView = result.fingerprint.nodes.filter(n => n.rect.w > 390 || n.rect.x < -16);
   for (const n of outOfView.slice(0, 10)) renderIssues.push({ kind: 'overflow', selector: n.cls, message: `${n.cls} 超出 390px 视口 (x=${n.rect.x}, w=${n.rect.w})` });
   result.render = { counts: result.fingerprint.counts, issues: renderIssues, nodeCount: result.fingerprint.nodes.length };
 

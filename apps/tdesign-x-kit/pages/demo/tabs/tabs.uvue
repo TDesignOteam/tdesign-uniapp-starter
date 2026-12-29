@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Tabs 选项卡</text>
-    <text class="page__desc">用于在不同内容视图间切换。</text>
-    <text class="page__notice">Tabs · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Tabs 选项卡</text>
+  <t-demo-page title="Tabs 选项卡" desc="用于在不同内容视图间切换。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础选项卡</text>
       <t-tabs custom-style="margin-right: 16px" :options="options" :values="values" :value="value" @change="onChange">
@@ -31,7 +27,7 @@
       <t-tabs custom-style="margin-right: 16px" :options="options" :values="values" value="c" theme="card" bottom-line-mode="full" :animation="objCfg" :sticky-props="objCfg2" :swipeable="true" :sticky="true"></t-tabs>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

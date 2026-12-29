@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Progress 进度条</text>
-    <text class="page__desc">用于展示任务当前的进度。</text>
-    <text class="page__notice">Progress · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Progress 进度条</text>
+  <t-demo-page title="Progress 进度条" desc="用于展示任务当前的进度。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">过渡样式</text>
       <view class="page__col">
@@ -40,7 +36,7 @@
       <t-progress :percentage="88" track-color="#EAC9FF" color="#CD04FF"></t-progress>
       <t-progress :percentage="66"></t-progress>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

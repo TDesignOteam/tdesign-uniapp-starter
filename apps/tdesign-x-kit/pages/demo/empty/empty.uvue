@@ -1,9 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Empty 空状态</text>
-    <text class="page__desc">用于空状态时的占位提示。</text>
-    <view class="page__section">
-      <text class="page__label">Empty 空状态</text>
+  <t-demo-page title="Empty 空状态" desc="用于空状态时的占位提示。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 类型</text>
       <text class="page__sub">图标空状态</text>
       <t-empty icon="info-circle-filled" description="描述文字"></t-empty>
@@ -14,7 +11,7 @@
         <template #action><t-button size="small" theme="primary" content="操作按钮"></t-button></template>
       </t-empty>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

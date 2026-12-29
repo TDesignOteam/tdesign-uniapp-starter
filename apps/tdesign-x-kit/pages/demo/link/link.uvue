@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Link 链接</text>
-    <text class="page__desc">文字超链接用于跳转一个新页面，如当前项目跳转，友情链接等。</text>
-    <text class="page__notice">Link · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Link 链接</text>
+  <t-demo-page title="Link 链接" desc="文字超链接用于跳转一个新页面，如当前项目跳转，友情链接等。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础文字链接</text>
       <view class="page__row">
@@ -41,7 +37,7 @@
       <view class="page__row"><t-link custom-style="margin-right: 16px" content="大尺寸链接" size="large"></t-link><t-link custom-style="margin-right: 16px" content="小尺寸链接" size="small"></t-link></view>
     </view>
     <text class="page__status">{{ status }}</text>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

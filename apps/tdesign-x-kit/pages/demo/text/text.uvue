@@ -1,9 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Typography 排版</text>
-    <text class="page__desc">排版用于文本基础编排和样式，使用排版组件，可以快速完成页面中的文本内容制作。</text>
-    <view class="page__section">
-      <text class="page__label">Typography 排版 · 基础文本</text>
+  <t-demo-page title="Typography 排版" desc="排版用于文本基础编排和样式，使用排版组件，可以快速完成页面中的文本内容制作。" :section="false">
+    <view class="page__content">
     <view class="page__row">
       <t-text custom-style="margin-right: 16px" content="默认文本"></t-text>
       <t-text custom-style="margin-right: 16px" content="品牌色" theme="primary" :strong="true"></t-text>
@@ -11,7 +8,7 @@
       <t-text custom-style="margin-right: 16px" content="标记" :mark="true"></t-text>
     </view>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

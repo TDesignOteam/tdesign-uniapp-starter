@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Fab 悬浮按钮</text>
-    <text class="page__desc">用于承载页面中最常用的操作，常固定在页面右下角。</text>
-    <text class="page__notice">Fab · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Fab 悬浮按钮</text>
+  <t-demo-page title="Fab 悬浮按钮" desc="用于承载页面中最常用的操作，常固定在页面右下角。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纯图标悬浮按钮</text>
       <view class="page__row">
@@ -32,7 +28,7 @@
       <text class="page__status">{{ status }}</text>
     </view>
     <t-fab :icon="icon" :text="text" :draggable="dragMode" :button-props="shrunk ? shrinkBtn : expandBtn" @click="onFabClick"></t-fab>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

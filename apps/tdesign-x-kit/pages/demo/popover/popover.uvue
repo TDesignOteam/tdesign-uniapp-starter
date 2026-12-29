@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Popover 气泡</text>
-    <text class="page__desc">用于点击触发元素后展示简短说明。</text>
-    <text class="page__notice">Popover · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Popover 气泡</text>
+  <t-demo-page title="Popover 气泡" desc="用于点击触发元素后展示简短说明。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础气泡 / 不同方向</text>
       <view class="page__row">
@@ -19,7 +15,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

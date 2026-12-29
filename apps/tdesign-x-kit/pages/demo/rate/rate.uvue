@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Rate 评分</text>
-    <text class="page__desc">用于对某一事项进行评级或满意度评价。</text>
-    <text class="page__notice">Rate · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Rate 评分</text>
+  <t-demo-page title="Rate 评分" desc="用于对某一事项进行评级或满意度评价。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础评分 / 自定义数量</text>
       <view class="page__row">
@@ -35,7 +31,7 @@
       <view class="page__row"><t-rate custom-style="margin-right: 16px" :value="4" :count="6" :show-text="true" texts="1分,2分,3分,4分,5分,6分" icon-prefix="icon" icon="a-0,a-0"></t-rate></view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

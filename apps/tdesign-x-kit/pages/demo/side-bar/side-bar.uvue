@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">SideBar 侧边栏</text>
-    <text class="page__desc">用于页面的纵向分类导航。</text>
-    <text class="page__notice">SideBar · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">SideBar 侧边栏</text>
+  <t-demo-page title="SideBar 侧边栏" desc="用于页面的纵向分类导航。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">侧边导航用法</text>
       <t-side-bar custom-style="margin-right: 16px" :options="options" :values="values" :value="value" @change="onChange">
@@ -17,7 +13,7 @@
       <t-side-bar custom-style="margin-right: 16px; width: 200rpx; background-color: #f2f3ff;" :options="options" :values="values" value="a" icons="home,app,user"></t-side-bar>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

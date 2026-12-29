@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Radio 单选框</text>
-    <text class="page__desc">用于在多个选项中进行单选。</text>
-    <text class="page__notice">Radio · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Radio 单选框</text>
+  <t-demo-page title="Radio 单选框" desc="用于在多个选项中进行单选。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纵向单选框</text>
       <t-radio custom-style="margin-right: 16px" label="单选" :checked="r1" @change="setR1"></t-radio>
@@ -26,7 +22,7 @@
       <view class="page__row"><t-radio custom-style="margin-right: 16px" label="卡片单选" :borderless="true" :checked="true"></t-radio></view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

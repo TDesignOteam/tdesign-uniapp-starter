@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">IndexesAnchor 索引锚点</text>
-    <text class="page__desc">索引列表中的单个锚点。</text>
-    <text class="page__notice">IndexesAnchor · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">IndexesAnchor 索引锚点</text>
+  <t-demo-page title="IndexesAnchor 索引锚点" desc="索引列表中的单个锚点。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">A / B / C 锚点</text>
       <t-indexes-anchor custom-style="margin-right: 16px" index="A"></t-indexes-anchor>
@@ -12,7 +8,7 @@
       <t-indexes-anchor custom-style="margin-right: 16px" index="C"></t-indexes-anchor>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">AvatarGroup 头像组</text>
-    <text class="page__desc">用于头像的层叠组合与超出折叠展示。</text>
-    <text class="page__notice">AvatarGroup · 官方附属子组件，UTS 下独立形态</text>
-    <view class="page__section">
-      <text class="page__label">AvatarGroup 头像组</text>
+  <t-demo-page title="AvatarGroup 头像组" desc="用于头像的层叠组合与超出折叠展示。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">左侧在上层叠</text>
       <view class="page__row">
@@ -29,7 +25,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

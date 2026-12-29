@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">GridItem 宫格项</text>
-    <text class="page__desc">宫格中的单个入口，支持图标、图片、文本与描述。</text>
-    <text class="page__notice">GridItem · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">GridItem 宫格项</text>
+  <t-demo-page title="GridItem 宫格项" desc="宫格中的单个入口，支持图标、图片、文本与描述。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">图标 / 描述 / 左对齐</text>
       <t-grid-item custom-style="margin-right: 16px" text="首页" icon="home" :column="4"></t-grid-item>
@@ -12,7 +8,7 @@
       <t-grid-item custom-style="margin-right: 16px" text="左对齐" icon="user" align="left" :column="4" url="/pages/index/index"></t-grid-item>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

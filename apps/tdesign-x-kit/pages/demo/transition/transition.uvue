@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Transition 过渡</text>
-    <text class="page__desc">过渡。</text>
-    <text class="page__notice">Transition · 渲染框架支持情况：WebView</text>
-    <view class="page__section">
-      <text class="page__label">Transition 过渡</text>
+  <t-demo-page title="Transition 过渡" desc="过渡。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础示例</text>
       <t-button size="large" variant="outline" theme="primary" content="Toggle" @click="toggleBase"></t-button>
@@ -19,7 +15,7 @@
       <t-button size="large" variant="outline" theme="primary" content="Toggle attach" @click="toggleDestroy"></t-button>
       <t-transition :visible="showDestroy" :destroy-on-hide="true"><view class="transition__block"></view></t-transition>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

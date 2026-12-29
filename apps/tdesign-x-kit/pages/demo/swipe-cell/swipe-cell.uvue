@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">SwipeCell 滑动单元格</text>
-    <text class="page__desc">用于展示可左右滑动露出操作项的列表项。</text>
-    <text class="page__notice">SwipeCell · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">SwipeCell 滑动单元格</text>
+  <t-demo-page title="SwipeCell 滑动单元格" desc="用于展示可左右滑动露出操作项的列表项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">左右滑操作</text>
       <t-swipe-cell custom-style="margin-right: 16px" left="收藏" right="删除" @click="onAction" @dragend="onDragend">
@@ -29,7 +25,7 @@
       </t-swipe-cell>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

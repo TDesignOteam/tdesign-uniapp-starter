@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Switch 开关</text>
-    <text class="page__desc">用于控制某个功能的开启和关闭。</text>
-    <text class="page__notice">Switch · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Switch 开关</text>
+  <t-demo-page title="Switch 开关" desc="用于控制某个功能的开启和关闭。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础开关</text>
       <view class="page__row">
@@ -35,7 +31,7 @@
         <t-switch custom-style="margin-right: 16px" size="large" :default-value="true"></t-switch>
       </view>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

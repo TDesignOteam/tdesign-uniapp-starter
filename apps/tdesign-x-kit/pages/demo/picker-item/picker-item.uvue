@@ -1,16 +1,12 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">PickerItem 选择器列</text>
-    <text class="page__desc">选择器中的单列选项。</text>
-    <text class="page__notice">PickerItem · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">PickerItem 选择器列</text>
+  <t-demo-page title="PickerItem 选择器列" desc="选择器中的单列选项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">点击选项切换高亮</text>
       <t-picker-item custom-style="margin-right: 16px" options="选项一,选项二,选项三,选项四" @change="onChange"></t-picker-item>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

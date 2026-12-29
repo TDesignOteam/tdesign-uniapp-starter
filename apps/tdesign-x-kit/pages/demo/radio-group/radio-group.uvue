@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">RadioGroup 单选框组</text>
-    <text class="page__desc">用于统一管理一组单选项的选中状态。</text>
-    <text class="page__notice">RadioGroup · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">RadioGroup 单选框组</text>
+  <t-demo-page title="RadioGroup 单选框组" desc="用于统一管理一组单选项的选中状态。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础单选组</text>
       <t-radio-group custom-style="margin-right: 16px" :options="options" :value="value" @change="onChange" @update:value="setValue"></t-radio-group>
@@ -15,7 +11,7 @@
       <t-radio-group custom-style="margin-right: 16px" :options="options" value="广州" placement="right"></t-radio-group>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

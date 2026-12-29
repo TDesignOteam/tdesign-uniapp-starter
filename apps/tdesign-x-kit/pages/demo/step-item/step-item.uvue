@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">StepItem 步骤项</text>
-    <text class="page__desc">步骤条中的单个节点，支持默认/进行中/完成/错误四种状态。</text>
-    <text class="page__notice">StepItem · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">StepItem 步骤项</text>
+  <t-demo-page title="StepItem 步骤项" desc="步骤条中的单个节点，支持默认/进行中/完成/错误四种状态。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件状态</text>
       <text class="page__sub">默认 / 进行中 / 完成 / 错误</text>
       <t-step-item custom-style="margin-right: 16px" title="未开始" content="默认状态" status="default"></t-step-item>
@@ -17,7 +13,7 @@
       <t-step-item custom-style="margin-right: 16px" title="纵向步骤" status="finish" layout="vertical"></t-step-item>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

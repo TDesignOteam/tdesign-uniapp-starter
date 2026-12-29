@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">TabBarItem 标签栏项</text>
-    <text class="page__desc">标签栏单项，支持图标、徽标与二级菜单。</text>
-    <text class="page__notice">TabBarItem · 官方附属子组件，UTS 下独立形态</text>
-    <view class="page__section">
-      <text class="page__label">TabBarItem 标签栏项</text>
+  <t-demo-page title="TabBarItem 标签栏项" desc="标签栏单项，支持图标、徽标与二级菜单。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础图标项</text>
       <view class="page__row">
@@ -29,7 +25,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

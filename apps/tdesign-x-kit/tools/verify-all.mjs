@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 一键全量验收：串起 21 个静态门禁、5 端编译、28 个交互门禁、总览基线、90 页 CDP 与 Web 打包，
+ * 一键全量验收：串起 22 个静态门禁、5 端编译、28 个交互门禁、总览基线、90 页 CDP 与 Web 打包，
  * 汇总为 tools/out/acceptance.json 并打印门禁矩阵。
  * 用法：node tools/verify-all.mjs [--skip-heavy]   （--skip-heavy 只跑静态门禁，用于快速回归）
  *
@@ -21,7 +21,7 @@ const skipHeavy = process.argv.includes('--skip-heavy');
 
 const STATIC = [
   'demo-layout-verify', 'demo-coverage-verify', 'template-symbol-verify', 'token-coverage-verify',
-  'device-coverage-verify', 'api-parity-verify', 'default-parity-verify', 'enum-parity-verify', 'event-parity-verify', 'demo-variety-verify', 'geometry-verify', 'emit-liveness-verify', 'prop-usage-verify', 'event-payload-verify', 'common-utils-verify', 'types-export-verify', 'demo-official-verify', 'demo-example-shape-verify', 'template-vars-verify', 'steam-css-verify', 'home-alignment-verify',
+  'device-coverage-verify', 'api-parity-verify', 'default-parity-verify', 'enum-parity-verify', 'event-parity-verify', 'demo-variety-verify', 'geometry-verify', 'emit-liveness-verify', 'prop-usage-verify', 'event-payload-verify', 'common-utils-verify', 'types-export-verify', 'demo-official-verify', 'demo-example-shape-verify', 'template-vars-verify', 'steam-css-verify', 'home-alignment-verify', 'demo-shell-verify',
 ];
 const INTERACTIONS = [
   'popup-interaction-verify', 'toast-interaction-verify', 'relation-interaction-verify',

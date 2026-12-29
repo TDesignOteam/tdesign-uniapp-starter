@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">NoticeBar 公告栏</text>
-    <text class="page__desc">用于展示一条或多条公告信息。</text>
-    <text class="page__notice">NoticeBar · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">NoticeBar 公告栏</text>
+  <t-demo-page title="NoticeBar 公告栏" desc="用于展示一条或多条公告信息。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础公告栏</text>
       <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" @click="onTap"></t-notice-bar>
@@ -54,7 +50,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

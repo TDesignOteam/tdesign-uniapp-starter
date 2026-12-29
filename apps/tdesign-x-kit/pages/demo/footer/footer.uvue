@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Footer 页脚</text>
-    <text class="page__desc">用于基础列表展示，可附带文字、品牌logo、操作，常用商详、个人中心、设置等页面。</text>
-    <text class="page__notice">Footer · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Footer 页脚</text>
+  <t-demo-page title="Footer 页脚" desc="用于基础列表展示，可附带文字、品牌logo、操作，常用商详、个人中心、设置等页面。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 类型</text>
       <text class="page__sub">基础页脚</text>
       <t-footer text="Copyright 2026 TDesign"></t-footer>
@@ -13,7 +9,7 @@
       <text class="page__sub">品牌页脚</text>
       <t-footer logoIcon="app" logoTitle="TDesign" text="Copyright 2026 TDesign"></t-footer>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

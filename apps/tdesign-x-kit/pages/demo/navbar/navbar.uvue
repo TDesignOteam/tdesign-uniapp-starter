@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">NavBar 导航栏</text>
-    <text class="page__desc">用于页面顶部的信息展示与操作。</text>
-    <text class="page__notice">NavBar · 渲染框架支持情况：WebView、Skyline</text>
-    <view class="page__section">
-      <text class="page__label">NavBar 导航栏</text>
+  <t-demo-page title="NavBar 导航栏" desc="用于页面顶部的信息展示与操作。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础小程序导航栏</text>
       <view class="page__row">
@@ -35,7 +31,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

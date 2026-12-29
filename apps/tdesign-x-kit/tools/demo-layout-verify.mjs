@@ -102,7 +102,8 @@ for (const p of pages) {
   const rel = path.relative(ROOT, p).replace(/\\/g, '/');
   const key = rel.replace(/\.uvue$/, '');
   if (AGGREGATE.has(key) || !nav.has(key)) continue;
-  const m = read(p).match(/<text class="page__title">([^<]+)<\/text>/);
+  const s = read(p);
+  const m = s.match(/<t-demo-page[^>]*\btitle="([^"]+)"/) || s.match(/<text class="page__title">([^<]+)<\/text>/);
   if (m && nav.get(key) !== m[1].trim()) issues.push(`navbar: ${rel}「${nav.get(key)}」与页面标题「${m[1].trim()}」不一致`);
 }
 

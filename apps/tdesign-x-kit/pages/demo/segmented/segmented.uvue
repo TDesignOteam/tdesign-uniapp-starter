@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Segmented 分段控制器</text>
-    <text class="page__desc">用于展示多个选项并允许用户选择其中单个选项。</text>
-    <text class="page__notice">Segmented · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Segmented 分段控制器</text>
+  <t-demo-page title="Segmented 分段控制器" desc="用于展示多个选项并允许用户选择其中单个选项。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础</text>
       <view class="page__row">
@@ -24,7 +20,7 @@
         <t-segmented custom-style="margin-right: 16px" :options="optionsWithDisabled" :value="valueWithDisabled" disabledIndexes="1" @change="onChangeWithDisabled"></t-segmented>
       </view>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Grid 宫格</text>
-    <text class="page__desc">用于以网格形式展示一组功能入口或内容。</text>
-    <text class="page__notice">Grid · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Grid 宫格</text>
+  <t-demo-page title="Grid 宫格" desc="用于以网格形式展示一组功能入口或内容。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">通栏宫格</text>
       <t-grid custom-style="margin-right: 16px" :options="options" :icons="icons" @click="onGridClick"></t-grid>
@@ -39,7 +35,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

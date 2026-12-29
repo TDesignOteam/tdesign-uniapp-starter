@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Message 消息通知</text>
-    <text class="page__desc">用于展示一条全局消息提示。</text>
-    <text class="page__notice">Message · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Message 消息通知</text>
+  <t-demo-page title="Message 消息通知" desc="用于展示一条全局消息提示。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础消息 / 可关闭</text>
       <t-message custom-style="margin-right: 16px" content="这是一条消息提示" :duration="0"></t-message>
@@ -27,7 +23,7 @@
       <t-message custom-style="margin-right: 16px" content="带链接消息" link="查看详情" :duration="0" @link-click="onLink" :single="true" :gap="24" :marquee="true" offset="10,20" :z-index="16000"></t-message>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">TabPanel 选项卡面板</text>
-    <text class="page__desc">选项卡对应的单个内容面板。</text>
-    <text class="page__notice">TabPanel · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">TabPanel 选项卡面板</text>
+  <t-demo-page title="TabPanel 选项卡面板" desc="选项卡对应的单个内容面板。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础面板 / 图标 / 禁用</text>
       <t-tab-panel custom-style="margin-right: 16px" label="基础面板" panel="这是面板内容"></t-tab-panel>
@@ -12,7 +8,7 @@
       <t-tab-panel custom-style="margin-right: 16px" label="禁用面板" :disabled="true"></t-tab-panel>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

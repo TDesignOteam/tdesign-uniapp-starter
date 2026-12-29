@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">CountDown 倒计时</text>
-    <text class="page__desc">用于实时展示剩余时间。</text>
-    <text class="page__notice">CountDown · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">CountDown 倒计时</text>
+  <t-demo-page title="CountDown 倒计时" desc="用于实时展示剩余时间。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础倒计时 / 自定义格式</text>
       <view class="page__row">
@@ -20,7 +16,7 @@
       </view>
       <text class="page__status">ready</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

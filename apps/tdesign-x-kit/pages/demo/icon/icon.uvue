@@ -1,11 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">Icon 图标</text>
-    <text class="page__desc">用于界面中的操作、入口、功能、服务等视觉表达，icon风格与品牌风格需要保持一致的感受，从而增加一致性</text>
-    <text class="page__notice">Icon · 渲染框架支持情况：Skyline、WebView</text>
-    <view class="page__section">
-      <text class="page__label">Icon 图标</text>
-      <text class="page__desc">用于界面中的操作、入口、功能、服务等视觉表达，icon风格与品牌风格需要保持一致的感受，从而增加一致性</text>
+  <t-demo-page title="Icon 图标" desc="用于界面中的操作、入口、功能、服务等视觉表达，icon风格与品牌风格需要保持一致的感受，从而增加一致性" :section="false">
+    <view class="page__content">
       <text class="page__group">01 基础组件图标</text>
       <text class="page__sub">基础图标（2358 个已内置，示例页首屏 120 个，点击弹出图标名）</text>
       <view class="demo__list">
@@ -40,7 +35,7 @@
       </view>
     </view>
     <text class="page__status">{{ status }}</text>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">

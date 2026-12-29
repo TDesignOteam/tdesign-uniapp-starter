@@ -1,10 +1,6 @@
 <template>
-  <scroll-view class="page">
-    <text class="page__title">CollapsePanel 折叠面板项</text>
-    <text class="page__desc">可独立使用的折叠面板，配合 t-collapse 的派发形态。</text>
-    <text class="page__notice">CollapsePanel · 官方附属子组件，UTS 下独立形态</text>
-    <view class="page__section">
-      <text class="page__label">CollapsePanel 折叠面板项</text>
+  <t-demo-page title="CollapsePanel 折叠面板项" desc="可独立使用的折叠面板，配合 t-collapse 的派发形态。" :section="false">
+    <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础面板</text>
       <view class="page__row">
@@ -29,7 +25,7 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-  </scroll-view>
+  </t-demo-page>
 </template>
 
 <script setup lang="uts">
