@@ -32,6 +32,10 @@ HBuilderX 工程用 HBuilderX 的「文件 → 导入 → 从本地目录导入�
 
 `apps/tdesign-x-kit` 是 uni-app x（`.uvue`）工程，与上面 5 个 uni-app 工程的同步链路、编译门禁、聚合站点相互独立：源码在 `uni_modules/tdesign-uniapp-x-lite`，验收脚本在 `tools/`，进入该目录后运行 `node tools/verify-all.mjs` 做全量验收（22 静态门禁 + 28 交互门禁 + 5 端编译 + 总览基线 + 90 页 CDP + Web 打包，合计 54 项），`node tools/verify-all.mjs --skip-heavy` 只跑静态门禁。
 
+验收分层（按耗时审计结果）：默认全量 54 项约 14 分钟；日常迭代用 `node tools/verify-all.mjs --fast`（静态 + 5 端编译 + 8 个高价值交互门禁 + 12 页 CDP 抽样，32 项约 6 分钟）或 `--skip-heavy`（仅 22 个静态门禁，约 3s）；`node tools/verify-all.mjs --audit` 打印各门禁耗时排名（结果写入 `tools/out/acceptance.json` 的 `ms`/`durationMs`）。耗时大头为 `multiend-verify`(82s)、`prop-behavior-interaction-verify`(81s)、`pages-verify`(58s)、`payload-context-interaction-verify`(50s)，均为历史上捕获过真实缺陷的门禁，故保留而非删除。
+
+`uni_modules/tdesign-uniapp-x-lite/components/t-loading` 的 circular 形态：Web 直接用官方 `conic-gradient + radial mask`；App 蒸汽模式不支持该 CSS，改用按官方公式生成的等价渐变环 PNG（`static/loading-circular.png`）+ UTS 12 帧旋转，避免 12 段离散弧与官方细环的视觉差异。
+
 88 个 demo 页的公共外壳已抽为 `t-demo-page`（对齐官方 `t-demo-header` + `t-demo` 的分层）：组件统一承载标题/描述/页面容器与默认插槽，页面只保留 `page__group` / `page__sub` / `page__row` 内容；`:section="false"` 走官方无白卡片版式。`tools/demo-shell-verify.mjs` 对账复用率、无重复标题节点、插槽与版式开关、导航标题一致性。`tools/out/` 与 `unpackage/` 为本地产物，不入库；其中 `device-coverage` 与 `geometry` 两个静态门禁依赖本地证据（真机巡检截图 `tools/out/device/*.png`、逐页指纹 `tools/out/ui/page-*.json`），干净 clone 需先跑 `device-pages-screenshot.mjs` 与 `pages-verify.mjs` 生成；`geometry.nodes` 阈值已上调至 ≥ 2100，旧证据需重新生成。
 
 首页 `pages/index/index.uvue` 对齐官方 `tdesign-uniapp/example/src/pages/home`：TDesign logo + 7 个官方分类卡片 + 官方图标 + 页脚服务声明，由 `tools/home-alignment-verify.mjs` 对账分类名、图标、77 个官方子项文案与 67 个本工程 demo 页映射。另有多项静态守卫：`demo-official-verify`（官方示例对账）、`demo-example-shape-verify`（子示例形态 + 属性类型/事件/资源/空段守卫）、`template-vars-verify`（模板变量）、`steam-css-verify`（App 蒸汽模式 CSS 后代选择器）、`types-export-verify`（统一类型出口）。

@@ -4,33 +4,33 @@
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纯图标</text>
       <view class="page__row">
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="dots" size="80rpx"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="custom"><template #indicator><t-image custom-style="width: 40rpx; height: 40rpx" src="/static/icon2.png"></t-image></template></t-loading>
+        <t-loading custom-style="margin-right: 40px" theme="circular" size="40rpx"></t-loading>
+        <t-loading custom-style="margin-right: 40px" theme="spinner" size="40rpx"></t-loading>
+        <t-loading custom-style="margin-right: 40px" theme="dots" size="80rpx"></t-loading>
+        <t-loading custom-style="margin-right: 40px" theme="custom"><template #indicator><t-image custom-style="width: 40rpx; height: 40rpx; background-color: transparent" src="/static/loading-custom.png"></t-image></template></t-loading>
       </view>
       <text class="page__sub">图标加文字横向</text>
       <view class="page__row">
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中..."></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" text="加载中..." :inherit-color="true"></t-loading>
+        <t-loading custom-style="margin-right: 64px" theme="circular" size="40rpx" text="加载中..."></t-loading>
+        <t-loading custom-style="margin-right: 64px" theme="spinner" size="40rpx" text="加载中..." :inherit-color="true"></t-loading>
       </view>
       <text class="page__sub">图标加文字竖向</text>
       <view class="page__row">
-        <t-loading custom-style="margin-right: 16px" theme="circular" size="40rpx" text="加载中" layout="vertical"></t-loading>
-        <t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" text="加载中" layout="vertical"></t-loading>
+        <t-loading custom-style="margin-right: 64px" theme="circular" size="40rpx" text="加载中" layout="vertical"></t-loading>
+        <t-loading custom-style="margin-right: 64px" theme="spinner" size="40rpx" text="加载中" layout="vertical"></t-loading>
       </view>
       <text class="page__sub">纯文字</text>
       <view class="page__row"><t-loading custom-style="margin-right: 16px" :indicator="false" text="加载中..."></t-loading></view>
       <text class="page__group">02 组件尺寸</text>
       <text class="page__sub">大尺寸</text>
       <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="64rpx" text="加载中..."></t-loading></view>
-      <text class="page__vtext">中尺寸</text>
+      <text class="loading-desc">中尺寸</text>
       <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="56rpx" text="加载中..."></t-loading></view>
-      <text class="page__vtext">小尺寸</text>
+      <text class="loading-desc">小尺寸</text>
       <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="48rpx" text="加载中..."></t-loading></view>
       <text class="page__group">03 加载速度</text>
       <text class="page__sub">加载速度调整</text>
-      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="52rpx" text="加载中..." :duration="loadDuration"></t-loading><t-loading custom-style="margin-right: 16px" theme="spinner" size="40rpx" :duration="400" :progress="60"></t-loading></view>
+      <view class="page__row"><t-loading custom-style="margin-right: 16px" theme="circular" size="52rpx" text="加载中..." :duration="loadDuration" :progress="60"></t-loading></view>
       <view class="page__row">
         <t-slider custom-style="margin-right: 16px" :value="durationVal" :min="100" :max="1500" :step="100" label="${value}" @change="onDurationChange"></t-slider>
       </view>
@@ -73,6 +73,7 @@ function onCheckTag(v: boolean): void {
 </script>
 
 <style>
+.loading-desc { font-size: 28rpx; color: #00000066; margin-top: 48rpx; margin-bottom: 0; }
 .page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
 .page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
 .page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
