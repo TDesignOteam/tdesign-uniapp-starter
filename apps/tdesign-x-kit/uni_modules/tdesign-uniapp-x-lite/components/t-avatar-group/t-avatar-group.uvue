@@ -1,6 +1,6 @@
 <template>
   <view :class="rootClass" :style="customStyle">
-    <t-avatar v-for="(a, i) in shown" :key="i" :image="isPicture(i) ? a : ''" :icon="isPicture(i) || a.length <= 1 ? '' : a" :alt="isPicture(i) || a.length > 1 ? '' : a" :size="size" :shape="shape" :style="avatarStyle(i)"></t-avatar>
+    <t-avatar v-for="(a, i) in shown" :key="i" :image="isPicture(i) ? a : ''" :icon="isPicture(i) || a.length <= 1 ? '' : a" :alt="isPicture(i) || a.length > 1 ? '' : a" :size="size.length > 0 ? size : 'medium'" :shape="shape" :style="avatarStyle(i)"></t-avatar>
     <view v-if="hasCollapse" :class="collapseClass" @click="onCollapse">
       <text class="t-avatar-group__collapse-text">{{ collapseText }}</text>
     </view>

@@ -273,7 +273,7 @@ export const SPEC = [
   // ---- CheckTag（复用 tag 令牌） ----
   { id: 'check-tag.font', sel: '.t-check-tag__text', prop: 'font-size', want: '24rpx', token: '@tag-medium-font = @font-body-small' },
   { id: 'check-tag.radius', sel: '.t-check-tag', prop: 'border-radius', want: '6rpx', token: '@tag-square-border-radius = @radius-small' },
-  { id: 'check-tag.bg', sel: '.t-check-tag', prop: 'background-color', want: '#e8e8e8', token: '@tag-default-color = @bg-color-component' },
+  { id: 'check-tag.bg', sel: '.t-check-tag--dark:not(.t-check-tag--checked)', prop: 'background-color', want: '#e8e8e8', token: '@tag-default-color = @bg-color-component' },
 
   // ---- Empty ----
   { id: 'empty.icon-size', sel: '.t-empty__icon', prop: 'font-size', want: '192rpx', token: '@empty-icon-size' },

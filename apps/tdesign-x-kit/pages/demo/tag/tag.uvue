@@ -16,6 +16,7 @@
       </view>
       <text class="page__sub">可点击的标签</text>
       <view class="page__row">
+        <t-check-tag custom-style="margin-right: 16px" content="默认态" @change="onCheckTag"></t-check-tag>
         <t-check-tag custom-style="margin-right: 16px" variant="light" content="未选中态" @change="onCheckTag"></t-check-tag>
         <t-check-tag custom-style="margin-right: 16px" default-checked variant="light" content="已选中态" @change="onCheckTag"></t-check-tag>
         <t-check-tag custom-style="margin-right: 16px" variant="outline" theme="primary" content="未选中态" @change="onCheckTag"></t-check-tag>

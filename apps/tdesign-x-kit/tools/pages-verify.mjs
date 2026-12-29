@@ -120,3 +120,5 @@ node tools/ui-loop.mjs --reset --seed --rounds 5 # 回归闭环
 `;
 fs.writeFileSync(path.join(WORKSPACE, 'PAGES-REPORT.md'), md);
 console.log(`\n合计 ${report.passed}/${report.pages} 页通过 → PAGES-REPORT.md`);
+// 有失败页必须让父门禁（verify-all 阶段 4）感知，避免退出码 0 掩盖逐页问题
+if (report.passed !== report.pages) process.exit(1);
