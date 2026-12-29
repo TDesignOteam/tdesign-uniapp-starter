@@ -34,7 +34,12 @@ HBuilderX 工程用 HBuilderX 的「文件 → 导入 → 从本地目录导入�
 
 验收分层（按耗时审计结果）：默认全量 54 项约 14 分钟；日常迭代用 `node tools/verify-all.mjs --fast`（静态 + 5 端编译 + 8 个高价值交互门禁 + 12 页 CDP 抽样，32 项约 6 分钟）或 `--skip-heavy`（仅 22 个静态门禁，约 3s）；`node tools/verify-all.mjs --audit` 打印各门禁耗时排名（结果写入 `tools/out/acceptance.json` 的 `ms`/`durationMs`）。耗时大头为 `multiend-verify`(82s)、`prop-behavior-interaction-verify`(81s)、`pages-verify`(58s)、`payload-context-interaction-verify`(50s)，均为历史上捕获过真实缺陷的门禁，故保留而非删除。
 
-`uni_modules/tdesign-uniapp-x-lite/components/t-loading` 的 circular 形态：Web 直接用官方 `conic-gradient + radial mask`；App 蒸汽模式不支持该 CSS（官方 `background-image` 仅支持 3 参数 `linear-gradient`，`DrawableContext` 在 Vapor 全端不支持），故用官方 `<canvas>` 组件 + `arc()` 按 conic-gradient 公式做 36 段矢量渐隐弧，`globalAlpha` 逐段还原渐变、`color` 属性任意着色（含按钮内白色 loading），并随 UTS 12 帧旋转重绘。不使用位图 PNG；`createConicGradient` 虽在文档中出现，但 App UTS 类型未声明且运行时不可靠。
+`uni_modules/tdesign-uniapp-x-lite/components/t-loading` 的 circular 形态：Web 直接用官方 `conic-gradient + radial mask`；App 蒸汽模式不支持该 CSS（官方 `background-image` 仅支持 3 参数 `linear-gradient`，`DrawableContext` 在 Vapor 全端不支持），故组件内保留两条矢量实现并用 `CIRCULAR_NATIVE` 开关切换：
+
+- `true`（当前）：uni-app x 内置 `<loading>`，系统 GPU 线程渲染、不受主线程繁忙影响，`border-color` 支持 `color` 任意着色（含按钮内白色 loading），`paused` 对接 `pause` / `loading` 属性；形态是纯色细环带缺口，无渐变。
+- `false`：官方 `<canvas>` 组件 + `arc()` 按 conic-gradient 公式做 36 段矢量渐隐弧，`globalAlpha` 逐段还原渐变并随 UTS 12 帧旋转重绘，视觉更贴官方渐隐 C 环但更淡、需每帧重绘。
+
+两条实现均不使用位图 PNG 或第三方 UTS 插件；`createConicGradient` 虽在文档中出现，但 App UTS 类型未声明且运行时不可靠。
 
 88 个 demo 页的公共外壳已抽为 `t-demo-page`（对齐官方 `t-demo-header` + `t-demo` 的分层）：组件统一承载标题/描述/页面容器与默认插槽，页面只保留 `page__group` / `page__sub` / `page__row` 内容；`:section="false"` 走官方无白卡片版式。`tools/demo-shell-verify.mjs` 对账复用率、无重复标题节点、插槽与版式开关、导航标题一致性。`tools/out/` 与 `unpackage/` 为本地产物，不入库；其中 `device-coverage` 与 `geometry` 两个静态门禁依赖本地证据（真机巡检截图 `tools/out/device/*.png`、逐页指纹 `tools/out/ui/page-*.json`），干净 clone 需先跑 `device-pages-screenshot.mjs` 与 `pages-verify.mjs` 生成；`geometry.nodes` 阈值已上调至 ≥ 2100，旧证据需重新生成。
 
