@@ -55,7 +55,8 @@ function tap(): void {
 </script>
 
 <style>
-.t-paragraph { flex-direction: row; align-items: center; margin-top: 16rpx; margin-bottom: 16rpx; }
+.t-paragraph { flex-direction: column; align-items: flex-start; margin-top: 16rpx; margin-bottom: 16rpx; }
+.t-paragraph__text { width: 100%; }
 .t-paragraph--mark { background-color: #fcdf47; }
 .t-paragraph--code { background-color: #f3f3f3; border-radius: 6rpx; padding-left: 8rpx; padding-right: 8rpx; }
 .t-paragraph__text { font-size: 28rpx; line-height: 44rpx; }

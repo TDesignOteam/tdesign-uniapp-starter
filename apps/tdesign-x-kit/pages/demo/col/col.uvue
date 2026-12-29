@@ -1,15 +1,30 @@
 <template>
   <t-demo-page title="Layout 布局" desc="以规则的网格阵列来指导和规范页面中的版面布局以及信息分布，提高界面内布局的一致性，节约成本。" :section="false">
     <view class="page__content">
-    <t-row>
-      <t-col :span="8"><view class="page__col-dark">col-8</view></t-col>
-      <t-col :span="8" :offset="4"><view class="page__col-light">col-8 offset-4</view></t-col>
-    </t-row>
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础用法</text>
-      <t-row><t-col :span="12"><view class="page__col-dark">col-12</view></t-col><t-col :span="12"><view class="page__col-light">col-12</view></t-col></t-row>
+      <view class="col-example">
+        <t-row>
+          <t-col :span="8"><view class="col-cell col-dark"><text class="col-text">col-8</text></view></t-col>
+          <t-col :span="8"><view class="col-cell col-light"><text class="col-text">col-8</text></view></t-col>
+          <t-col :span="8"><view class="col-cell col-dark"><text class="col-text">col-8</text></view></t-col>
+        </t-row>
+        <t-row>
+          <t-col :span="4"><view class="col-cell col-dark"><text class="col-text">col-4</text></view></t-col>
+          <t-col :span="16" :offset="4"><view class="col-cell col-light"><text class="col-text">col-16 col-offset-4</text></view></t-col>
+        </t-row>
+        <t-row>
+          <t-col :span="12" :offset="12"><view class="col-cell col-dark"><text class="col-text">col-12 col-offset-12</text></view></t-col>
+        </t-row>
+      </view>
       <text class="page__sub">在列元素之间增加间距</text>
-      <t-row><t-col :span="8" :gutter="16"><view class="page__col-dark">gutter-16</view></t-col><t-col :span="8" :gutter="16"><view class="page__col-light">gutter-16</view></t-col><t-col :span="8" :gutter="16"><view class="page__col-box">gutter-16</view></t-col></t-row>
+      <view class="col-example">
+        <t-row>
+          <t-col :span="8" :gutter="16"><view class="col-cell col-dark"><text class="col-text">col-8</text></view></t-col>
+          <t-col :span="8" :gutter="16"><view class="col-cell col-light"><text class="col-text">col-8</text></view></t-col>
+          <t-col :span="8" :gutter="16"><view class="col-cell col-dark"><text class="col-text">col-8</text></view></t-col>
+        </t-row>
+      </view>
     </view>
   </t-demo-page>
 </template>
@@ -42,6 +57,11 @@ function onCheckTag(v: boolean): void {
 </script>
 
 <style>
+.col-example { margin-left: -32rpx; margin-right: -32rpx; }
+.col-cell { height: 96rpx; align-items: center; justify-content: center; margin-bottom: 32rpx; }
+.col-dark { background-color: #0052d9; }
+.col-light { background-color: #366ef4; }
+.col-text { font-size: 28rpx; line-height: 96rpx; color: #ffffff; }
 .page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
 .page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
 .page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }

@@ -1,12 +1,25 @@
 <template>
-  <t-demo-page title="Typography 排版" desc="排版用于文本基础编排和样式，使用排版组件，可以快速完成页面中的文本内容制作。" :section="false">
+  <t-demo-page title="Typography 排版" desc="排版用于文本基础编排和样式，使用排版组件，可以快速完成页面中的文本内容制作，同时配合其他组件完成深色与浅色模式切换等风格统一的需求。" :section="false">
     <view class="page__content">
-    <view class="page__row">
-      <t-text custom-style="margin-right: 16px" content="默认文本"></t-text>
-      <t-text custom-style="margin-right: 16px" content="品牌色" theme="primary" :strong="true"></t-text>
-      <t-text custom-style="margin-right: 16px" content="下划线" :underline="true"></t-text>
-      <t-text custom-style="margin-right: 16px" content="标记" :mark="true"></t-text>
-    </view>
+      <text class="page__sub">主题样式</text>
+      <view class="typography-example">
+        <t-text theme="primary" content="主色"></t-text>
+        <t-text theme="success" content="成功"></t-text>
+        <t-text theme="warning" content="警告"></t-text>
+        <t-text theme="error" content="错误"></t-text>
+        <t-text :mark="true" content="标记"></t-text>
+      </view>
+      <text class="page__sub">基础文本</text>
+      <view class="typography-example typography-example--block">
+        <t-text content="TDesign 是腾讯各业务团队在服务业务过程中沉淀的一套企业级设计体系。"></t-text>
+        <t-text :strong="true" content="加粗文本"></t-text>
+        <t-text :underline="true" content="下划线文本"></t-text>
+        <t-text :code="true" content="code"></t-text>
+      </view>
+      <text class="page__sub">可复制</text>
+      <view class="typography-example typography-example--border">
+        <t-text :copyable="true" content="这是一段可复制的文本"></t-text>
+      </view>
     </view>
   </t-demo-page>
 </template>
@@ -39,6 +52,9 @@ function onCheckTag(v: boolean): void {
 </script>
 
 <style>
+.typography-example { flex-direction: row; align-items: center; flex-wrap: wrap; justify-content: space-evenly; margin-bottom: 16px; }
+.typography-example--block { flex-direction: column; align-items: flex-start; }
+.typography-example--border { border-bottom: 1rpx solid #f3f3f3; padding-bottom: 24rpx; }
 .page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }
 .page__title { font-size: 48rpx; font-weight: 700; color: #000000e6; margin-top: 48rpx;  line-height: 64rpx;}
 .page__desc { font-size: 28rpx; color: #00000066; margin-top: 16rpx; margin-bottom: 0;  line-height: 44rpx;}

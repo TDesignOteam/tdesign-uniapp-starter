@@ -1,30 +1,32 @@
 <template>
-  <t-demo-page title="Typography 排版" desc="排版用于文本基础编排和样式，可快速完成页面中的文本内容制作。" :section="false">
+  <t-demo-page title="Typography 排版" desc="排版用于文本基础编排和样式，使用排版组件，可以快速完成页面中的文本内容制作，同时配合其他组件完成深色与浅色模式切换等风格统一的需求。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础文本</text>
-      <view class="page__row">
-        <t-paragraph custom-style="margin-right: 16px" content="TDesign uni-app 排版基础文本" @click="onTap"></t-paragraph>
+      <view class="typography-example typography-example--block">
+        <t-text content="TDesign 是腾讯各业务团队在服务业务过程中沉淀的一套企业级设计体系。"></t-text>
       </view>
       <text class="page__sub">组合用法</text>
-      <view class="page__row">
-        <t-paragraph custom-style="margin-right: 16px" :strong="true" content="加粗组合文本"></t-paragraph>
-      </view>
-      <view class="page__row">
-        <t-title custom-style="margin-right: 16px" level="h2" content="标题与正文组合"></t-title>
-        <t-text custom-style="margin-right: 16px" content="配套正文文本"></t-text>
+      <view class="typography-example typography-example--block">
+        <t-title content="What is TDesign" level="h2"></t-title>
+        <t-text :mark="true" content="TDesign 是腾讯各业务团队沉淀的企业级设计体系。"></t-text>
+        <t-paragraph :strong="true" content="统一的设计价值观、一致的设计语言与视觉风格，帮助用户形成连贯的产品体验。" @click="onTap"></t-paragraph>
       </view>
       <text class="page__sub">主题样式</text>
-      <view class="page__row">
-        <t-paragraph custom-style="margin-right: 16px" theme="success" content="成功色主题文本"></t-paragraph>
+      <view class="typography-example">
+        <t-text theme="primary" content="主色"></t-text>
+        <t-text theme="success" content="成功"></t-text>
+        <t-text theme="warning" content="警告"></t-text>
+        <t-text theme="error" content="错误"></t-text>
+        <t-text :mark="true" content="标记"></t-text>
       </view>
       <text class="page__sub">可复制</text>
-      <view class="page__row">
-        <t-text custom-style="margin-right: 16px" :copyable="true" content="点击复制这段文本" @copy="onCopy"></t-text>
+      <view class="typography-example typography-example--border">
+        <t-text :copyable="true" content="点击复制这段文本" @copy="onCopy"></t-text>
       </view>
       <text class="page__sub">文本省略</text>
-      <view class="page__row">
-        <t-paragraph custom-style="margin-right: 16px" :ellipsis="true" :rows="1" content="这是一段很长的文本内容用于演示文本省略能力点击后可以展开查看全部内容" @change="onExpand"></t-paragraph>
+      <view class="typography-example typography-example--border">
+        <t-paragraph :ellipsis="true" :rows="1" content="TDesign 秉承开放的设计理念从创立之初就采用开源协作的方式进行设计和开发。协作方案讨论、组件设计以及 API 设计，包括源代码在内均在公司内部完全开放，赢得了内部开发者和设计师的广泛关注。" @change="onExpand"></t-paragraph>
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
@@ -40,6 +42,9 @@ function onTap(): void { status.value = 'paragraph click'; }
 </script>
 
 <style>
+.typography-example { flex-direction: row; align-items: center; flex-wrap: wrap; justify-content: space-evenly; margin-bottom: 16px; }
+.typography-example--block { flex-direction: column; align-items: flex-start; }
+.typography-example--border { border-bottom: 1rpx solid #f3f3f3; padding-bottom: 24rpx; }
 .page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
 .page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
 .page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }

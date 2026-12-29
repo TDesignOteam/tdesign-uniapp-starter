@@ -41,6 +41,8 @@ HBuilderX 工程用 HBuilderX 的「文件 → 导入 → 从本地目录导入�
 
 两条实现均不使用位图 PNG 或第三方 UTS 插件；`createConicGradient` 虽在文档中出现，但 App UTS 类型未声明且运行时不可靠。
 
+示例形态对齐以官方 live 页（`static.tdesign.tencent.com/uniapp/live/#/pages-more/*`）与 `packages/uniapp-components/<c>/_example/<c>/<sub>/index.vue` 子示例为准：link 为 3 组 7 段全宽 `space-evenly` 行，Layout 为官方 `col` 聚合页的 3 行 base + gutter 行，Fab 为 4 个通栏 outline 按钮 + 骨架背景组，Typography 为 `paragraph` 聚合页 5 段形态（text/title 附属页共用官方 header 文案）。`tools/demo-variety-verify.mjs` 的变化度按子示例段归组，跨段复用官方组合不算退化；Layout 两页的重复栅格单元由 `demo.variety.grid` 专项对账。
+
 88 个 demo 页的公共外壳已抽为 `t-demo-page`（对齐官方 `t-demo-header` + `t-demo` 的分层）：组件统一承载标题/描述/页面容器与默认插槽，页面只保留 `page__group` / `page__sub` / `page__row` 内容；`:section="false"` 走官方无白卡片版式。`tools/demo-shell-verify.mjs` 对账复用率、无重复标题节点、插槽与版式开关、导航标题一致性。`tools/out/` 与 `unpackage/` 为本地产物，不入库；其中 `device-coverage` 与 `geometry` 两个静态门禁依赖本地证据（真机巡检截图 `tools/out/device/*.png`、逐页指纹 `tools/out/ui/page-*.json`），干净 clone 需先跑 `device-pages-screenshot.mjs` 与 `pages-verify.mjs` 生成；`geometry.nodes` 阈值已上调至 ≥ 2100，旧证据需重新生成。
 
 首页 `pages/index/index.uvue` 对齐官方 `tdesign-uniapp/example/src/pages/home`：TDesign logo + 7 个官方分类卡片 + 官方图标 + 页脚服务声明，由 `tools/home-alignment-verify.mjs` 对账分类名、图标、77 个官方子项文案与 67 个本工程 demo 页映射。另有多项静态守卫：`demo-official-verify`（官方示例对账）、`demo-example-shape-verify`（子示例形态 + 属性类型/事件/资源/空段守卫）、`template-vars-verify`（模板变量）、`steam-css-verify`（App 蒸汽模式 CSS 后代选择器）、`types-export-verify`（统一类型出口）。

@@ -3,38 +3,53 @@
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础文字链接</text>
-      <view class="page__row">
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接" :hover="true" @click="onTap('link')"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接" prefixIcon="link"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接" suffixIcon="jump"></t-link>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="跳转链接" :hover="true" @click="onTap('link')"></t-link>
+        <t-link size="small" content="跳转链接" :hover="true" @click="onTap('link')"></t-link>
       </view>
       <text class="page__sub">下划线文字链接</text>
-      <view class="page__row">
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="S号链接" suffixIcon="jump"></t-link>
-        <t-link custom-style="margin-right: 16px" theme="primary" content="M号链接" suffixIcon="jump"></t-link>
-        <t-link custom-style="margin-right: 16px" size="large" theme="primary" content="L号链接" suffixIcon="jump"></t-link>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="跳转链接" :underline="true" :hover="true"></t-link>
+        <t-link size="small" content="跳转链接" :underline="true" :hover="true"></t-link>
       </view>
       <text class="page__sub">前置图标文字链接</text>
-      <view class="page__row"><t-link custom-style="margin-right: 16px" size="small" theme="primary" content="前置图标" prefixIcon="link"></t-link></view>
-      <text class="page__sub">不同主题</text>
-      <view class="page__row">
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="danger" content="跳转链接"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="warning" content="跳转链接"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="success" content="跳转链接"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接" :underline="true"></t-link>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="跳转链接" prefix-icon="link" :hover="true"></t-link>
+        <t-link size="small" content="跳转链接" prefix-icon="link" :hover="true"></t-link>
       </view>
       <text class="page__sub">后置图标文字链接</text>
-      <view class="page__row">
-        <t-link custom-style="margin-right: 16px" size="small" theme="primary" content="跳转链接" :disabled="true"></t-link>
-        <t-link custom-style="margin-right: 16px" size="small" theme="danger" content="跳转链接" :disabled="true"></t-link>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
+        <t-link size="small" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
       </view>
       <text class="page__group">02 组件状态</text>
+      <text class="page__sub">不同主题</text>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
+        <t-link size="small" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
+        <t-link size="small" theme="danger" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
+      </view>
+      <view class="link-example">
+        <t-link size="small" theme="warning" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
+        <t-link size="small" theme="success" content="跳转链接" suffix-icon="jump" :hover="true"></t-link>
+      </view>
       <text class="page__sub">禁用状态</text>
-      <view class="page__row"><t-link custom-style="margin-right: 16px" theme="primary" content="禁用链接" :disabled="true"></t-link><t-link custom-style="margin-right: 16px" content="自定义颜色" color="#d54941"></t-link></view>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="跳转链接" suffix-icon="jump" :disabled="true" :hover="true"></t-link>
+        <t-link size="small" content="跳转链接" suffix-icon="jump" :disabled="true"></t-link>
+        <t-link size="small" theme="danger" content="跳转链接" suffix-icon="jump" :disabled="true"></t-link>
+      </view>
+      <view class="link-example">
+        <t-link size="small" theme="warning" content="跳转链接" suffix-icon="jump" :disabled="true"></t-link>
+        <t-link size="small" theme="success" content="跳转链接" suffix-icon="jump" :disabled="true"></t-link>
+      </view>
       <text class="page__group">03 组件样式</text>
       <text class="page__sub">链接尺寸</text>
-      <view class="page__row"><t-link custom-style="margin-right: 16px" content="大尺寸链接" size="large"></t-link><t-link custom-style="margin-right: 16px" content="小尺寸链接" size="small"></t-link></view>
+      <view class="link-example">
+        <t-link size="small" theme="primary" content="S号链接" suffix-icon="jump" :hover="true"></t-link>
+        <t-link theme="primary" content="M号链接" suffix-icon="jump" :hover="true"></t-link>
+        <t-link size="large" theme="primary" content="L号链接" suffix-icon="jump" :hover="true"></t-link>
+      </view>
     </view>
     <text class="page__status">{{ status }}</text>
   </t-demo-page>
@@ -68,6 +83,7 @@ function onCheckTag(v: boolean): void {
 </script>
 
 <style>
+.link-example { flex-direction: row; align-items: center; justify-content: space-evenly; height: 96rpx; background-color: #ffffff; margin-left: -32rpx; margin-right: -32rpx; }
 .page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
 .page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
 .page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }

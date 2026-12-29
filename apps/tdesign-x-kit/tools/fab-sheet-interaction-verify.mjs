@@ -73,8 +73,8 @@ try {
 
   await open('fab');
   check('fab.visible', await evaluate(`!!document.querySelector('.t-fab__button')`), '悬浮按钮常驻', 'Fab fixed 常驻');
-  await clickText('带文字');
-  check('fab.with-text', await evaluate(`(document.querySelector('.t-fab__button')||{}).textContent?.includes('新建')`), await status(), '切换为图标+文字');
+  await clickText('图标加文字悬浮按钮');
+  check('fab.with-text', await evaluate(`(document.querySelector('.t-fab__button')||{}).textContent?.includes('分享给朋友')`), await status(), '切换为官方图标+文字形态');
   await clickSel('.t-fab', 0);
   check('fab.click', (await status()).includes('fab: click'), await status(), '点击悬浮按钮 → click emit');
 

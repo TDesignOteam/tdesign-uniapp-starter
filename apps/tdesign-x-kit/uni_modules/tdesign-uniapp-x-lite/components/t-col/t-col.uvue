@@ -21,8 +21,10 @@ const rootStyle = computed<string>(() => {
   let v: number = props.span;
   if (v < 0) v = 0;
   if (v > 24) v = 24;
-  let s: string = 'width: ' + Math.round(v / 24 * 100).toString() + '%';
-  if (props.offset > 0) s += '; margin-left: ' + Math.round(props.offset / 24 * 100).toString() + '%';
+  // 两位小数栅格精度：官方 4 + 16 offset-4 需在同一行，整数取整会得 17%+67%+17%=101% 而换行
+  const pct = (n: number): string => (Math.floor(n / 24 * 10000) / 100).toString() + '%';
+  let s: string = 'width: ' + pct(v);
+  if (props.offset > 0) s += '; margin-left: ' + pct(props.offset);
   if (props.gutter > 0) s += '; padding-left: ' + props.gutter.toString() + 'rpx; padding-right: ' + props.gutter.toString() + 'rpx';
   return s;
 });

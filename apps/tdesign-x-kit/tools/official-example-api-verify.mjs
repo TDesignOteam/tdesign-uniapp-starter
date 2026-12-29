@@ -90,7 +90,7 @@ async fn({ evaluate, click, waitPage, sleep, check }) {
 
   // fab: draggable 拖拽包裹
   await waitPage(U('fab'));
-  await click('.t-button', 0, '开启拖拽');
+  await click('.t-button', 0, '可移动悬浮按钮');
   const fd = await evaluate(`document.querySelectorAll('.t-draggable').length`);
   check('officialApi.fab.draggable', fd === 1, fd, 'draggable=all 启用悬浮按钮拖拽包裹');
 
