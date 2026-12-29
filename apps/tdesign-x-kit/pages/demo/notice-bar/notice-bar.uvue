@@ -2,7 +2,6 @@
   <t-demo-page title="NoticeBar 公告栏" desc="用于展示一条或多条公告信息。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础公告栏</text>
       <t-notice-bar custom-style="margin-right: 16px" content="这是一条提示信息" @click="onTap"></t-notice-bar>
       <text class="page__group">02 组件状态</text>
       <text class="page__sub">公告栏类型有普通（info）、警示（warning）、成功（success）、错误（error）</text>

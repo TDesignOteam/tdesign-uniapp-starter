@@ -30,12 +30,10 @@
         <t-tag custom-style="margin-right: 16px" size="small" variant="light" content="小"></t-tag>
       </view>
       <text class="page__group">03 组件尺寸</text>
-      <text class="page__sub">04 可关闭</text>
       <view class="page__row">
         <t-tag custom-style="margin-right: 16px" :closable="true" variant="light" content="可关闭" @close="onTap('close')"></t-tag>
         <t-tag custom-style="margin-right: 16px" :closable="true" variant="outline" content="可关闭"></t-tag>
       </view>
-      <text class="page__sub">05 禁用</text>
       <view class="page__row">
         <t-tag custom-style="margin-right: 16px" :disabled="true" variant="dark" content="禁用"></t-tag>
         <t-tag custom-style="margin-right: 16px" :disabled="true" variant="light" content="禁用"></t-tag>

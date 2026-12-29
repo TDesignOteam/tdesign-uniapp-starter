@@ -8,7 +8,6 @@
         <t-qrcode custom-style="margin-right: 16px" value="uniappx" color="#0052d9" :size="120"></t-qrcode>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">过期 / 加载中</text>
       <view class="page__row">
         <t-qrcode custom-style="margin-right: 16px" value="expired" status="expired" :size="120" @refresh="onRefresh" :status-render="true"></t-qrcode>
         <t-qrcode custom-style="margin-right: 16px" value="loading" status="loading" :size="120"></t-qrcode>
