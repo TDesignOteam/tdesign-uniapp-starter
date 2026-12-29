@@ -1,7 +1,7 @@
 <template>
   <view :class="rootClass" :style="rootStyle + '; ' + customStyle">
     <view v-if="indicator" :class="spinnerClass" :style="spinnerStyle">
-      <image v-if="theme === 'circular'" class="t-loading__circular-image" src="/static/loading-circular.png" :style="circularImageStyle"></image>
+      <canvas v-if="theme === 'circular'" :id="canvasId" class="t-loading__circular-canvas" :style="circularImageStyle"></canvas>
       <view v-if="theme === 'circular' || theme === 'spinner'" v-for="(n, i) in bar12" :key="i" :class="dotClass(i)" :style="dotWrapStyle()">
         <view :class="barClass()" :style="barStyle()"></view>
       </view>
@@ -18,12 +18,13 @@
  * TDesign Loading — 按 loading.less 还原 circular / spinner / dots / custom 四形态。
  * 几何：外层 .t-loading__dot-N 是 100% 旋转容器（rotate(i*30deg) + 渐隐 opacity），
  *       内层 .t-loading__bar 是条本体（真实 view 代替官方 ::before，蒸汽模式不支持伪元素）。
- *       circular 在 App 端改用按官方 conic-gradient 公式生成的渐变环 PNG（12 段弧已弃用），Web 端直接用官方 CSS；
+ *       circular 在 App 端用官方 <canvas> + arc 按 conic-gradient 公式做 36 段矢量渐隐弧并逐帧旋转，Web 端用官方 CSS 渐变；
  *       spinner 的内层是径向短条，即官方 &--spinner __dot::before 的 5rpx x 25%。
  * 尺寸：App 蒸汽模式对 %/rpx/margin-* 百分比解析不可靠，几何一律用 UTS 算出的 px 内联。
  * 动画：Web 用官方 rotate / rotateReverse / dotting 关键帧；App 用 UTS 12 帧（30deg 与栅格同步）。
  */
-import { computed, ref, onUnmounted } from 'vue';
+import { computed, ref, onUnmounted, onMounted, getCurrentInstance, watch } from 'vue';
+import { nextCanvasId } from '../../common/x-kit.uts';
 const props = defineProps({
   delay: { type: Number, default: 0 },
   progress: { type: Number, default: 0 },
@@ -86,6 +87,59 @@ const spinnerStyle = computed<string>(() => {
 });
 const textClass = computed<string>(() => 't-loading__text t-loading__text--' + props.layout);
 const barColor = computed<string>(() => props.color.length > 0 ? props.color : '#0052d9');
+// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+const canvasId = nextCanvasId();
+let ctx2d: CanvasRenderingContext2D | null = null;
+function paintCircular(c: CanvasRenderingContext2D): void {
+  const s = sizePx.value;
+  c.clearRect(0, 0, s, s);
+  const R = s / 2;
+  c.save();
+  c.translate(R, R);
+  c.rotate(animFrame.value * Math.PI / 6);
+  c.translate(-R, -R);
+  c.lineWidth = 0.52;
+  c.strokeStyle = barColor.value;
+  // 官方 conic-gradient(from 180deg, transparent 60deg, currentColor 330deg, transparent 360deg)
+  // 用 36 段矢量弧逐段还原渐隐；App UTS 运行时 createConicGradient 不可用
+  const seg = 36;
+  for (let i = 0; i < seg; i++) {
+    const t = i / seg;
+    let a = 0;
+    if (t >= 0.167 && t < 0.917) a = (t - 0.167) / 0.75;
+    else if (t >= 0.917) a = 1 - (t - 0.917) / 0.083;
+    if (a <= 0.02) continue;
+    c.globalAlpha = a;
+    c.beginPath();
+    c.arc(R, R, R - 0.26, t * Math.PI * 2 + Math.PI, (t + 1.05 / seg) * Math.PI * 2 + Math.PI, false);
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+  c.restore();
+  c.draw();
+}
+function drawCircular(): void {
+  if (ctx2d != null) { paintCircular(ctx2d); return; }
+  const instance = getCurrentInstance()?.proxy;
+  uni.createCanvasContextAsync({
+    id: canvasId as string.IDString,
+    component: instance,
+    success: (ctx: CanvasContext) => {
+      const c = ctx.getContext('2d');
+      if (c == null) return;
+      const dpr = uni.getWindowInfo().pixelRatio;
+      const s = sizePx.value;
+      c.canvas.width = s * dpr;
+      c.canvas.height = s * dpr;
+      c.scale(dpr, dpr);
+      ctx2d = c;
+      paintCircular(c);
+    }
+  });
+}
+onMounted(drawCircular);
+watch(animFrame, drawCircular);
+// #endif
 /** 外层旋转容器：必须是与 spinner 同尺寸的 px 方块，rotate 才会绕圆心 */
 function dotWrapStyle(): string {
   const s: number = sizePx.value;
@@ -159,7 +213,7 @@ function dotsDotStyle(i: number): string {
 .t-loading__text--horizontal { margin-left: 16rpx; }
 .t-loading__text--vertical { margin-top: 12rpx; }
 /* #ifdef WEB */
-.t-loading__circular-image { display: none; }
+.t-loading__circular-canvas { display: none; }
 /* 官方 loading.less：circular 为 conic-gradient + radial mask 的 C 形渐变环，Web 直接还原；
    App 蒸汽模式不支持 conic-gradient/mask，仍用 12 段离散弧 + UTS 帧动画近似 */
 .t-loading__spinner--circular {
@@ -183,8 +237,8 @@ function dotsDotStyle(i: number): string {
 .t-loading__indicator--pause { animation-play-state: paused; }
 /* #endif */
 /* #ifdef APP-ANDROID || APP-IOS || APP-HARMONY */
-/* App 蒸汽模式不支持 conic-gradient/mask：用官方等价渐变环 PNG + 帧旋转，隐藏 12 段近似弧 */
-.t-loading__circular-image { position: absolute; left: 0px; top: 0px; }
+/* App 蒸汽模式不支持 conic-gradient/mask：circular 用 <canvas> 矢量渐隐弧 + 逐帧旋转，隐藏 12 段近似弧 */
+.t-loading__circular-canvas { position: absolute; left: 0px; top: 0px; }
 .t-loading__bar--circular { display: none; }
 /* UTS 12 帧 × 30deg，与官方 .generate(12) 栅格严格同步 */
 .t-loading__indicator--frame-0 { transform: rotate(0deg); }

@@ -56,3 +56,10 @@ export function joinClasses(base: string, parts: Array<string>): string {
 export function touchX(e: TouchEvent): number { return e.touches[0].clientX; }
 export function touchY(e: TouchEvent): number { return e.touches[0].clientY; }
 export function touchChangedX(e: TouchEvent): number { return e.changedTouches[0].clientX; }
+
+/** canvas 组件 id 全局唯一（共享模块单例计数器，组件内模块变量不共享） */
+let canvasSeq = 0;
+export function nextCanvasId(): string {
+  canvasSeq++;
+  return 't-loading-canvas-' + canvasSeq.toString();
+}

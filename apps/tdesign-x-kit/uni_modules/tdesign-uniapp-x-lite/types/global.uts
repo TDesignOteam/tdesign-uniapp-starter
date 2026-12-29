@@ -41,5 +41,5 @@ export function makeExpandedContext(v: boolean): UTSJSONObject {
 }
 
 // ===== 公共层统一出口 =====
-export { splitComma, splitSemi, propStr, propNum, propBool, withPx, trimByCharacter, joinClasses, touchX, touchY, touchChangedX } from '../common/x-kit.uts';
+export { splitComma, splitSemi, propStr, propNum, propBool, withPx, trimByCharacter, joinClasses, touchX, touchY, touchChangedX, nextCanvasId } from '../common/x-kit.uts';
 export { useFrameAnimation } from '../common/use-frame.uts';
