@@ -9,7 +9,6 @@
       <text class="page__group">02 组件状态</text>
       <text class="page__sub">禁用状态</text>
       <t-dropdown-menu custom-style="margin-right: 16px" labels="筛选,排序" options="选项一,选项二" disabled-indexes="1"></t-dropdown-menu>
-      <text class="page__sub">无遮罩 / 自定义箭头</text>
       <t-dropdown-menu custom-style="margin-right: 16px" labels="筛选" options="选项一,选项二" :show-overlay="false" arrow-icon="chevron-down" :close-on-click-overlay="false" :duration="500" :z-index="12000"></t-dropdown-menu>
       <text class="page__status">{{ status }}</text>
     </view>

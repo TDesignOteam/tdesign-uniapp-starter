@@ -5,11 +5,9 @@
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">水平分割线</text>
       <t-divider></t-divider>
-      <text class="page__sub">带文字的分割线</text>
       <t-divider content="文字信息" align="left"></t-divider>
       <t-divider content="文字信息"></t-divider>
       <t-divider content="文字信息" align="right"></t-divider>
-      <text class="page__sub">垂直分割线</text>
       <view class="page__row">
         <text class="page__vtext">文字信息</text>
         <t-divider custom-style="margin-right: 16px" layout="vertical"></t-divider>

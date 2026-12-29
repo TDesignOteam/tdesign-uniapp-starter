@@ -2,11 +2,9 @@
   <t-demo-page title="Textarea 多行文本框" desc="用于多行文本输入。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础多行输入 / 带标签与计数器</text>
       <t-textarea custom-style="margin-right: 16px" @change="onChange"></t-textarea>
       <t-textarea custom-style="margin-right: 16px" label="描述" :indicator="true" :maxlength="100" @change="onChange"></t-textarea>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">边框 / 禁用</text>
       <t-textarea custom-style="margin-right: 16px" :bordered="true" placeholder="带边框"></t-textarea>
       <t-textarea custom-style="margin-right: 16px" :disabled="true" placeholder="禁用态"></t-textarea>
       <text class="page__sub">基础多行文本框</text>

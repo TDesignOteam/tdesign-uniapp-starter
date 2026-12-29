@@ -2,7 +2,6 @@
   <t-demo-page title="TreeSelect 树形选择器" desc="用于左右两栏的层级选择。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">点击左栏切换 / 右栏选中</text>
       <t-tree-select custom-style="margin-right: 16px" options="省份:北京,上海,广东;城市:朝阳,海淀,浦东" @change="onChange"></t-tree-select>
       <text class="page__sub">基础树形选择器</text>
       <view class="page__row">

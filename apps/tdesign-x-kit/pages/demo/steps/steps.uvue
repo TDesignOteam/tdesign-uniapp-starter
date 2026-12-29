@@ -2,7 +2,6 @@
   <t-demo-page title="Steps 步骤条" desc="用于展示一项任务的操作进度或流程节点。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">横向步骤条（父派发 status，点击切换 current）</text>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="current" :contents="contents" @change="onChange"></t-steps>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="上一步" @click="prev"></t-button>
@@ -13,7 +12,6 @@
       <t-steps custom-style="margin-right: 16px" :options="options" :current="1" current-status="error"></t-steps>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="3" theme="dot"></t-steps>
       <text class="page__group">03 特殊类型</text>
-      <text class="page__sub">纵向步骤条</text>
       <t-steps custom-style="margin-right: 16px" :options="options" :current="1" layout="vertical" :contents="contents"></t-steps>
       <text class="page__status">{{ status }}</text>
     </view>

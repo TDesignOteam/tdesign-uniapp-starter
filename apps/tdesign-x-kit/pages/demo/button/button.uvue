@@ -89,7 +89,6 @@
         <t-button size="large" theme="light" variant="outline" content="描边按钮"></t-button>
         <t-button size="large" theme="light" variant="text" content="文字按钮"></t-button>
       </view>
-      <text class="page__sub">loading 属性透传 / 自定义 hover 类</text>
       <view class="button-example">
         <t-button size="large" theme="primary" :loading="true" :loading-props="loadingCfg" content="自定义 loading"></t-button>
         <t-button size="large" theme="light" :hover="true" hover-class="my-hover" content="自定义 hover"></t-button>

@@ -2,14 +2,11 @@
   <t-demo-page title="Avatar 头像" desc="用于展示用户或实体的头像。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">图标 / 文字 / 图片</text>
       <view class="page__row">
         <t-avatar custom-style="margin-right: 16px" icon="user"></t-avatar>
         <t-avatar custom-style="margin-right: 16px" alt="A"></t-avatar>
         <t-avatar custom-style="margin-right: 16px" icon="user" size="large"></t-avatar>
       </view>
-      <text class="page__group">02 特殊类型</text>
-      <text class="page__sub">尺寸 / 形状 / 徽标</text>
       <view class="page__row">
         <t-avatar custom-style="margin-right: 16px" icon="user" size="small" shape="round"></t-avatar>
         <t-avatar custom-style="margin-right: 16px" alt="B" :bordered="true"></t-avatar>
@@ -30,13 +27,14 @@
       <view class="page__row">
         <t-avatar custom-style="margin-right: 16px" icon="user" size="large" shape="round"></t-avatar>
       </view>
-      <text class="page__sub">带操作的头像组</text>
-      <view class="page__row"><t-avatar-group custom-style="margin-right: 16px" images="/static/icon1.png,/static/icon2.png,/static/logo.png,/static/icon1.png" cascading="right-up" :max="2" @collapsedItemClick="onGroupClick"></t-avatar-group></view>
+      <text class="page__group">02 特殊类型</text>
       <text class="page__sub">纯展示的头像组</text>
       <view class="page__row">
         <t-avatar-group custom-style="margin-right: 16px" images="/static/icon1.png,/static/icon2.png,/static/logo.png,/static/icon1.png,/static/icon2.png,/static/logo.png" :max="5" collapse-avatar="+5"></t-avatar-group>
         <t-avatar custom-style="margin-right: 16px" alt="C" :bordered="true" :image-props="objCfg" image="/static/icon1.png"></t-avatar>
       </view>
+      <text class="page__sub">带操作的头像组</text>
+      <view class="page__row"><t-avatar-group custom-style="margin-right: 16px" images="/static/icon1.png,/static/icon2.png,/static/logo.png,/static/icon1.png" cascading="right-up" :max="2" @collapsedItemClick="onGroupClick"></t-avatar-group></view>
       <text class="page__group">03 组件尺寸</text>
       <text class="page__sub">组件尺寸</text>
       <view class="page__row">

@@ -2,13 +2,11 @@
   <t-demo-page title="Form 表单" desc="用于组合表单项并统一提交。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础表单（提交 / 重置）</text>
       <t-form custom-style="margin-right: 16px" data="name,age" @submit="onSubmit" @reset="onReset">
         <t-form-item label="用户名" name="name" :required-mark="true"><text class="page__vtext">输入区</text></t-form-item>
         <t-form-item label="年龄" name="age" :colon="true" label-align="right"><text class="page__vtext">输入区</text></t-form-item>
       </t-form>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">冒号 / 标签左对齐</text>
       <t-form custom-style="margin-right: 16px" :colon="true" label-align="left" label-width="100">
         <t-form-item label="备注" help="辅助说明" content-align="center"><text class="page__vtext">内容</text></t-form-item>
       </t-form>

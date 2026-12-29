@@ -2,7 +2,6 @@
   <t-demo-page title="Rate 评分" desc="用于对某一事项进行评级或满意度评价。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础评分 / 自定义数量</text>
       <view class="page__row">
         <t-rate custom-style="margin-right: 16px" :value="value" @change="onChange"></t-rate>
       </view>
@@ -11,7 +10,6 @@
         <t-rate custom-style="margin-right: 16px" :count="8" :value="4"></t-rate>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">辅助文字 / 禁用 / 自定义颜色</text>
       <view class="page__row">
         <t-rate custom-style="margin-right: 16px" :value="3" :show-text="true"></t-rate>
       </view>
@@ -21,7 +19,6 @@
         <t-rate custom-style="margin-right: 16px" :value="2.5" :allow-half="true"></t-rate>
       </view>
       <text class="page__group">03 组件样式</text>
-      <text class="page__sub">图标尺寸 / 间距</text>
       <view class="page__row">
         <t-rate custom-style="margin-right: 16px" :value="3" size="32px"></t-rate>
         <t-rate custom-style="margin-right: 16px" :value="3" :gap="16"></t-rate>

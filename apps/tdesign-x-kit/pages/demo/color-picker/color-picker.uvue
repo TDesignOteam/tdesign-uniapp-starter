@@ -2,7 +2,6 @@
   <t-demo-page title="ColorPicker 颜色选择器" desc="用于选择预设颜色。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">点击打开色板</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选择颜色" @click="open(0)"></t-button>
       </view>

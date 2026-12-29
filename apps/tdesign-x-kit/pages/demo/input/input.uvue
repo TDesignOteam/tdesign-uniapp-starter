@@ -2,11 +2,9 @@
   <t-demo-page title="Input 输入框" desc="用于单行文本输入。" :section="false">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
-      <text class="page__sub">基础输入框 / 带标签</text>
       <t-input custom-style="margin-right: 16px" label="用户名" @change="onChange" :clearable="true"></t-input>
       <t-input custom-style="margin-right: 16px" label="前缀图标" prefix-icon="user" @change="onChange"></t-input>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">状态 / 提示 / 禁用 / 无边框</text>
       <t-input custom-style="margin-right: 16px" label="邮箱" status="error" tips="请输入正确邮箱"></t-input>
       <t-input custom-style="margin-right: 16px" label="禁用" :disabled="true"></t-input>
       <t-input custom-style="margin-right: 16px" label="无边框" :borderless="true"></t-input>

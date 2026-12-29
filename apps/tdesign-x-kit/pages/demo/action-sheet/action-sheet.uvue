@@ -8,7 +8,6 @@
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="带描述" @click="openDesc"></t-button>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">左对齐 / 无取消按钮</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="左对齐" @click="openLeft"></t-button>
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="无取消" @click="openNoCancel"></t-button>

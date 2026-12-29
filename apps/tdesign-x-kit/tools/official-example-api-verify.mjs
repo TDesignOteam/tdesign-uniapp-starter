@@ -51,9 +51,9 @@ async fn({ evaluate, click, waitPage, sleep, check }) {
   await click('.t-action-sheet__list-item', 2);
   check('officialApi.actionSheet.disabledClick', (await status()).startsWith('open:'), await status(), '禁用项点击不触发 selected');
 
-  // avatar: 带操作的头像组（t-avatar-group 折叠点击）
+  // avatar: 带操作的头像组（官方顺序：纯展示组在前、带操作组在后）
   await waitPage(U('avatar'));
-  const av = await evaluate(`(() => { const g=document.querySelector('.t-avatar-group');
+  const av = await evaluate(`(() => { const g=document.querySelectorAll('.t-avatar-group')[1];
     return { avatars: g?.querySelectorAll('.t-avatar').length || 0, collapse: g?.querySelector('.t-avatar-group__collapse-text')?.textContent.trim() || '' }; })()`);
   check('officialApi.avatar.group', av.avatars === 2 && av.collapse === '+2', JSON.stringify(av), '头像组按 max 折叠并生成 +N 操作入口');
 

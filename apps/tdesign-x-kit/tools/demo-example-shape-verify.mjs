@@ -177,12 +177,17 @@ for (const p of demoFiles) {
 const OFF_ROOT = '/Users/guowangyang/Documents/github/1.tdesign/tdesign-miniprogram/packages/uniapp-components';
 const plainBad = [];
 let plainPages = 0;
+const extraSegs = [];
 for (const c of fs.readdirSync(path.join(ROOT, 'pages/demo'))) {
   const of = path.join(OFF_ROOT, c, '_example', c + '.vue');
   const mf = path.join(ROOT, 'pages/demo', c, c + '.uvue');
   if (!fs.existsSync(of) || !fs.existsSync(mf)) continue;
   const o = fs.readFileSync(of, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
-  const hasDesc = [...o.matchAll(/<t-demo\s([^>]*)>/g)].some(t => /desc="/.test(t[1]));
+  const descs = new Set([...o.matchAll(/<t-demo\s([^>]*)>/g)].map(t => (t[1].match(/desc="([^"]*)"/) || [])[1]).filter(Boolean));
+  for (const x of segments(fs.readFileSync(mf, 'utf8'))) {
+    if (!descs.has(x.sub)) extraSegs.push(`${c} :: ${x.sub}`);
+  }
+  const hasDesc = descs.size > 0;
   if (hasDesc) continue;
   plainPages++;
   const subs = segments(fs.readFileSync(mf, 'utf8'));
@@ -194,7 +199,7 @@ const CHECKS = [
   { id: 'shape.rules', desc: `可判定形态断言 = ${RULES.length}（逐轮提升）`, pass: rows.length === RULES.length, got: rows.length },
   { id: 'shape.hits', desc: '官方子示例形态断言 = 100%（逐轮提升）', pass: hit === rows.length, got: `${hit}/${rows.length} (${(hit / rows.length * 100).toFixed(1)}%)` },
   { id: 'shape.emptySegments', desc: 'page__sub 空段 = 0（防有文案无实例占位）',
-    pass: subTotal >= 375 && emptySegs.length === 0,
+    pass: subTotal >= 343 && emptySegs.length === 0,
     got: `${subTotal} 段，${emptySegs.length} 处空段` },
   { id: 'shape.propTypes', desc: 'demo + 组件模板静态/动态属性类型对账错配 = 0（防 Vue prop 类型告警与渲染退化）',
     pass: propTypes.size >= 88 && propCount >= 2900 && typeBad.length === 0,
@@ -205,6 +210,8 @@ const CHECKS = [
   { id: 'shape.staticAssets', desc: 'demo 静态资源引用存在（仅允许官方错误态占位图 1 处）',
     pass: assetCount >= 18 && assetBad.length === 0,
     got: `${assetCount} 处引用，${assetBad.length} 处缺失` },
+  { id: 'shape.extraSegments', desc: '官方 desc 之外的额外子示例段 ≤ 7（逐轮收口棘轮）',
+    pass: extraSegs.length <= 7, got: `${extraSegs.length} 处额外段` },
   { id: 'shape.plainGroups', desc: '官方只有分组无 desc 的页 = 0 个额外子示例标题（防虚构版式）',
     pass: plainPages >= 7 && plainBad.length === 0, got: `${plainPages} 页，${plainBad.length} 页有额外标题` },
   { id: 'shape.emitBindings', desc: 'demo 事件绑定均在组件 defineEmits 声明（防静默失效回调）',
@@ -220,6 +227,7 @@ for (const b of handlerBad.slice(0, 10)) console.log(`  HANDLER ${b}`);
 for (const b of assetBad.slice(0, 10)) console.log(`  ASSET ${b}`);
 for (const b of emptySegs.slice(0, 10)) console.log(`  EMPTY ${b}`);
 for (const b of plainBad.slice(0, 10)) console.log(`  PLAIN ${b}`);
+for (const b of extraSegs.slice(0, 10)) console.log(`  EXTRA ${b}`);
 for (const b of emitBad.slice(0, 10)) console.log(`  EMIT ${b}`);
 console.log(`\n子示例形态门禁 ${CHECKS.filter(c => c.pass).length}/${CHECKS.length} → ${pass ? 'PASS' : 'FAIL'}`);
 process.exit(pass ? 0 : 1);

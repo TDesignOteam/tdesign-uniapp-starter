@@ -2,7 +2,6 @@
   <t-demo-page title="Cascader 级联选择器" desc="用于多层级数据的分级选择。" :section="false">
     <view class="page__content">
       <text class="page__group">01 类型</text>
-      <text class="page__sub">三级级联 / 点击打开</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="选择地区" @click="open(0)"></t-button>
       </view>
@@ -38,7 +37,6 @@
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开" @click="open(6)"></t-button>
         <t-cascader :visible="active === 6" options="北京,上海,广东;城区,郊区;朝阳,海淀" :value="value" @change="onChange" @update:visible="onVisible" custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" :filterable="true"></t-cascader>
       </view>
-      <text class="page__sub">示例 7</text>
       <view class="page__row">
         <t-button custom-style="margin-right: 16px" size="small" theme="primary" variant="outline" content="打开" @click="open(7)"></t-button>
         <t-cascader :visible="active === 7" options="北京,上海,广东;城区,郊区;朝阳,海淀" :value="value" @change="onChange" @update:visible="onVisible" custom-style="margin-right: 16px; width: 300rpx; height: 80rpx" title="自定义标题" :close-btn="true" :popup-props="objCfg" :keys="keyCfg"></t-cascader>

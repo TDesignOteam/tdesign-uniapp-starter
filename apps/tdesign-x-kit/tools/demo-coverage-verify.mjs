@@ -23,7 +23,10 @@ for (const key of dirs) {
   const sub = (s.match(/<text class="page__sub"/g) || []).length;
   const inst = (s.match(/<t-[a-z-]+\b/g) || []).length;
   const titled = (a.match(/<t-demo\s+title=/g) || []).length;
-  const blocks = (a.match(/<t-demo\b/g) || []).length;
+  // 官方文案节点数 = title 分组数 + desc 子示例数；<t-demo-header>/<t-demo-navbar> 不是子示例块
+  const demoTags = (a.match(/<t-demo\s[^>]*>/g) || []);
+  const descCount = demoTags.filter(t => /desc=/.test(t)).length;
+  const blocks = titled + descCount;
   const children = fs.readdirSync(path.join(SRC, key, '_example'), { withFileTypes: true })
     .filter(d => d.isDirectory() && fs.existsSync(path.join(SRC, key, '_example', d.name, 'index.vue'))).length;
   const groupRate = titled > 0 ? +(g / titled).toFixed(3) : 1;
@@ -38,7 +41,7 @@ const weak = rows.filter(r => r.groupRate < 0.6 || r.instances < 4);
 const CHECKS = [
   { id: 'demo.coverage.complete', desc: `${rows.length} 个有官方聚合页的 demo 全部统计`, pass: rows.length >= 69, got: rows.length },
   { id: 'demo.coverage.group', desc: '分组覆盖均值 = 1.00（title 分组，棘轮满额）', pass: avgGroup >= 1, got: avgGroup },
-  { id: 'demo.coverage.blocks', desc: '分组+子标题覆盖均值 ≥ 1.00（全部 demo 块）', pass: avgBlock >= 1, got: avgBlock },
+  { id: 'demo.coverage.blocks', desc: '分组+子标题覆盖均值 ≥ 1.00（官方有文案的 demo 块）', pass: avgBlock >= 1, got: avgBlock },
 ];
 const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'demo-coverage.json'), JSON.stringify({ at: new Date().toISOString(), pass, avgGroup, avgBlock, checks: CHECKS, weak, rows }, null, 2));

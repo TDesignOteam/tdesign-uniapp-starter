@@ -2,7 +2,6 @@
   <t-demo-page title="Skeleton 骨架屏" desc="用于在内容加载完成前展示占位结构。" :section="false">
     <view class="page__content">
       <text class="page__group">01 骨架屏类型</text>
-      <text class="page__sub">文本 / 段落 / 头像 / 图片</text>
       <t-skeleton custom-style="margin-right: 16px" theme="text"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" theme="paragraph" row-col="1,2,1"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" theme="avatar" row-col="1,1"></t-skeleton>
@@ -14,7 +13,6 @@
       <text class="page__sub">图文组合骨架屏</text>
       <t-skeleton custom-style="margin-right: 16px" theme="image" row-col="1,1,1"></t-skeleton>
       <text class="page__group">02 组件动效</text>
-      <text class="page__sub">渐变动画 / 闪烁动画 / 加载完成</text>
       <t-skeleton custom-style="margin-right: 16px" animation="gradient"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" animation="flashed" :delay="1500"></t-skeleton>
       <t-skeleton custom-style="margin-right: 16px" :loading="false"><text class="page__vtext">加载完成的内容</text></t-skeleton>

@@ -18,7 +18,6 @@
         <t-switch custom-style="margin-right: 16px" :default-value="true" color="#d54941"></t-switch>
       </view>
       <text class="page__group">02 组件状态</text>
-      <text class="page__sub">加载状态 / 禁用状态</text>
       <view class="page__row">
         <t-switch custom-style="margin-right: 16px" :loading="true"></t-switch>
         <t-switch custom-style="margin-right: 16px" :disabled="true"></t-switch>

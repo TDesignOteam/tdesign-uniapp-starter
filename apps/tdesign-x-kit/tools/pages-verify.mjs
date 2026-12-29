@@ -57,7 +57,9 @@ for (let i = 0; i < pages.length; i++) {
     const nodes = d.fingerprint?.nodes?.length || 0;
     const dom = d.fingerprint?.domElements || 0;
     if (!d.error && nodes + dom > 0) break;
-    await sleep(1500);
+    // 白屏多因 dev server 按需编译未完成：先主动触发该页编译，再给足编译窗口
+    try { await fetch(`http://localhost:${port}/#/${pp}`, { signal: AbortSignal.timeout(5000) }); } catch { /* wait */ }
+    await sleep(3000);
   }
   if (!d) { results.push({ path: pp, title: titles[i] || '', pass: false, error: '验证器未产出' }); continue; }
   const spec = d.specCompliance || { checked: 0, passed: 0, failed: [] };

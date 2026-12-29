@@ -5,7 +5,6 @@
       <text class="page__sub">不使用 Popup</text>
       <t-calendar custom-style="margin-right: 16px" :year="2026" :month="12" @change="onChange"></t-calendar>
       <text class="page__group">02 组件样式</text>
-      <text class="page__sub">指定选中值 / 只读</text>
       <t-calendar custom-style="margin-right: 16px" :year="2026" :month="1" value="2026-1-5" :readonly="true"></t-calendar>
       <text class="page__sub">基础日历</text>
       <view class="page__row">
