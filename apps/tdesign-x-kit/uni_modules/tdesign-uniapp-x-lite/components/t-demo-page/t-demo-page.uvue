@@ -1,5 +1,5 @@
 <template>
-  <scroll-view class="page" :style="pageStyle">
+  <scroll-view class="page" scroll-y :style="pageStyle" @scroll="onScroll">
     <text class="page__title">{{ title }}</text>
     <text class="page__desc">{{ desc }}</text>
     <view :class="sectionClass">
@@ -19,7 +19,9 @@ const props = defineProps({
   section: { type: Boolean, default: true },
   customStyle: { type: String, default: '' },
 });
+const emit = defineEmits(['scroll']);
 const pageStyle = computed<string>(() => props.customStyle);
+function onScroll(): void { emit('scroll'); }
 const sectionClass = computed<string>(() => props.section ? 'page__section' : 'page__section page__section--plain');
 </script>
 

@@ -59,6 +59,29 @@ for (const p of files) {
 const probeBad = scan('<style>.a .b { color: red; }</style>', '<probe>').bad.length;
 const probeWeb = scan('<style>/* #ifdef WEB */ .a .b { color: red; } /* #endif */</style>', '<probe>').bad.length;
 const sensitivity = probeBad === 1 && probeWeb === 0;
+// App 蒸汽模式组件样式隔离：父组件给子组件传的 custom-class，其规则必须定义在子组件自己的 <style> 里
+const CDIR = path.join(ROOT, 'uni_modules/tdesign-uniapp-x-lite/components');
+function customClassIssues(src, rel) {
+  const si = src.indexOf('<style');
+  const tpl = si < 0 ? src : src.slice(0, si);
+  const out = [];
+  for (const line of tpl.split('\n')) {
+    const cm = line.match(/custom-class="([^"]+)"/);
+    const tm = line.match(/<(t-[a-z-]+)/);
+    if (!cm || !tm) continue;
+    const target = path.join(CDIR, tm[1], tm[1] + '.uvue');
+    if (!fs.existsSync(target)) continue;
+    const css = fs.readFileSync(target, 'utf8').split('<style>')[1] || '';
+    const re = new RegExp('\\.' + cm[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{');
+    if (!re.test(css)) out.push(`${rel} -> ${tm[1]} .${cm[1]}`);
+  }
+  return out;
+}
+const customBad = [];
+for (const p of files.filter(f => f.includes('/components/'))) {
+  customBad.push(...customClassIssues(fs.readFileSync(p, 'utf8'), path.relative(ROOT, p)));
+}
+const customProbe = customClassIssues('<template>\n  <t-button custom-class="probe-not-exist"></t-button>\n</template>', '<probe>').length;
 
 const CHECKS = [
   { id: 'steamCss.files', desc: '扫描组件 + demo 模板数 ≥ 176', pass: files.length >= 176, got: files.length },
@@ -66,6 +89,8 @@ const CHECKS = [
   { id: 'steamCss.conditionalWeb', desc: 'WEB 条件编译段 ≥ 2（证明豁免机制生效）', pass: webTotal >= 2, got: webTotal },
   { id: 'steamCss.descendants', desc: '非 WEB 条件编译段后代选择器 = 0（防 App 蒸汽模式 Invalid selector）',
     pass: bad.length === 0, got: bad.length },
+  { id: 'steamCss.customClassRules', desc: 'custom-class 规则归属正确（防 App 蒸汽模式组件样式隔离导致失效）',
+    pass: customBad.length === 0 && customProbe === 1, got: `${customBad.length} 处缺失规则，灵敏度 ${customProbe}/1` },
   { id: 'steamCss.sensitivity', desc: '检测器灵敏度自检：非 WEB 命中 1/1、WEB 豁免 0/1',
     pass: sensitivity, got: `bad=${probeBad}, web=${probeWeb}` },
 ];
@@ -73,5 +98,6 @@ const pass = CHECKS.every(c => c.pass);
 fs.writeFileSync(path.join(OUT, 'steam-css.json'), JSON.stringify({ at: new Date().toISOString(), pass, checks: CHECKS, bad }, null, 2));
 for (const c of CHECKS) console.log(`${c.pass ? 'PASS' : 'FAIL'} ${c.id}  got=${c.got}`);
 for (const b of bad.slice(0, 20)) console.log(`  DESC ${b}`);
+for (const b of customBad.slice(0, 20)) console.log(`  CUSTOM ${b}`);
 console.log(`\n蒸汽模式 CSS 守卫 ${CHECKS.filter(c => c.pass).length}/${CHECKS.length} → ${pass ? 'PASS' : 'FAIL'}`);
 process.exit(pass ? 0 : 1);

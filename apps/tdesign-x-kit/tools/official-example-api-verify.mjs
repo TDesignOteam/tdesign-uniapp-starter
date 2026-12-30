@@ -89,7 +89,16 @@ async fn({ evaluate, click, waitPage, sleep, check, send }) {
   check('officialApi.radio.horizontal', rd === 3, rd, 'block=false 生成横向单选框');
 
   // fab: draggable 拖拽包裹
+  // fab: 带文字胶囊 / collapsible 展开态
   await waitPage(U('fab'));
+  await click('.t-button', 0, '图标加文字悬浮按钮');
+  const fshape = await evaluate(`(() => { const e=document.querySelector('.t-fab__button--text'), t=e?.querySelector('.t-button__text'); return { w: e?.getBoundingClientRect().width || 0, text: t?.textContent.trim() || '', line: t?.getBoundingClientRect().height || 0 }; })()`);
+  check('officialApi.fab.textShape', fshape.w > 100 && fshape.text === '分享给朋友' && fshape.line < 30, JSON.stringify(fshape), '带文字 fab 为单行胶囊，不折成竖排');
+  await click('.t-button', 0, '带自动收缩功能');
+  const fc = await evaluate(`({ actions: document.querySelectorAll('.fab-action').length, symbol: document.querySelectorAll('.fab-symbol').length, status: (document.querySelector('.page__status')?.textContent||'').trim() })`);
+  check('officialApi.fab.collapsible', fc.actions === 3 && fc.symbol === 0 && fc.status === 'fab: collapsible', JSON.stringify(fc), '自动收缩示例展开为 3 个操作项');
+
+  // fab: draggable 拖拽包裹
   await click('.t-button', 0, '可移动悬浮按钮');
   const fd = await evaluate(`document.querySelectorAll('.t-draggable').length`);
   check('officialApi.fab.draggable', fd === 1, fd, 'draggable=all 启用悬浮按钮拖拽包裹');

@@ -212,6 +212,15 @@ const CHECKS = [
     got: `${assetCount} 处引用，${assetBad.length} 处缺失` },
   { id: 'shape.extraSegments', desc: '官方 desc 之外的额外子示例段 = 0（收口满额棘轮）',
     pass: extraSegs.length === 0, got: `${extraSegs.length} 处额外段` },
+  { id: 'shape.fab.collapsible', desc: 'fab 自动收缩链路完整（scroll 转发 / slotMode / 展开三项 / 收缩箭头 / 定时复位）',
+    pass: (() => {
+      const d = fs.readFileSync(path.join(ROOT, 'pages/demo/fab/fab.uvue'), 'utf8');
+      const c = fs.readFileSync(path.join(ROOT, 'uni_modules/tdesign-uniapp-x-lite/components/t-fab/t-fab.uvue'), 'utf8');
+      const p = fs.readFileSync(path.join(ROOT, 'uni_modules/tdesign-uniapp-x-lite/components/t-demo-page/t-demo-page.uvue'), 'utf8');
+      return d.includes('@scroll="onPageScroll"') && d.includes(':slot-mode="isCollapsible"') && d.includes('fab-symbol')
+        && d.includes('fab-action') && d.includes('setTimeout') && c.includes('slotMode') && c.includes('buttonShape')
+        && p.includes("defineEmits(['scroll'])") && p.includes('scroll-y');
+    })(), got: 'demo + t-fab + t-demo-page' },
   { id: 'shape.plainGroups', desc: '官方只有分组无 desc 的页 = 0 个额外子示例标题（防虚构版式）',
     pass: plainPages >= 7 && plainBad.length === 0, got: `${plainPages} 页，${plainBad.length} 页有额外标题` },
   { id: 'shape.emitBindings', desc: 'demo 事件绑定均在组件 defineEmits 声明（防静默失效回调）',

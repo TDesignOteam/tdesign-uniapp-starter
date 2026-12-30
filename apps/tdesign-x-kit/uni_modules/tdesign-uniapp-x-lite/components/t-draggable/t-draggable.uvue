@@ -33,6 +33,8 @@ function onStart(e: TouchEvent): void {
   emit('start', startCtx);
 }
 function onMove(e: TouchEvent): void {
+  // App 蒸汽模式：不阻止默认行为时 scroll-view 会抢走手势，表现为"页面滚动但 fab 拖不动"
+  e.preventDefault();
   if (props.direction !== 'vertical') x.value = baseX + touchX(e) - startX;
   if (props.direction !== 'horizontal') y.value = baseY + touchY(e) - startY;
   const moveCtx: UTSJSONObject = { x: x.value, y: y.value };
@@ -53,4 +55,6 @@ function onTap(): void {
 
 <style>
 .t-draggable { position: relative; }
+/* fab 拖拽包裹：fixed + right/bottom 由 customStyle 提供；规则必须定义在本组件内，App 蒸汽模式样式隔离 */
+.t-draggable--fab { position: fixed; }
 </style>

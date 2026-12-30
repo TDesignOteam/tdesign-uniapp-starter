@@ -1,5 +1,5 @@
 <template>
-  <t-demo-page title="Fab 悬浮按钮" desc="当功能使用图标即可表意清楚时，可使用纯图标悬浮按钮，例如：添加、发布。" :section="false">
+  <t-demo-page title="Fab 悬浮按钮" desc="当功能使用图标即可表意清楚时，可使用纯图标悬浮按钮，例如：添加、发布。" :section="false" @scroll="onPageScroll">
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">纯图标悬浮按钮</text>
@@ -29,29 +29,55 @@
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
-    <t-fab :icon="icon" :text="text" :draggable="dragMode" :button-props="fabBtn" @click="onFabClick"></t-fab>
+    <t-fab :icon="icon" :text="text" :draggable="dragMode" :button-props="fabBtn" :slot-mode="isCollapsible" :custom-style="fabStyle" @click="onFabClick">
+      <view v-if="!scrolling" class="fab-actions">
+        <view class="fab-action"><t-icon name="add-circle" size="28rpx" color="#ffffff"></t-icon><text class="fab-action__text">添加</text></view>
+        <view class="fab-action"><t-icon name="star" size="28rpx" color="#ffffff"></t-icon><text class="fab-action__text">收藏</text></view>
+        <view class="fab-action"><t-icon name="jump" size="28rpx" color="#ffffff"></t-icon><text class="fab-action__text">分享</text></view>
+      </view>
+      <view v-else class="fab-symbol"><t-icon name="chevron-left" size="28rpx" color="#ffffff"></t-icon></view>
+    </t-fab>
   </t-demo-page>
 </template>
 
 <script setup lang="uts">
-import { ref } from 'vue';
+import { computed, ref, onUnmounted } from 'vue';
 const icon = ref<string>('add');
 const text = ref<string>('');
 const status = ref<string>('ready');
 const dragMode = ref<string>('');
 const fabBtn = ref<UTSJSONObject>({ size: 'large' });
+const fabMode = ref<string>('base');
+const scrolling = ref<boolean>(false);
+let scrollTimer: number = 0;
+const isCollapsible = computed<boolean>(() => fabMode.value === 'collapsible');
+const fabStyle = computed<string>(() => isCollapsible.value
+  ? (scrolling.value ? 'right: 0px; bottom: 64px;' : 'right: 16px; bottom: 24px;')
+  : 'right: 16px; bottom: 32px;');
 function reset(): void {
   icon.value = 'add'; text.value = ''; dragMode.value = ''; fabBtn.value = { size: 'large' };
+  scrolling.value = false; clearTimeout(scrollTimer);
 }
-function setIcon(): void { reset(); status.value = 'fab: base'; }
-function setText(): void { reset(); text.value = '分享给朋友'; fabBtn.value = { size: 'large', icon: 'share' }; status.value = 'fab: advance'; }
-function enableDrag(): void { reset(); icon.value = 'gesture-press'; text.value = '拖我'; dragMode.value = 'all'; status.value = 'fab: draggable'; }
-function shrinkFab(): void { reset(); fabBtn.value = { size: 'small' }; status.value = 'fab: collapsible'; }
+function setIcon(): void { reset(); fabMode.value = 'base'; status.value = 'fab: base'; }
+function setText(): void { reset(); fabMode.value = 'advance'; text.value = '分享给朋友'; fabBtn.value = { size: 'large', icon: 'share' }; status.value = 'fab: advance'; }
+function enableDrag(): void { reset(); fabMode.value = 'draggable'; icon.value = 'gesture-press'; text.value = '拖我'; dragMode.value = 'all'; status.value = 'fab: draggable'; }
+function shrinkFab(): void { reset(); fabMode.value = 'collapsible'; status.value = 'fab: collapsible'; }
+function onPageScroll(): void {
+  if (!isCollapsible.value) return;
+  scrolling.value = true;
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => { scrolling.value = false; }, 600);
+}
 function onFabClick(): void { status.value = 'fab: click'; }
+onUnmounted(() => { clearTimeout(scrollTimer); });
 </script>
 
 
 <style>
+.fab-actions { flex-direction: row; align-items: center; background-color: #0052d9; border-radius: 48rpx; padding-left: 16rpx; padding-right: 16rpx; height: 96rpx; }
+.fab-action { flex-direction: column; align-items: center; justify-content: center; width: 96rpx; }
+.fab-action__text { font-size: 22rpx; color: #ffffff; margin-top: 4rpx; }
+.fab-symbol { width: 64rpx; height: 64rpx; border-radius: 32rpx; background-color: #0052d9; align-items: center; justify-content: center; }
 .fab-wrapper { flex-direction: column; }
 .skeleton-group { flex-direction: row; justify-content: space-between; margin-top: 32rpx; }
 .page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
