@@ -122,6 +122,8 @@ function onStart(e: TouchEvent): void {
 }
 function onMove(e: TouchEvent): void {
   if (props.disabled || startX === 0) return;
+  // 仅真正拖动滑块时阻止默认滚动，避免普通划过也拦住页面
+  e.preventDefault();
   const dx: number = touchX(e) - startX;
   const span: number = props.max - props.min;
   const next: number = clampStep(startValue + dx / props.trackWidth * span);

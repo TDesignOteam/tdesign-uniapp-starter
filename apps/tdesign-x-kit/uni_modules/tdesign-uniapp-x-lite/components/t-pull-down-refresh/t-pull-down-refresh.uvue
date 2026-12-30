@@ -86,6 +86,8 @@ function onMove(e: TouchEvent): void {
   if (props.disabled || startY === 0) return;
   const dy: number = touchY(e) - startY;
   if (dy <= props.upperThreshold * 0.1) return;
+  // 仅下拉手势阻止默认滚动，上滑仍可正常滚动页面
+  e.preventDefault();
   const d: number = dy * 0.5 > props.maxBarHeight ? props.maxBarHeight : dy * 0.5;
   offset.value = d;
   phase.value = d >= props.loadingBarHeight ? 'loosing' : 'normal';

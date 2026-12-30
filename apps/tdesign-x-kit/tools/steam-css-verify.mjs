@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * App 蒸汽模式 CSS 选择器守卫：
+ * App 蒸汽模式 CSS / 手势守卫：
  * App Android/iOS 蒸汽模式不接受后代选择器（如 .t-swiper__control .t-icon），
  * 曾导致 [plugin:uni:app-uvue-css] Invalid selector 编译失败。
  * 本门禁扫描 88 组件 + 88 demo 页的 <style> 规则，排除 #ifdef WEB 条件编译段后，
@@ -59,6 +59,24 @@ for (const p of files) {
 const probeBad = scan('<style>.a .b { color: red; }</style>', '<probe>').bad.length;
 const probeWeb = scan('<style>/* #ifdef WEB */ .a .b { color: red; } /* #endif */</style>', '<probe>').bad.length;
 const sensitivity = probeBad === 1 && probeWeb === 0;
+// 泛化 fab 拖拽经验：所有 @touchmove 处理函数必须阻止默认滚动，否则 scroll-view 会抢走手势
+function touchMoveIssues(src, rel) {
+  const si = src.indexOf('<style');
+  const tpl = si < 0 ? src : src.slice(0, si);
+  const out = [];
+  for (const m of tpl.matchAll(/@touchmove(?:\.[a-z]+)?="([A-Za-z_$][\w$]*)"/g)) {
+    const at = src.indexOf('function ' + m[1]);
+    const body = at < 0 ? '' : src.slice(at, at + 700).split('\nfunction ')[0];
+    if (!body.includes('preventDefault()')) out.push(`${rel} :: ${m[1]}`);
+  }
+  return out;
+}
+const touchBad = [];
+for (const p of files.filter(f => f.includes('/components/'))) {
+  touchBad.push(...touchMoveIssues(fs.readFileSync(p, 'utf8'), path.relative(ROOT, p)));
+}
+const touchProbeBad = touchMoveIssues('<template><view @touchmove="onMove"></view></template><script>function onMove(e: TouchEvent): void { x = 1; }</script>', '<probe>').length;
+const touchProbeOk = touchMoveIssues('<template><view @touchmove="onMove"></view></template><script>function onMove(e: TouchEvent): void { e.preventDefault(); }</script>', '<probe>').length;
 // App 蒸汽模式组件样式隔离：父组件给子组件传的 custom-class，其规则必须定义在子组件自己的 <style> 里
 const CDIR = path.join(ROOT, 'uni_modules/tdesign-uniapp-x-lite/components');
 function customClassIssues(src, rel) {
@@ -91,6 +109,9 @@ const CHECKS = [
     pass: bad.length === 0, got: bad.length },
   { id: 'steamCss.customClassRules', desc: 'custom-class 规则归属正确（防 App 蒸汽模式组件样式隔离导致失效）',
     pass: customBad.length === 0 && customProbe === 1, got: `${customBad.length} 处缺失规则，灵敏度 ${customProbe}/1` },
+  { id: 'steamCss.touchMoveGuard', desc: '@touchmove 处理函数均阻止默认滚动（防 App 蒸汽模式抢手势）',
+    pass: touchBad.length === 0 && touchProbeBad === 1 && touchProbeOk === 0,
+    got: `${touchBad.length} 处缺失，灵敏度 ${touchProbeBad}/1 命中、${touchProbeOk}/0 豁免` },
   { id: 'steamCss.sensitivity', desc: '检测器灵敏度自检：非 WEB 命中 1/1、WEB 豁免 0/1',
     pass: sensitivity, got: `bad=${probeBad}, web=${probeWeb}` },
 ];
@@ -99,5 +120,6 @@ fs.writeFileSync(path.join(OUT, 'steam-css.json'), JSON.stringify({ at: new Date
 for (const c of CHECKS) console.log(`${c.pass ? 'PASS' : 'FAIL'} ${c.id}  got=${c.got}`);
 for (const b of bad.slice(0, 20)) console.log(`  DESC ${b}`);
 for (const b of customBad.slice(0, 20)) console.log(`  CUSTOM ${b}`);
+for (const b of touchBad.slice(0, 20)) console.log(`  TOUCH ${b}`);
 console.log(`\n蒸汽模式 CSS 守卫 ${CHECKS.filter(c => c.pass).length}/${CHECKS.length} → ${pass ? 'PASS' : 'FAIL'}`);
 process.exit(pass ? 0 : 1);

@@ -80,6 +80,30 @@ try {
   await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await sleep(400);
   check('gesture.pull-down', await evaluate(`!!document.querySelector('.t-pull-down-refresh__text')`) && (await status()).includes('refresh'), await status(), 'PullDownRefresh 下拉 → refresh emit');
+  // draggable 独立页：自由拖拽实例产生 x/y 位移，vertical 实例只产生 y 位移
+  await send('Page.navigate', { url: 'about:blank' });
+  await send('Page.navigate', { url: url.replace('swipe-cell/swipe-cell', 'draggable/draggable') });
+  for (let i = 0; i < 50; i++) { await sleep(120); if (await evaluate(`document.querySelectorAll('.t-draggable').length >= 2`)) break; }
+  const rectOf = (idx) => evaluate(`(() => { const e=document.querySelectorAll('.t-draggable')[${idx}]; if(!e)return null; e.scrollIntoView({block:'center'}); const r=e.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}; })()`);
+  const tfOf = (idx) => evaluate(`getComputedStyle(document.querySelectorAll('.t-draggable')[${idx}]).transform`);
+  const r0 = await rectOf(0);
+  if (r0) {
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r0.x, y: r0.y, id: 1 }] });
+    for (let k = 1; k <= 5; k++) { await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: r0.x + k * 12, y: r0.y + k * 8, id: 1 }] }); await sleep(60); }
+    await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(250);
+  }
+  const dt0 = await tfOf(0);
+  check('gesture.draggable-free', !!r0 && /matrix\(1, 0, 0, 1, 60, 40\)/.test(dt0), dt0, '自由拖拽实例 touchmove 产生 x/y 位移');
+  const r1 = await rectOf(1);
+  if (r1) {
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r1.x, y: r1.y, id: 2 }] });
+    for (let k = 1; k <= 5; k++) { await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: r1.x + k * 8, y: r1.y + k * 8, id: 2 }] }); await sleep(60); }
+    await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(250);
+  }
+  const dt1 = await tfOf(1);
+  check('gesture.draggable-vertical', !!r1 && /matrix\(1, 0, 0, 1, 0, 40\)/.test(dt1), dt1, 'vertical 实例仅产生纵向位移');
 } catch (e) { check('gesture.cdp-runtime', false, String(e.message || e), 'CDP 执行无异常'); }
 finally { try { chrome.kill('SIGTERM'); } catch { /* ignore */ } }
 async function clickAction() {
