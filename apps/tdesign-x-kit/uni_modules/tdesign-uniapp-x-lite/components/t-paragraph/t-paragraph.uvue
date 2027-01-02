@@ -69,4 +69,5 @@ function tap(): void {
 .t-paragraph__text--strong { font-weight: 600; }
 .t-paragraph__text--ellipsis { color: #000000e6; }
 .t-paragraph__copy { font-size: 24rpx; color: #0052d9; margin-left: 16rpx; }
+.t-typography-para { width: 100%; }
 </style>

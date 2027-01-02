@@ -99,7 +99,7 @@ await runCdp({
     await inSeg('可复制', `click('.t-text--copyable')`);
     await sleep(120);
     const cpStatus = await status();
-    check('shapeApi.paragraph.copyable', pgCopy === 1 && cpStatus.includes('copy: 点击复制这段文本'), `${pgCopy} / ${cpStatus}`, 't-text copyable 点击触发 copy 回调');
+    check('shapeApi.paragraph.copyable', pgCopy === 2 && cpStatus.includes('copy: 这是一段可复制的文本'), `${pgCopy} / ${cpStatus}`, '官方可复制两实例与 copy 文案回调');
 
     // swiper: 垂直模式开关 + 间隔滑杆
     await waitPage(U('swiper'));
@@ -131,7 +131,7 @@ await runCdp({
     // paragraph: t-title + t-text + t-paragraph 组合
     await waitPage(U('paragraph'));
     const pgCombo = await inSeg('组合用法', `({ title: pick('.t-title').length, text: pick('.t-text').length, para: pick('.t-paragraph').length })`);
-    check('shapeApi.paragraph.combination', pgCombo?.title === 1 && pgCombo.text === 1 && pgCombo.para === 1,
-      JSON.stringify(pgCombo), '组合用法渲染 t-title/t-text/t-paragraph 三类排版组件');
+    check('shapeApi.paragraph.combination', pgCombo?.title === 2 && pgCombo.text >= 6 && pgCombo.para >= 2,
+      JSON.stringify(pgCombo), '组合用法按官方形态渲染标题/混排文本/正文与项目列表');
   },
 });

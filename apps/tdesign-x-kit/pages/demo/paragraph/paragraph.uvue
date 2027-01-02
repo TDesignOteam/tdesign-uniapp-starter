@@ -3,17 +3,40 @@
     <view class="page__content">
       <text class="page__group">01 组件类型</text>
       <text class="page__sub">基础文本</text>
-      <view class="typography-example typography-example--block">
-        <t-text content="TDesign 是腾讯各业务团队在服务业务过程中沉淀的一套企业级设计体系。"></t-text>
+      <view class="typography-example">
+        <t-text custom-class="t-typography-text" content="TDesign 是腾讯各业务团队在服务业务过程中沉淀的一套企业级设计体系。"></t-text>
       </view>
       <text class="page__sub">组合用法</text>
-      <view class="typography-example typography-example--block">
-        <t-title content="What is TDesign" level="h2"></t-title>
-        <t-text :mark="true" content="TDesign 是腾讯各业务团队沉淀的企业级设计体系。"></t-text>
-        <t-paragraph :strong="true" content="统一的设计价值观、一致的设计语言与视觉风格，帮助用户形成连贯的产品体验。" @click="onTap"></t-paragraph>
+      <view class="typography-example typography-example--inline">
+        <t-title content="What is TDesign"></t-title>
+        <t-text custom-class="t-typography-text" :mark="true" content="TDesign is an enterprise-level design system accumulated by Tencent's various business teams."></t-text>
+        <t-text custom-class="t-typography-text" :strong="true" content="TDesign features a unified design values, consistent design language, and visual style, helping users form continuous and coherent perceptions of the experience."></t-text>
+        <t-paragraph custom-class="t-typography-para" content="Based on this, TDesign offers out-of-the-box UI component libraries, design guidelines, and design assets, elegantly and efficiently freeing design and development from repetitive tasks." @click="onTap"></t-paragraph>
+        <t-title content="Comprehensive" level="h2"></t-title>
+        <view class="typography-example typography-example--codes">
+          <t-text custom-style="margin-right: 16rpx" :code="true" content="Vue 2"></t-text>
+          <t-text custom-style="margin-right: 16rpx" :code="true" content="Vue 3"></t-text>
+          <t-text custom-style="margin-right: 16rpx" :code="true" content="React"></t-text>
+          <t-text custom-style="margin-right: 16rpx" :code="true" content="Wechat MiniProgram"></t-text>
+        </view>
+        <t-paragraph custom-class="t-typography-para" content="TDesign Support Vue 2, Vue 3, React components for Desktop Application and Vue 3, Wechat MiniProgram components for Mobile Application."></t-paragraph>
+        <view class="typography-list">
+          <text class="typography-line">• Features</text>
+          <text class="typography-line">• Comprehensive</text>
+          <text class="typography-line typography-line--indent">• Consistency</text>
+          <text class="typography-line typography-line--indent">• Usability</text>
+          <text class="typography-line">• Join TDesign</text>
+        </view>
+        <view class="typography-list">
+          <text class="typography-line">1. Features</text>
+          <text class="typography-line">2. Comprehensive</text>
+          <text class="typography-line typography-line--indent">1. Consistency</text>
+          <text class="typography-line typography-line--indent">2. Usability</text>
+          <text class="typography-line">3. Join TDesign</text>
+        </view>
       </view>
       <text class="page__sub">主题样式</text>
-      <view class="typography-example">
+      <view class="typography-example typography-example--theme">
         <t-text theme="primary" content="主色"></t-text>
         <t-text theme="success" content="成功"></t-text>
         <t-text theme="warning" content="警告"></t-text>
@@ -22,11 +45,22 @@
       </view>
       <text class="page__sub">可复制</text>
       <view class="typography-example typography-example--border">
-        <t-text :copyable="true" content="点击复制这段文本" @copy="onCopy"></t-text>
+        <t-text :copyable="true" content="这是一段可复制的文本" @copy="onCopy"></t-text>
+      </view>
+      <view class="typography-example">
+        <t-text :copyable="true" content="这是一段带自定义图标的可复制的文本" @copy="onCopy"></t-text>
+        <t-icon name="smile" size="28rpx" color="#0052d9"></t-icon>
       </view>
       <text class="page__sub">文本省略</text>
       <view class="typography-example typography-example--border">
-        <t-paragraph :ellipsis="true" :rows="1" content="TDesign 秉承开放的设计理念从创立之初就采用开源协作的方式进行设计和开发。协作方案讨论、组件设计以及 API 设计，包括源代码在内均在公司内部完全开放，赢得了内部开发者和设计师的广泛关注。" @change="onExpand"></t-paragraph>
+        <t-paragraph custom-class="t-typography-para" :ellipsis="true" :rows="1" :content="longText" @change="onExpand"></t-paragraph>
+      </view>
+      <view class="typography-example typography-example--border">
+        <t-paragraph custom-class="t-typography-para" :ellipsis="true" :rows="2" :content="longText" @change="onExpand"></t-paragraph>
+      </view>
+      <view class="typography-example">
+        <t-paragraph custom-class="t-typography-para" :ellipsis="true" :rows="1" :content="longText" @change="onExpand"></t-paragraph>
+        <t-icon name="chevron-down" size="28rpx"></t-icon>
       </view>
       <text class="page__status">{{ status }}</text>
     </view>
@@ -36,15 +70,21 @@
 <script setup lang="uts">
 import { ref } from 'vue';
 const status = ref<string>('ready');
+const longText = 'TDesign 秉承开放的设计理念从创立之初就采用开源协作的方式进行设计和开发。协作方案讨论、组件设计以及 API 设计，包括源代码在内均在公司内部完全开放，赢得了内部开发者和设计师的广泛关注。TDesign 遵循平等、开放、严格的原则，不论参与者的角色如何。';
 function onCopy(o: UTSJSONObject): void { status.value = 'copy: ' + (o.getString('text') ?? ''); }
 function onExpand(v: boolean): void { status.value = 'expanded: ' + v.toString(); }
 function onTap(): void { status.value = 'paragraph click'; }
 </script>
 
 <style>
-.typography-example { flex-direction: row; align-items: center; flex-wrap: wrap; justify-content: space-evenly; margin-bottom: 16px; }
-.typography-example--block { flex-direction: column; align-items: flex-start; }
-.typography-example--border { border-bottom: 1rpx solid #f3f3f3; padding-bottom: 24rpx; }
+.typography-example { flex-direction: row; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.typography-example--inline { flex-direction: column; align-items: flex-start; }
+.typography-example--theme { justify-content: space-between; }
+.typography-example--codes { justify-content: space-between; }
+.typography-example--border { border-bottom: 1rpx solid #e7e7e7; padding-bottom: 24rpx; }
+.typography-list { flex-direction: column; margin-bottom: 16px; }
+.typography-line { font-size: 28rpx; line-height: 44rpx; color: #000000e6; }
+.typography-line--indent { padding-left: 24rpx; }
 .page__group { font-size: 36rpx; font-weight: 700; color: #000000e6; margin-top: 64rpx; margin-bottom: 0; }
 .page__notice { font-size: 22rpx; color: #00000066; margin-bottom: 16rpx; }
 .page { flex: 1; flex-direction: column; background-color: #ffffff; padding-left: 32rpx; padding-right: 32rpx; padding-bottom: 64rpx; }

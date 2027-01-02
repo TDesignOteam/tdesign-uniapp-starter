@@ -58,6 +58,8 @@ function handleTap(): void {
 .t-text--copyable { color: #0052d9; }
 
 .t-text { font-size: 28rpx; color: #000000e6; }
+/* 官方 Typography 长文本：App 蒸汽模式 max-width 不支持 100%，用组件内自定义类限定宽度 */
+.t-typography-text { width: 100%; }
 .t-text--primary { color: #0052d9; }
 .t-text--secondary { color: #00000099; }
 .t-text--success { color: #2ba471; }
